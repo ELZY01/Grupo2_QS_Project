@@ -66,6 +66,10 @@ public class GroupContext {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    /** Quando o docente terminou o projeto: abre a avaliação entre pares (V13, Issue #26). */
+    @Column(name = "finished_at")
+    private LocalDateTime finishedAt;
+
     public GroupContext() {
     }
 
@@ -158,5 +162,21 @@ public class GroupContext {
             }
         }
         return last;
+    }
+
+    public LocalDateTime getFinishedAt() {
+        return finishedAt;
+    }
+
+    public void setFinishedAt(LocalDateTime finishedAt) {
+        this.finishedAt = finishedAt;
+    }
+
+    /**
+     * A avaliação entre pares está aberta se o docente terminou o projeto
+     * ou se a data de entrega já passou (Issue #26).
+     */
+    public boolean evaluationOpen(LocalDate today) {
+        return finishedAt != null || (dueDate != null && dueDate.isBefore(today));
     }
 }

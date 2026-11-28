@@ -171,6 +171,19 @@ public class TeacherGroupService {
         return toContextResponse(context, contextStudents.findByContext_Id(contextId).size());
     }
 
+    /**
+     * Termina o projeto (abre a avaliação entre pares, Issue #26) ou volta a abri-lo.
+     * Conta como novidade para os alunos (notificação em "Projetos").
+     */
+    @Transactional
+    public TeacherGroupContextResponse finish(Long teacherId, Long courseUnitId, Long contextId, boolean finished) {
+        GroupContext context = findContext(teacherId, courseUnitId, contextId);
+        context.setFinishedAt(finished ? java.time.LocalDateTime.now() : null);
+        context.touch();
+        contexts.save(context);
+        return toContextResponse(context, contextStudents.findByContext_Id(contextId).size());
+    }
+
     /** {@code null} = equilibrado (4 ou 5); senão tem de estar entre 2 e 10. */
     private static Integer validGroupSize(Integer groupSize) {
         if (groupSize != null
@@ -403,7 +416,7 @@ public class TeacherGroupService {
     private TeacherGroupContextResponse toContextResponse(GroupContext context, int studentCount) {
         return new TeacherGroupContextResponse(context.getId(), context.getCourseUnitId(), context.getName(),
                 studentCount, context.getCreatedAt(), context.getGeneratedAt(), currentGeneration(context.getId()),
-                context.getDescription(), context.getDueDate(), context.getGroupSize());
+                context.getDescription(), context.getDueDate(), context.getGroupSize(), context.getFinishedAt());
     }
 
     /**

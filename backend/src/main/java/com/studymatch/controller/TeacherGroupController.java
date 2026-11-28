@@ -96,6 +96,22 @@ public class TeacherGroupController {
         return service.updateContext(user.id(), courseUnitId, contextId, request);
     }
 
+    /** POST {contextId}/finish — termina o projeto e abre a avaliação entre pares (Issue #26). */
+    @PostMapping("/{contextId}/finish")
+    public TeacherGroupContextResponse finish(@AuthenticationPrincipal AuthenticatedUser user,
+                                              @PathVariable Long courseUnitId,
+                                              @PathVariable Long contextId) {
+        return service.finish(user.id(), courseUnitId, contextId, true);
+    }
+
+    /** DELETE {contextId}/finish — volta a abrir o projeto (fecha a avaliação). */
+    @DeleteMapping("/{contextId}/finish")
+    public TeacherGroupContextResponse reopen(@AuthenticationPrincipal AuthenticatedUser user,
+                                              @PathVariable Long courseUnitId,
+                                              @PathVariable Long contextId) {
+        return service.finish(user.id(), courseUnitId, contextId, false);
+    }
+
     /** PUT {contextId}/groups/{groupId} — muda os membros de um grupo (R4, R5). */
     @PutMapping("/{contextId}/groups/{groupId}")
     public TeacherGroupsResponse updateGroup(@AuthenticationPrincipal AuthenticatedUser user,
