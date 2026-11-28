@@ -173,6 +173,45 @@
           "body": "{\n  \"token\": \"wZoF0dATu6nRrBE4K7wuzFJu0g_3_DB8IsT5ZcfHBCk\",\n  \"role\": \"ADMIN\",\n  \"userId\": 1,\n  \"studentId\": null,\n  \"displayName\": \"Administrador\"\n}"
         }
       ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 2 - Login Invalido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"{{adminUser}}\",\r\n  \"password\": \"passwordErrada\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
