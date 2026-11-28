@@ -657,6 +657,47 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 5 - Geração de Grupos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Geração devolve grupos válidos com membros\", function () {\r\n  pm.expect(jsonData).to.be.an(\"array\");\r\n  pm.expect(jsonData.length).to.be.greaterThan(0);\r\n\r\n  const firstGroup = jsonData[0];\r\n  pm.expect(firstGroup.generationNumber).to.be.a(\"number\");\r\n  pm.expect(firstGroup.groupNumber).to.be.a(\"number\");\r\n  pm.expect(firstGroup.members).to.be.an(\"array\");\r\n  pm.expect(firstGroup.members.length).to.be.greaterThan(0);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/group-contexts/{{t4ContextId}}/generate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "group-contexts",
+            "{{t4ContextId}}",
+            "generate"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
