@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { unitsOfSemester } from './enrollmentUnits.js';
 
 const CURRENT_SCHOOL_YEAR = (() => {
   const now = new Date();
@@ -21,15 +22,24 @@ const EMPTY = {
 export default function EnrollmentForm({ courseUnits, onSubmit, error, saving }) {
   const [values, setValues] = useState(EMPTY);
   const inProgress = values.status === 'EM_CURSO';
+  const groups = unitsOfSemester(courseUnits, values.semester);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    setValues((current) => ({
-      ...current,
-      [name]: value,
-      // Uma inscrição em curso não tem nota.
-      ...(name === 'status' && value === 'EM_CURSO' ? { grade: '' } : {}),
-    }));
+    setValues((current) => {
+      const next = {
+        ...current,
+        [name]: value,
+        // Uma inscrição em curso não tem nota.
+        ...(name === 'status' && value === 'EM_CURSO' ? { grade: '' } : {}),
+      };
+      // Ao mudar de semestre, a UC escolhida deixa de valer se for do outro semestre.
+      if (name === 'semester' && current.courseUnitId !== '') {
+        const uc = courseUnits.find((u) => String(u.id) === String(current.courseUnitId));
+        if (uc && uc.semester != null && Number(uc.semester) !== Number(value)) next.courseUnitId = '';
+      }
+      return next;
+    });
   };
 
   const handleSubmit = async (event) => {
@@ -51,18 +61,6 @@ export default function EnrollmentForm({ courseUnits, onSubmit, error, saving })
       <h4>Nova inscrição</h4>
 
       <label>
-        Unidade curricular
-        <select name="courseUnitId" value={values.courseUnitId} onChange={handleChange}>
-          <option value="">Escolher UC…</option>
-          {courseUnits.map((uc) => (
-            <option key={uc.id} value={uc.id}>
-              {uc.code} · {uc.name}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label>
         Ano letivo (início)
         <input
           name="schoolYear"
@@ -78,6 +76,22 @@ export default function EnrollmentForm({ courseUnits, onSubmit, error, saving })
         <select name="semester" value={values.semester} onChange={handleChange}>
           <option value="1">1.º semestre</option>
           <option value="2">2.º semestre</option>
+        </select>
+      </label>
+
+      <label>
+        Unidade curricular
+        <select name="courseUnitId" value={values.courseUnitId} onChange={handleChange}>
+          <option value="">Escolher UC do {values.semester}.º semestre…</option>
+          {groups.map(({ year, units }) => (
+            <optgroup key={year} label={year ? `${year}.º ano` : 'Sem ano'}>
+              {units.map((uc) => (
+                <option key={uc.id} value={uc.id}>
+                  {uc.code} · {uc.name}
+                </option>
+              ))}
+            </optgroup>
+          ))}
         </select>
       </label>
 

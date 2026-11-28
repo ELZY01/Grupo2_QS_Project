@@ -37,3 +37,15 @@ export function createEnrollment(studentId, enrollment) {
     ENROLLMENT_ERRORS
   );
 }
+
+/**
+ * DELETE /api/students/{id}/enrollments/{enrollmentId}
+ * Apaga uma inscrição do histórico (só o administrador). Devolve null (204).
+ */
+export function deleteEnrollment(studentId, enrollmentId) {
+  return request(
+    `/students/${studentId}/enrollments/${enrollmentId}`,
+    { method: 'DELETE' },
+    { ...ENROLLMENT_ERRORS, 403: 'Só o administrador pode apagar inscrições.', 404: 'Esta inscrição já não existe.' }
+  );
+}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { createEnrollment, getCourseUnits, getEnrollments } from '../api/enrollmentApi';
+import { createEnrollment, deleteEnrollment, getCourseUnits, getEnrollments } from '../api/enrollmentApi';
 import EnrollmentForm from './EnrollmentForm';
 
 const STATUS_LABEL = {
@@ -13,8 +13,8 @@ const STATUS_LABEL = {
  * regista inscrições e mostra todas as tentativas por ano letivo e semestre.
  *
  * @param {number} studentId estudante selecionado
- * @param {Function} onChange chamado depois de registar uma inscrição (ex.: para recalcular o perfil)
- * @param {boolean} readOnly só mostra o histórico (o estudante vê; quem regista as UCs é o administrador)
+ * @param {Function} onChange chamado depois de registar ou apagar uma inscrição (ex.: para recalcular o perfil)
+ * @param {boolean} readOnly só mostra o histórico (o estudante vê; quem regista e apaga as UCs é o administrador)
  * @param {string} emptyText texto quando não há cadeiras (por omissão, o texto para o próprio estudante)
  */
 export default function AcademicHistory({ studentId, onChange, readOnly = false, emptyText }) {
@@ -25,6 +25,10 @@ export default function AcademicHistory({ studentId, onChange, readOnly = false,
   const [formError, setFormError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(null);
+  // Inscrição à espera de confirmação para ser apagada e inscrição a ser apagada.
+  const [confirmId, setConfirmId] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -84,6 +88,25 @@ export default function AcademicHistory({ studentId, onChange, readOnly = false,
     }
   };
 
+  const handleDelete = async (enrollment) => {
+    setDeletingId(enrollment.id);
+    setDeleteError(null);
+    setSuccess(null);
+    try {
+      await deleteEnrollment(studentId, enrollment.id);
+      // O backend renumera as tentativas que ficam nessa UC: volta a ler o histórico.
+      setEnrollments(await getEnrollments(studentId));
+      const uc = unitsById[enrollment.courseUnitId];
+      setSuccess(`Inscrição apagada: ${uc ? uc.name : 'UC'}, ${enrollment.schoolYear}/${enrollment.schoolYear + 1}.`);
+      onChange?.();
+    } catch (error) {
+      setDeleteError(error.message);
+    } finally {
+      setDeletingId(null);
+      setConfirmId(null);
+    }
+  };
+
   return (
     <section className="record-card" aria-labelledby="history-title">
       <h3 id="history-title">Histórico académico</h3>
@@ -113,6 +136,12 @@ export default function AcademicHistory({ studentId, onChange, readOnly = false,
             </p>
           )}
 
+          {deleteError && (
+            <p className="record-error" role="alert">
+              {deleteError}
+            </p>
+          )}
+
           {rows.length === 0 ? (
             <p className="record-empty">
               {emptyText
@@ -131,6 +160,7 @@ export default function AcademicHistory({ studentId, onChange, readOnly = false,
                     <th>Tentativa</th>
                     <th>Nota</th>
                     <th>Estado</th>
+                    {!readOnly && <th aria-label="Ações" />}
                   </tr>
                 </thead>
                 <tbody>
@@ -150,6 +180,44 @@ export default function AcademicHistory({ studentId, onChange, readOnly = false,
                             {STATUS_LABEL[e.status] ?? e.status}
                           </span>
                         </td>
+                        {!readOnly && (
+                          <td>
+                            {confirmId === e.id ? (
+                              <span className="record-actions">
+                                <button
+                                  type="button"
+                                  className="record-delete confirm"
+                                  disabled={deletingId !== null}
+                                  onClick={() => handleDelete(e)}
+                                  aria-label={`Confirmar apagar ${uc ? uc.name : 'UC'}, tentativa ${e.attemptNumber}`}
+                                >
+                                  {deletingId === e.id ? 'A apagar…' : 'Confirmar'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="row-action"
+                                  disabled={deletingId !== null}
+                                  onClick={() => setConfirmId(null)}
+                                >
+                                  Cancelar
+                                </button>
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                className="record-delete"
+                                disabled={deletingId !== null}
+                                onClick={() => {
+                                  setDeleteError(null);
+                                  setConfirmId(e.id);
+                                }}
+                                aria-label={`Apagar ${uc ? uc.name : 'UC'}, tentativa ${e.attemptNumber}`}
+                              >
+                                Apagar
+                              </button>
+                            )}
+                          </td>
+                        )}
                       </tr>
                     );
                   })}
