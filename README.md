@@ -152,7 +152,7 @@ Os testes do backend **não precisam das credenciais da base de dados**: usam um
 
 #### O que cada teste verifica
 
-Depois da #106 há 319 testes no backend e 119 no frontend. No backend há 297 métodos `@Test`. A diferença vem dos testes parametrizados, que correm uma vez por cada valor da lista.
+Há 385 testes no backend e 127 no frontend. No backend há 339 métodos de teste (`@Test` e `@ParameterizedTest`). A diferença vem dos testes parametrizados, que correm uma vez por cada valor da lista.
 
 Usamos quatro tipos de teste:
 
@@ -992,6 +992,63 @@ O `GroupGenerationService` (#69) subiu porque o teste do fluxo completo gera gru
 Os testes do frontend estão em `groups/TeacherGroups.test.jsx`, `api/groupApi.test.js` e nos testes novos de `GroupContexts`, `groupPlan` e `TeacherApp` (ver a lista do frontend acima).
 
 **O que fica de fora:** a troca de dois alunos num só passo é a #112 (backend). Na área do docente, um aluno muda de grupo saindo de um e entrando no outro. O tamanho dos grupos fica em 4–5 (ADR-003 D1), porque o algoritmo só faz grupos de 4 e 5.
+
+#### Histórico académico: apagar inscrições e plano de estudos (Issue #139)
+
+O admin pode apagar uma inscrição registada por engano, e cada UC passa a só aceitar inscrições no semestre em que existe no plano de estudos de Engenharia Informática.
+
+**Base de dados.** O `V9__insert_study_plan.sql` põe no código o plano de estudos completo: as 30 UCs dos três anos, com ECTS, ano e semestre, e os pesos de cada UC nas quatro competências do perfil. As UCs do `V3` mantêm o código, para as inscrições que já existem continuarem ligadas: `PROG1` passa a *Algoritmia e Programação* (7 ECTS) e `BD` passa para o 2.º semestre do 2.º ano, como no plano. Usa `ON CONFLICT`, por isso pode ser corrido mais de uma vez. O `U9` reverte. Os pesos das UCs novas são uma proposta e podem ser afinados pela equipa.
+
+**API.**
+
+| Pedido | O que faz | Erros |
+|---|---|---|
+| `DELETE /api/students/{id}/enrollments/{enrollmentId}` | Apaga a inscrição (só o ADMIN). As tentativas que ficam nessa UC são renumeradas (1, 2, 3…) | 403 aluno ou docente, 404 inscrição de outro aluno ou que não existe |
+| `POST /api/students/{id}/enrollments` | Passa a recusar uma UC no semestre errado | 400 "Bases de Dados é do 2.º semestre, não do 1.º." |
+
+O `EnrollmentService` faz `flush()` depois de apagar e antes de renumerar: sem isso, o Hibernate faria primeiro os `UPDATE` e só depois o `DELETE`.
+
+**Ecrã.** Admin → *Estudantes* → histórico académico: cada linha tem um botão *Apagar*, que pede confirmação na própria linha (*Confirmar* / *Cancelar*, sem janelas do browser). Depois de apagar, o histórico e o perfil voltam a ser lidos. No formulário *Nova inscrição*, o semestre vem antes da UC e só aparecem as UCs desse semestre, agrupadas por ano. Se o semestre mudar, a UC escolhida do outro semestre é limpa. O aluno e o docente veem o histórico sem botões (`readOnly`).
+
+| Classe | Antes (linhas / ramos) | Depois (linhas / ramos) |
+|---|---|---|
+| `EnrollmentService` | 83,6% / 68,4% | **87,3%** (69/79) / **73,9%** (34/46) |
+| `EnrollmentController` | 100% (5/5) / sem ramos | **100%** (7/7) / sem ramos |
+
+No projeto todo, a cobertura passa de 92,5% para **92,7%** nas linhas (1588/1713) e de 87,7% para **87,9%** nos ramos (465/529).
+
+**`EnrollmentDeletionServiceTest`** (`service/`, unitário com Mockito).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `deletingFlushesBeforeRenumberingTheAttemptsThatRemain` | Apagar a 2.ª de três tentativas | As tentativas 1 e 3 passam a 1 e 2; a ordem é `delete` → `flush` → `saveAll` |
+| `anEnrollmentOfAnotherStudentIsNotFound` | Apagar, através da Ana, uma inscrição do Rui | 404 e nada é apagado |
+| `anUnknownEnrollmentIsNotFound` | Apagar uma inscrição que não existe | 404 |
+| `aCourseUnitOfTheSecondSemesterRefusesTheFirst` | Inscrever em Bases de Dados (2.º semestre) no 1.º | 400 "Bases de Dados é do 2.º semestre, não do 1.º." e nada é guardado |
+| `aCourseUnitWithoutSemesterAcceptsBoth` | UC sem semestre definido | A inscrição é aceite no 2.º semestre |
+
+**`EnrollmentDeletionFlowTest`** (`security/`, backend completo com a H2).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `theAdminDeletesAnAttemptAndTheOtherAttemptsAreRenumbered` | O admin regista três tentativas e apaga a 2.ª | 204; ficam duas, com as tentativas 1 e 2; apagar outra vez dá 404 |
+| `anEnrollmentOfAnotherStudentCannotBeDeletedThroughThisStudent` | Apagar a inscrição do Rui pelo URL da Ana | 404 e a inscrição do Rui continua lá |
+| `onlyTheAdminCanDeleteEnrollments` | O próprio aluno, o docente e um pedido sem sessão | 403, 403 e 401; a inscrição continua lá |
+| `aCourseUnitOnlyAcceptsEnrollmentsInItsSemester` | UC do 1.º semestre no 2.º e UC do 2.º no 1.º | 400 com a mensagem de cada UC; no semestre certo dá 201 |
+
+**`AcademicHistoryDelete.test.jsx`** (`components/`, frontend).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `asks for confirmation in the row, deletes and reloads the renumbered history` | *Apagar* → *Confirmar* | Só apaga depois de confirmar; mostra "Inscrição apagada…", o histórico renumerado e chama o `onChange` |
+| `cancels without deleting` | *Apagar* → *Cancelar* | Nada é apagado e as linhas ficam |
+| `shows the error from the API and keeps the row` | A API responde 403 | Mostra a mensagem e a linha fica |
+| `has no delete button when read only (student and teacher)` | Histórico em `readOnly` | Sem botões nem coluna de ações |
+| `groups the units of one semester by curricular year` | `unitsOfSemester` | UCs do semestre escolhido, por ano curricular |
+| `keeps units without a semester in both` | UC sem semestre | Aparece nos dois semestres |
+| `only offers the units of the chosen semester and clears a unit of the other one` | Mudar de semestre com uma UC escolhida | Só as UCs desse semestre, em grupos "1.º ano"/"2.º ano"; a UC do outro semestre é limpa |
+| `sends the unit and the semester chosen` | Registar uma inscrição no 2.º semestre | O pedido leva a UC 3, o semestre 2 e a nota 15 |
+
 
 ## Documentação
 
