@@ -1,0 +1,703 @@
+{
+  "info": {
+    "_postman_id": "951fcc81-c1d8-4972-8b7c-866ff576d39c",
+    "name": "StudyMatch - Sprint 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50017181",
+    "_collection_link": "https://go.postman.co/collection/50017181-951fcc81-c1d8-4972-8b7c-866ff576d39c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Teste 1 - Admin Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta contém token e dados válidos\", function () {\r\n    pm.expect(jsonData.token).to.be.a(\"string\").and.not.empty;\r\n    pm.expect(jsonData.role).to.eql(\"ADMIN\");\r\n    pm.expect(jsonData.userId).to.exist;\r\n});\r\n\r\npm.environment.set(\"adminToken\", jsonData.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"{{adminUser}}\",\r\n  \"password\": \"{{adminPassword}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 1 - Admin Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta contém token e dados válidos\", function () {\r\n    pm.expect(jsonData.token).to.be.a(\"string\").and.not.empty;\r\n    pm.expect(jsonData.role).to.eql(\"ADMIN\");\r\n    pm.expect(jsonData.userId).to.exist;\r\n});\r\n\r\npm.environment.set(\"adminToken\", jsonData.token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"{{adminUser}}\",\r\n  \"password\": \"{{adminPassword}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Teste 1 - Admin Login",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"{{adminUser}}\",\r\n  \"password\": \"{{adminPassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "128"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 28 Nov 2026 12:07:42 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"token\": \"wZoF0dATu6nRrBE4K7wuzFJu0g_3_DB8IsT5ZcfHBCk\",\n  \"role\": \"ADMIN\",\n  \"userId\": 1,\n  \"studentId\": null,\n  \"displayName\": \"Administrador\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Teste 2 - Login Invalido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 401 Unauthorized\", function () {\r\n  pm.response.to.have.status(401);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta indica credenciais inválidas e não devolve token\", function () {\r\n  pm.expect(jsonData.token).to.be.undefined;\r\n  pm.expect(jsonData.message).to.include(\"errados\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"{{adminUser}}\",\r\n  \"password\": \"passwordErrada\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 3 - Listar Estudantes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta devolve uma lista de estudantes\", function () {\r\n  pm.expect(jsonData).to.be.an(\"array\");\r\n  pm.expect(jsonData.length).to.be.greaterThan(0);\r\n  pm.expect(jsonData[0]).to.have.property(\"id\");\r\n  pm.expect(jsonData[0]).to.have.property(\"studentNumber\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 4 - Consultar Estudante por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta devolve o estudante correto por ID\", function () {\r\n  pm.expect(jsonData).to.be.an(\"object\");\r\n  pm.expect(jsonData.id).to.eql(1);\r\n  pm.expect(jsonData.studentNumber).to.eql(\"20260001\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 5 - Criar Estudante",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Estudante criado com ID e campos esperados\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n  pm.expect(jsonData.studentNumber).to.eql(\"2027000\");\r\n  pm.expect(jsonData.name).to.eql(\"Estudante Teste Sprint 3\");\r\n  pm.expect(jsonData.email).to.eql(\"estudante.sprint3@examplee.com\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"studentNumber\": \"2027000\",\r\n  \"name\": \"Estudante Teste Sprint 3\",\r\n  \"email\": \"estudante.sprint3@examplee.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 6 - Atualizar Estudante",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Estudante atualizado com os novos dados\", function () {\r\n  pm.expect(jsonData.id).to.eql(1);\r\n  pm.expect(jsonData.studentNumber).to.eql(\"20260001\");\r\n  pm.expect(jsonData.academicYear).to.eql(3);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"studentNumber\": \"20260001\",\r\n  \"name\": \"Estudante Teste Atualizado\",\r\n  \"email\": \"estudante.teste@example.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 3\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 4.1 - Criar Aluno (Fluxo)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\npm.environment.set(\"t4StudentId\", jsonData.id);\r\n\r\npm.test(\"ID do aluno guardado em t4StudentId\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"studentNumber\": \"2026801\",\r\n  \"name\": \"Aluno Fluxo Sprint 3\",\r\n  \"email\": \"aluno.fluxo801@example.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 4.2 - Registar Inscrição e Nota",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Inscrição e nota registadas para o aluno\", function () {\r\n  pm.expect(jsonData.studentId).to.eql(Number(pm.environment.get(\"t4StudentId\")));\r\n  pm.expect(jsonData.grade).to.eql(16);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"courseUnitId\": 1,\r\n  \"schoolYear\": 2026,\r\n  \"semester\": 1,\r\n  \"grade\": 16,\r\n  \"status\": \"APROVADO\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{t4StudentId}}/enrollments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{t4StudentId}}",
+            "enrollments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 4.3 - Consultar Perfil",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Perfil devolvido para o aluno do fluxo\", function () {\r\n  pm.expect(jsonData).to.be.an(\"object\");\r\n  pm.expect(jsonData.studentId).to.eql(Number(pm.environment.get(\"t4StudentId\")));\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{t4StudentId}}/profile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{t4StudentId}}",
+            "profile"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 4.4 - Criar Contexto de Grupos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\npm.environment.set(\"t4ContextId\", jsonData.id);\r\n\r\npm.test(\"Contexto criado e t4ContextId guardado\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n  pm.expect(jsonData.name).to.eql(\"Contexto Fluxo Sprint 3\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Contexto Fluxo Sprint 3\",\r\n  \"studentIds\": [1, 2, 3, 44]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/group-contexts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "group-contexts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 4.5 - Gerar Grupos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta devolve lista de grupos gerados\", function () {\r\n  pm.expect(jsonData).to.be.an(\"array\");\r\n  pm.expect(jsonData.length).to.be.greaterThan(0);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/group-contexts/{{t4ContextId}}/generate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "group-contexts",
+            "{{t4ContextId}}",
+            "generate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 4.6 - Consultar Grupos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\nconst targetStudentId = Number(pm.environment.get(\"t4StudentId\"));\r\n\r\npm.test(\"Grupos consultados incluem o aluno do fluxo\", function () {\r\n  pm.expect(jsonData).to.be.an(\"array\");\r\n  pm.expect(jsonData.length).to.be.greaterThan(0);\r\n\r\n  const hasStudent = jsonData.some((group) =>\r\n    group.members.some((member) => member.studentId === targetStudentId)\r\n  );\r\n  pm.expect(hasStudent).to.be.true;\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/group-contexts/{{t4ContextId}}/groups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "group-contexts",
+            "{{t4ContextId}}",
+            "groups"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 5 - Geração de Grupos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Geração devolve grupos válidos com membros\", function () {\r\n  pm.expect(jsonData).to.be.an(\"array\");\r\n  pm.expect(jsonData.length).to.be.greaterThan(0);\r\n\r\n  const firstGroup = jsonData[0];\r\n  pm.expect(firstGroup.generationNumber).to.be.a(\"number\");\r\n  pm.expect(firstGroup.groupNumber).to.be.a(\"number\");\r\n  pm.expect(firstGroup.members).to.be.an(\"array\");\r\n  pm.expect(firstGroup.members.length).to.be.greaterThan(0);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/group-contexts/{{t4ContextId}}/generate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "group-contexts",
+            "{{t4ContextId}}",
+            "generate"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
