@@ -40,6 +40,7 @@ export default function CourseUnitWork({ courseUnitId }) {
   const [createError, setCreateError] = useState(null);
 
   const [saving, setSaving] = useState(false);
+  const [finishing, setFinishing] = useState(false);
   const [importing, setImporting] = useState(false);
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
@@ -153,6 +154,24 @@ export default function CourseUnitWork({ courseUnitId }) {
     }
   };
 
+  // Terminar o projeto abre a avaliação entre pares (#26); reabrir fecha-a.
+  const handleFinish = async () => {
+    setFinishing(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const saved = selected.finishedAt ? await api.reopen(selected.id) : await api.finish(selected.id);
+      setWorks((list) => list.map((w) => (w.id === saved.id ? saved : w)));
+      setNotice(saved.finishedAt
+        ? 'Projeto terminado: os alunos já podem avaliar os colegas em “Projetos”.'
+        : 'Projeto reaberto: a avaliação entre pares fechou.');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setFinishing(false);
+    }
+  };
+
   if (loadError) return <p className="teacher-error" role="alert">{loadError}</p>;
   if (!works) return <p>A carregar trabalhos…</p>;
 
@@ -208,6 +227,16 @@ export default function CourseUnitWork({ courseUnitId }) {
                 selected.generationNumber ? 'grupos feitos' : 'grupos por fazer',
               ].join(' · ')}
             </p>
+            <div className="work-finish">
+              <span className={`work-state ${selected.finishedAt ? 'done' : ''}`}>
+                {selected.finishedAt
+                  ? `Terminado a ${new Date(selected.finishedAt).toLocaleDateString('pt-PT')} · avaliação entre pares aberta`
+                  : 'Em curso'}
+              </span>
+              <button type="button" onClick={handleFinish} disabled={finishing}>
+                {finishing ? 'A guardar…' : selected.finishedAt ? 'Reabrir projeto' : 'Terminar projeto e abrir avaliação'}
+              </button>
+            </div>
           </header>
 
           <label>

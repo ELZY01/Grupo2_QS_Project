@@ -138,6 +138,17 @@ export function teacherGroupApi(courseUnitId) {
       request(`${groups(contextId)}/${groupId}`, { method: 'DELETE' }, TEACHER_ERRORS),
     // Separador "Trabalho": nome, enunciado, data de entrega e máximo de alunos por grupo.
     updateContext: (contextId, info) => request(`${base}/${contextId}`, json('PUT', info), TEACHER_ERRORS),
+    // Terminar o projeto abre a avaliação entre pares (#26); reabrir fecha-a.
+    finish: (contextId) => request(`${base}/${contextId}/finish`, json('POST'), TEACHER_ERRORS),
+    reopen: (contextId) => request(`${base}/${contextId}/finish`, { method: 'DELETE' }, TEACHER_ERRORS),
+    // Notas do trabalho, por aluno (#26): depois da data de entrega ou de terminar o projeto.
+    grades: (contextId) => request(`${base}/${contextId}/grades`, {}, TEACHER_ERRORS),
+    setGrades: (contextId, groupId, grades) =>
+      request(`${groups(contextId)}/${groupId}/grades`, json('PUT', { grades }), {
+        ...TEACHER_ERRORS,
+        400: 'A nota tem de estar entre 0 e 20.',
+        409: 'Só podes lançar as notas depois da data de entrega ou de terminar o projeto.',
+      }),
   };
 }
 

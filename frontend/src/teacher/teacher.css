@@ -246,6 +246,29 @@
   gap: var(--s-3);
 }
 
+/* Terminar o projeto (abre a avaliação entre pares, #26) */
+.work-finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.work-state {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.work-state.done {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
 /* Separador "Mensagens" (#138) */
 .msg-layout {
   display: grid;

@@ -84,3 +84,25 @@ export function getTeacherChats(courseUnitId) {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Avaliação entre pares (#26)
+// ---------------------------------------------------------------------------
+
+const EVALUATION_ERRORS = {
+  400: 'Dá uma nota de 1 a 5 em todas as áreas a cada colega.',
+  403: 'Só os alunos do grupo fazem esta avaliação.',
+  409: 'A avaliação ainda não abriu.',
+};
+
+/** GET /api/evaluations/groups/{id} — colegas, áreas, notas já dadas e se está aberta. */
+export function getEvaluation(groupId) {
+  return request(`/evaluations/groups/${groupId}`, {}, EVALUATION_ERRORS);
+}
+
+/**
+ * PUT /api/evaluations/groups/{id} — guarda (ou muda) as notas para todos os colegas.
+ * @param {Array<{ studentId: number, scores: Record<string, number> }>} evaluations
+ */
+export function submitEvaluation(groupId, evaluations) {
+  return request(`/evaluations/groups/${groupId}`, json('PUT', { evaluations }), EVALUATION_ERRORS);
+}

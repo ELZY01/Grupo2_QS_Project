@@ -70,7 +70,7 @@ function SwapPanel({ groups, onSwap }) {
  * Na área do docente (#106) cada grupo traz também as estatísticas do grupo (R6). A RN26 protege
  * os alunos uns dos outros; o docente já vê o perfil de cada aluno das suas UCs (R3).
  */
-export default function GroupResults({ generation, onSwap }) {
+export default function GroupResults({ generation, onSwap, renderTop }) {
   const { groups = [], maxAverageGap } = generation;
 
   if (groups.length === 0) {
@@ -103,6 +103,8 @@ export default function GroupResults({ generation, onSwap }) {
             aria-label={`Grupo ${group.number}`}
             style={{ '--i': i }}
           >
+            {/* Área do docente: "Avaliação pendente" por cima do grupo, depois da data de entrega (#26). */}
+            {renderTop?.(group)}
             <header className="group-card-header">
               <h3>Grupo {group.number}</h3>
               <span className="group-average">média {formatDecimal(group.average)} / 5</span>

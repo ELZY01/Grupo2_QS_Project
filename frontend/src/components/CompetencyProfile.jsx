@@ -154,6 +154,15 @@ function CompetencyItem({ competency: c, quizCompleted }) {
                 <dd>
                   {decimal(c.historyLevel)} · conta {percent(1 - c.quizWeight)}
                 </dd>
+                {c.peerLevel != null && (
+                  <>
+                    <dt>Colegas</dt>
+                    <dd>
+                      {decimal(c.peerLevel)} · {c.peerEvaluators === 1 ? '1 colega' : `${c.peerEvaluators} colegas`}
+                      {' '}· conta 20% (o nível passou de {decimal(c.levelBeforePeers)} para {decimal(c.level)})
+                    </dd>
+                  </>
+                )}
               </dl>
 
               {c.contributions.length > 0 && (

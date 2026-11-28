@@ -4,6 +4,7 @@ import { getStudents } from '../api/studentApi';
 import GroupForming from '../mascot/GroupForming.jsx';
 import { useMinimumDuration } from '../mascot/useMinimumDuration.js';
 import GroupEditor from './GroupEditor.jsx';
+import GroupGradeTab from './GroupGradeTab.jsx';
 import GroupResults from './GroupResults.jsx';
 import { GROUP_SIZE_OPTIONS, describeGroupSize, describePlan, planGroups } from './groupPlan.js';
 import './groups.css';
@@ -57,6 +58,8 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
   const [generating, setGenerating] = useState(false);
   const [resultError, setResultError] = useState(null);
   const [savingSize, setSavingSize] = useState(false);
+  // Notas do trabalho, por grupo (#26): só na área do docente, depois da data de entrega.
+  const [grades, setGrades] = useState([]);
   const showForming = useMinimumDuration(generating);
 
   const loadContexts = useCallback(async () => {
@@ -197,6 +200,33 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
     if (result.generationNumber !== current.generationNumber) {
       updateCurrent({ generationNumber: result.generationNumber });
     }
+  };
+
+  const currentId = current?.id;
+  const generationNumber = generation?.generationNumber;
+  useEffect(() => {
+    if (!manage || !api.grades || !currentId || !generationNumber) {
+      setGrades([]);
+      return;
+    }
+    let alive = true;
+    api.grades(currentId)
+      .then((list) => alive && setGrades(list))
+      .catch(() => alive && setGrades([]));
+    return () => {
+      alive = false;
+    };
+  }, [api, manage, currentId, generationNumber, current?.finishedAt]);
+
+  const saveGrades = async (groupId, list) => {
+    const updated = await api.setGrades(current.id, groupId, list);
+    setGrades((all) => all.map((g) => (g.groupId === groupId ? updated : g)));
+    return updated;
+  };
+
+  const gradeTab = (group) => {
+    const entry = grades.find((g) => g.groupId === group.id);
+    return entry ? <GroupGradeTab key={`${entry.groupId}-${entry.open}`} grades={entry} onSave={saveGrades} /> : null;
   };
 
   const hasGroups = generation?.groups?.length > 0;
@@ -357,6 +387,7 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
                   <GroupResults
                     generation={generation}
                     onSwap={manage ? undefined : handleSwap}
+                    renderTop={manage ? gradeTab : undefined}
                   />
                 ) : (
                   <p>Ainda não há grupos. Carrega em “Gerar grupos” ou cria um grupo à mão.</p>
