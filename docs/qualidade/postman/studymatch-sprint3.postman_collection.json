@@ -527,6 +527,54 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 4.4 - Criar Contexto de Grupos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\npm.environment.set(\"t4ContextId\", jsonData.id);\r\n\r\npm.test(\"Contexto criado e t4ContextId guardado\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n  pm.expect(jsonData.name).to.eql(\"Contexto Fluxo Sprint 3\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Contexto Fluxo Sprint 3\",\r\n  \"studentIds\": [1, 2, 3, 44]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/group-contexts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "group-contexts"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
