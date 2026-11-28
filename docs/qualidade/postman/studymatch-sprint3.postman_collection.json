@@ -486,6 +486,47 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 4.3 - Consultar Perfil",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Perfil devolvido para o aluno do fluxo\", function () {\r\n  pm.expect(jsonData).to.be.an(\"object\");\r\n  pm.expect(jsonData.studentId).to.eql(Number(pm.environment.get(\"t4StudentId\")));\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{t4StudentId}}/profile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{t4StudentId}}",
+            "profile"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
