@@ -11,6 +11,8 @@ const api = {
   list: vi.fn(),
   create: vi.fn(),
   updateContext: vi.fn(),
+  finish: vi.fn(),
+  reopen: vi.fn(),
 };
 
 vi.mock('../api/groupApi', () => ({
@@ -169,4 +171,32 @@ describe('CourseUnitWork', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('entre 2 e 10');
   });
 
+  it('finishes the project to open the peer evaluation and can reopen it', async () => {
+    api.finish.mockResolvedValue({ ...WORK, finishedAt: '2026-11-25T10:00:00' });
+    api.reopen.mockResolvedValue({ ...WORK, finishedAt: null });
+    render(<CourseUnitWork courseUnitId={10} />);
+    await screen.findByRole('heading', { name: 'Projeto final' });
+    expect(screen.getByText('Em curso')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Terminar projeto e abrir avaliação' }));
+
+    expect(await screen.findByText(/Terminado a .* · avaliação entre pares aberta/)).toBeInTheDocument();
+    expect(api.finish).toHaveBeenCalledWith(20);
+    expect(screen.getByRole('status')).toHaveTextContent('os alunos já podem avaliar os colegas');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reabrir projeto' }));
+    expect(await screen.findByText('Em curso')).toBeInTheDocument();
+    expect(api.reopen).toHaveBeenCalledWith(20);
+    expect(screen.getByRole('status')).toHaveTextContent('a avaliação entre pares fechou');
+  });
+
+  it('shows the error when finishing fails', async () => {
+    api.finish.mockRejectedValue(new HttpError(403, 'Só podes gerir grupos das tuas unidades curriculares.'));
+    render(<CourseUnitWork courseUnitId={10} />);
+    await screen.findByRole('heading', { name: 'Projeto final' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Terminar projeto e abrir avaliação' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Só podes gerir grupos');
+  });
 });
