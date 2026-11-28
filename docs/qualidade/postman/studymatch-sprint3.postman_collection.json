@@ -436,6 +436,56 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 4.2 - Registar Inscrição e Nota",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Inscrição e nota registadas para o aluno\", function () {\r\n  pm.expect(jsonData.studentId).to.eql(Number(pm.environment.get(\"t4StudentId\")));\r\n  pm.expect(jsonData.grade).to.eql(16);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"courseUnitId\": 1,\r\n  \"schoolYear\": 2026,\r\n  \"semester\": 1,\r\n  \"grade\": 16,\r\n  \"status\": \"APROVADO\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/{{t4StudentId}}/enrollments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "{{t4StudentId}}",
+            "enrollments"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
