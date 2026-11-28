@@ -175,18 +175,18 @@
       ]
     },
     {
-      "name": "New Request",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": ""
-        }
-      },
-      "response": []
-    },
-    {
       "name": "Teste 2 - Login Invalido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 401 Unauthorized\", function () {\r\n  pm.response.to.have.status(401);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta indica credenciais inválidas e não devolve token\", function () {\r\n  pm.expect(jsonData.token).to.be.undefined;\r\n  pm.expect(jsonData.message).to.include(\"errados\");\r\n});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [],
@@ -208,6 +208,45 @@
             "api",
             "auth",
             "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Teste 3 - Listar Estudantes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta devolve uma lista de estudantes\", function () {\r\n  pm.expect(jsonData).to.be.an(\"array\");\r\n  pm.expect(jsonData.length).to.be.greaterThan(0);\r\n  pm.expect(jsonData[0]).to.have.property(\"id\");\r\n  pm.expect(jsonData[0]).to.have.property(\"studentNumber\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
           ]
         }
       },
