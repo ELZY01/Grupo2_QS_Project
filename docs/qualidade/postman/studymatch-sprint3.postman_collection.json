@@ -251,6 +251,46 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 4 - Consultar Estudante por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Resposta devolve o estudante correto por ID\", function () {\r\n  pm.expect(jsonData).to.be.an(\"object\");\r\n  pm.expect(jsonData.id).to.eql(1);\r\n  pm.expect(jsonData.studentNumber).to.eql(\"20260001\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/students/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
