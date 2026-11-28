@@ -359,3 +359,18 @@
 .group-delete:hover:not(:disabled) {
   background: var(--danger-soft);
 }
+
+/* Docente: alunos por grupo ao lado de "Gerar grupos" (#106, R5) */
+.group-current-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.group-size-picker {
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-xs, 0.8rem);
+  color: var(--muted);
+}

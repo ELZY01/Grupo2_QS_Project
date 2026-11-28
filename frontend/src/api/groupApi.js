@@ -136,5 +136,47 @@ export function teacherGroupApi(courseUnitId) {
       request(`${groups(contextId)}/${groupId}`, json('PUT', { studentIds }), TEACHER_ERRORS),
     deleteGroup: (contextId, groupId) =>
       request(`${groups(contextId)}/${groupId}`, { method: 'DELETE' }, TEACHER_ERRORS),
+    // Separador "Trabalho": nome, enunciado, data de entrega e máximo de alunos por grupo.
+    updateContext: (contextId, info) => request(`${base}/${contextId}`, json('PUT', info), TEACHER_ERRORS),
   };
+}
+
+/**
+ * POST /api/teacher/documents/text (multipart, campo "file")
+ * Lê o texto de um PDF, Word (.docx) ou TXT para o enunciado do trabalho. Não guarda nada.
+ *
+ * @param {File} file documento escolhido pelo docente
+ * @returns {Promise<{ fileName: string, text: string, truncated: boolean }>}
+ */
+export function importDocumentText(file) {
+  const body = new FormData();
+  body.append('file', file);
+  return request('/teacher/documents/text', { method: 'POST', body }, {
+    400: 'Não foi possível ler esse ficheiro.',
+    403: 'Só os docentes podem importar enunciados.',
+    413: 'O ficheiro é demasiado grande (máximo 10 MB).',
+  });
+}
+
+/**
+ * GET /api/students/{id}/projects (#137)
+ * Separador "Projetos": UCs inscritas, os projetos de cada uma, o grupo do aluno com a explicação
+ * e as sugestões, e quantos projetos têm novidades (unreadCount).
+ */
+export function getStudentProjects(studentId) {
+  return request(`/students/${studentId}/projects`, {}, {
+    403: 'Não tens permissão para ver estes projetos.',
+    404: 'Estudante não encontrado.',
+  });
+}
+
+/**
+ * POST /api/students/{id}/projects/{contextId}/seen (#137)
+ * O aluno abriu o projeto: deixa de aparecer como novo até o docente o mudar.
+ */
+export function markProjectSeen(studentId, contextId) {
+  return request(`/students/${studentId}/projects/${contextId}/seen`, { method: 'POST' }, {
+    403: 'Só o próprio aluno pode marcar um projeto como visto.',
+    404: 'Projeto não encontrado.',
+  });
 }

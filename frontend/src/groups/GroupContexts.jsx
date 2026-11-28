@@ -5,7 +5,7 @@ import GroupForming from '../mascot/GroupForming.jsx';
 import { useMinimumDuration } from '../mascot/useMinimumDuration.js';
 import GroupEditor from './GroupEditor.jsx';
 import GroupResults from './GroupResults.jsx';
-import { describePlan, planGroups } from './groupPlan.js';
+import { GROUP_SIZE_OPTIONS, describeGroupSize, describePlan, planGroups } from './groupPlan.js';
 import './groups.css';
 
 const formatDate = (value) => (value ? new Date(value).toLocaleString('pt-PT') : null);
@@ -24,6 +24,7 @@ const ADMIN_API = {
 function describeContext(context) {
   const parts = [];
   if (context.studentCount != null) parts.push(`${context.studentCount} alunos`);
+  if (context.groupSize) parts.push(describeGroupSize(context.groupSize));
   if (context.generatedAt) parts.push(`gerado em ${formatDate(context.generatedAt)}`);
   else if (context.generationNumber) parts.push('grupos feitos à mão');
   else parts.push('por gerar');
@@ -45,6 +46,8 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
   const [loadError, setLoadError] = useState(null);
 
   const [name, setName] = useState('');
+  // Máximo de alunos por grupo (só o docente escolhe, #106 R5); '' = equilibrado (4 ou 5).
+  const [groupSize, setGroupSize] = useState('');
   const [selected, setSelected] = useState(() => new Set());
   const [creating, setCreating] = useState(false);
   const [formError, setFormError] = useState(null);
@@ -53,6 +56,7 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
   const [generation, setGeneration] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [resultError, setResultError] = useState(null);
+  const [savingSize, setSavingSize] = useState(false);
   const showForming = useMinimumDuration(generating);
 
   const loadContexts = useCallback(async () => {
@@ -85,7 +89,8 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
   };
 
   const count = selected.size;
-  const possible = planGroups(count) !== null;
+  const chosenSize = manage && groupSize ? Number(groupSize) : null;
+  const possible = planGroups(count, chosenSize) !== null;
 
   const updateCurrent = (changes) => {
     const updated = { ...current, ...changes };
@@ -101,14 +106,17 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
       return;
     }
     if (!possible) {
-      setFormError(describePlan(count));
+      setFormError(describePlan(count, chosenSize));
       return;
     }
     setCreating(true);
     try {
       // O endpoint do admin não devolve o nº de alunos; já o sabemos.
-      const created = { studentCount: count, ...(await api.create({ name: name.trim(), studentIds: [...selected] })) };
+      const request = { name: name.trim(), studentIds: [...selected] };
+      if (chosenSize) request.groupSize = chosenSize;
+      const created = { studentCount: count, ...(await api.create(request)) };
       setName('');
+      setGroupSize('');
       setSelected(new Set());
       setContexts((list) => [created, ...list.filter((c) => c.id !== created.id)]);
       openContext(created);
@@ -156,6 +164,26 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
     }
   };
 
+  // O docente muda quantos alunos quer por grupo antes de gerar (#106, R5).
+  // Guarda-se no trabalho (o resto da informação fica igual) e vale para a próxima geração.
+  const handleGroupSize = async (value) => {
+    setSavingSize(true);
+    setResultError(null);
+    try {
+      const saved = await api.updateContext(current.id, {
+        name: current.name,
+        description: current.description ?? null,
+        dueDate: current.dueDate ?? null,
+        groupSize: value ? Number(value) : null,
+      });
+      updateCurrent(saved);
+    } catch (error) {
+      setResultError(error.message);
+    } finally {
+      setSavingSize(false);
+    }
+  };
+
   // Ajuste manual do admin (#75): o backend devolve a geração com as médias recalculadas.
   const handleSwap = async (studentIdA, studentIdB) => {
     setGeneration(await api.swap(current.id, studentIdA, studentIdB));
@@ -195,6 +223,17 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
             />
           </label>
 
+          {manage && (
+            <label>
+              Alunos por grupo
+              <select value={groupSize} onChange={(e) => setGroupSize(e.target.value)}>
+                {GROUP_SIZE_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+            </label>
+          )}
+
           <fieldset className="group-students">
             <legend>Alunos elegíveis</legend>
             {students.length === 0 ? (
@@ -221,7 +260,7 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
           </fieldset>
 
           <p className={`group-plan ${count > 0 && !possible ? 'warn' : ''}`} aria-live="polite">
-            {describePlan(count)}
+            {describePlan(count, chosenSize)}
           </p>
 
           {formError && <p className="group-error" role="alert">{formError}</p>}
@@ -265,13 +304,30 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
               <p>
                 {[
                   current.studentCount != null && `${current.studentCount} alunos`,
+                  manage && describeGroupSize(current.groupSize),
                   current.generatedAt && `última geração em ${formatDate(current.generatedAt)}`,
                 ].filter(Boolean).join(' · ')}
               </p>
             </div>
-            <button type="button" className="btn-primary" onClick={handleGenerate} disabled={showForming}>
-              {current.generatedAt || hasGroups ? 'Gerar de novo' : 'Gerar grupos'}
-            </button>
+            <div className="group-current-actions">
+              {manage && api.updateContext && (
+                <label className="group-size-picker">
+                  Alunos por grupo
+                  <select
+                    value={current.groupSize ? String(current.groupSize) : ''}
+                    onChange={(e) => handleGroupSize(e.target.value)}
+                    disabled={savingSize || showForming}
+                  >
+                    {GROUP_SIZE_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>{o.label}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <button type="button" className="btn-primary" onClick={handleGenerate} disabled={showForming || savingSize}>
+                {current.generatedAt || hasGroups ? 'Gerar de novo' : 'Gerar grupos'}
+              </button>
+            </div>
           </header>
 
           {!manage && generations.length > 1 && (
@@ -298,7 +354,10 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
             generation && (
               <>
                 {hasGroups || !manage ? (
-                  <GroupResults generation={generation} onSwap={manage ? undefined : handleSwap} />
+                  <GroupResults
+                    generation={generation}
+                    onSwap={manage ? undefined : handleSwap}
+                  />
                 ) : (
                   <p>Ainda não há grupos. Carrega em “Gerar grupos” ou cria um grupo à mão.</p>
                 )}
@@ -306,6 +365,7 @@ export default function GroupContexts({ api = ADMIN_API, manage = false }) {
                   <GroupEditor
                     key={`${current.id}-${generation.generationNumber}`}
                     generation={generation}
+                    groupSize={current.groupSize ?? null}
                     onCreate={(ids) => handleEdit(() => api.createGroup(current.id, ids))}
                     onUpdate={(groupId, ids) => handleEdit(() => api.updateGroup(current.id, groupId, ids))}
                     onDelete={(groupId) => handleEdit(() => api.deleteGroup(current.id, groupId))}
