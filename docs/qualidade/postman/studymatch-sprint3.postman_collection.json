@@ -388,6 +388,54 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 4.1 - Criar Aluno (Fluxo)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\npm.environment.set(\"t4StudentId\", jsonData.id);\r\n\r\npm.test(\"ID do aluno guardado em t4StudentId\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"studentNumber\": \"2026801\",\r\n  \"name\": \"Aluno Fluxo Sprint 3\",\r\n  \"email\": \"aluno.fluxo801@example.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
