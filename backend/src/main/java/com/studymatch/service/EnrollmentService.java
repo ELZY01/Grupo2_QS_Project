@@ -16,6 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -74,6 +76,15 @@ public class EnrollmentService {
                         "Unidade curricular não encontrada."
                 ));
 
+        // Cada UC só existe num semestre do plano de estudos:
+        // uma UC do 1.º semestre não pode ter inscrições no 2.º.
+        Integer unitSemester = courseUnit.getSemester();
+        if (unitSemester != null && unitSemester >= 1
+                && !unitSemester.equals(request.semester())) {
+            badRequest(courseUnit.getName() + " é do " + unitSemester
+                    + ".º semestre, não do " + request.semester() + ".º.");
+        }
+
         // Consulta as tentativas anteriores do estudante nesta UC.
         List<Enrollment> previousAttempts =
                 enrollmentRepository
@@ -121,6 +132,36 @@ public class EnrollmentService {
                 .stream()
                 .map(EnrollmentResponse::from)
                 .toList();
+    }
+
+    /**
+     * Apaga uma inscrição do histórico de um estudante (ex.: registada por engano).
+     *
+     * As tentativas que ficam nessa UC são renumeradas (1, 2, 3...),
+     * para o número da tentativa continuar a contar as inscrições reais.
+     */
+    @Transactional
+    public void deleteEnrollment(Long studentId, Long enrollmentId) {
+
+        Enrollment enrollment = enrollmentRepository.findById(enrollmentId)
+                .filter(e -> e.getStudent().getId().equals(studentId))
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Inscrição não encontrada neste estudante."
+                ));
+
+        Long courseUnitId = enrollment.getCourseUnit().getId();
+        enrollmentRepository.delete(enrollment);
+        // O delete tem de chegar à base de dados antes das renumerações.
+        enrollmentRepository.flush();
+
+        List<Enrollment> remaining = new ArrayList<>(enrollmentRepository
+                .findByStudentIdAndCourseUnitIdOrderByAttemptNumberDesc(studentId, courseUnitId));
+        Collections.reverse(remaining);
+        for (int i = 0; i < remaining.size(); i++) {
+            remaining.get(i).setAttemptNumber(i + 1);
+        }
+        enrollmentRepository.saveAll(remaining);
     }
 
     /**
