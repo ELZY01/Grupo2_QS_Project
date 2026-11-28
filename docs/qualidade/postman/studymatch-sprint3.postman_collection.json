@@ -291,6 +291,54 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 5 - Criar Estudante",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Estudante criado com ID e campos esperados\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n  pm.expect(jsonData.studentNumber).to.eql(\"2027000\");\r\n  pm.expect(jsonData.name).to.eql(\"Estudante Teste Sprint 3\");\r\n  pm.expect(jsonData.email).to.eql(\"estudante.sprint3@examplee.com\");\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"studentNumber\": \"2027000\",\r\n  \"name\": \"Estudante Teste Sprint 3\",\r\n  \"email\": \"estudante.sprint3@examplee.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
