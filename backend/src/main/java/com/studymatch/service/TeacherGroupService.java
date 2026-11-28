@@ -5,6 +5,7 @@ import com.studymatch.dto.GeneratedGroupResponse.GroupStudentResponse;
 import com.studymatch.dto.GroupMembersRequest;
 import com.studymatch.dto.TeacherGroupContextResponse;
 import com.studymatch.dto.TeacherGroupsResponse;
+import com.studymatch.dto.UpdateGroupContextRequest;
 import com.studymatch.grouping.GroupCandidate;
 import com.studymatch.grouping.GroupFormation;
 import com.studymatch.grouping.GroupMembershipRules;
@@ -59,6 +60,12 @@ import java.util.stream.Collectors;
 public class TeacherGroupService {
 
     private static final double EPSILON = 1e-9;
+
+    /** O nome vai para group_contexts.name (VARCHAR 255). */
+    static final int MAX_NAME_LENGTH = 255;
+
+    /** Chega para o texto de um enunciado de várias páginas. */
+    static final int MAX_DESCRIPTION_LENGTH = 50_000;
 
     private final CourseUnitRepository courseUnits;
     private final CourseUnitTeacherRepository teachers;
@@ -123,11 +130,55 @@ public class TeacherGroupService {
         GroupMembershipRules.requireNoRepeated(request.studentIds());
         GroupMembershipRules.requireEnrolled(request.studentIds(), enrolledStudents.keySet());
 
-        GroupContext context = contexts.save(new GroupContext(request.name().trim(), courseUnitId));
+        GroupContext draft = new GroupContext(request.name().trim(), courseUnitId);
+        draft.setGroupSize(validGroupSize(request.groupSize()));
+        GroupContext context = contexts.save(draft);
         contextStudents.saveAll(request.studentIds().stream()
                 .map(id -> new GroupContextStudent(context, enrolledStudents.get(id)))
                 .toList());
         return toContextResponse(context, request.studentIds().size());
+    }
+
+    /**
+     * Separador "Trabalho": o docente guarda o nome, o enunciado (escrito ou importado de um
+     * documento), a data de entrega e quantos alunos quer por grupo (R5).
+     * O tamanho só conta na próxima geração; os grupos já gerados não mudam.
+     */
+    @Transactional
+    public TeacherGroupContextResponse updateContext(Long teacherId, Long courseUnitId, Long contextId,
+                                                     UpdateGroupContextRequest request) {
+        GroupContext context = findContext(teacherId, courseUnitId, contextId);
+        if (request == null || request.name() == null || request.name().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O nome do trabalho é obrigatório.");
+        }
+        if (request.name().trim().length() > MAX_NAME_LENGTH) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "O nome do trabalho pode ter até " + MAX_NAME_LENGTH + " caracteres.");
+        }
+        String description = request.description() == null || request.description().isBlank()
+                ? null
+                : request.description().strip();
+        if (description != null && description.length() > MAX_DESCRIPTION_LENGTH) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "O enunciado pode ter até " + MAX_DESCRIPTION_LENGTH + " caracteres.");
+        }
+        context.setName(request.name().trim());
+        context.setDescription(description);
+        context.setDueDate(request.dueDate());
+        context.setGroupSize(validGroupSize(request.groupSize()));
+        context.touch();
+        contexts.save(context);
+        return toContextResponse(context, contextStudents.findByContext_Id(contextId).size());
+    }
+
+    /** {@code null} = equilibrado (4 ou 5); senão tem de estar entre 2 e 10. */
+    private static Integer validGroupSize(Integer groupSize) {
+        if (groupSize != null
+                && (groupSize < GroupFormation.MIN_CHOSEN_SIZE || groupSize > GroupFormation.MAX_CHOSEN_SIZE)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "O número de alunos por grupo tem de estar entre "
+                    + GroupFormation.MIN_CHOSEN_SIZE + " e " + GroupFormation.MAX_CHOSEN_SIZE + ".");
+        }
+        return groupSize;
     }
 
     /**
@@ -138,6 +189,7 @@ public class TeacherGroupService {
     public TeacherGroupsResponse generate(Long teacherId, Long courseUnitId, Long contextId) {
         GroupContext context = findContext(teacherId, courseUnitId, contextId);
         generation.generateGroups(contextId);
+        context.touch();
         return currentGroups(context, false);
     }
 
@@ -162,7 +214,8 @@ public class TeacherGroupService {
 
         Map<Long, Student> enrolledStudents = enrolledStudents(courseUnitId);
         GroupMembershipRules.validateMembers(studentIds, enrolledStudents.keySet(),
-                groupOfStudent(contextId, generationNumber), null, GroupSizeLimits.DEFAULT);
+                groupOfStudent(contextId, generationNumber), null,
+                GroupSizeLimits.forGroupSize(context.getGroupSize()));
         addToContextIfMissing(context, studentIds, enrolledStudents);
 
         int number = groups.findByContext_IdAndGenerationNumberOrderByGroupNumberAsc(contextId, generationNumber)
@@ -175,6 +228,8 @@ public class TeacherGroupService {
                 .map(id -> new GroupMember(group, enrolledStudents.get(id), contextId, generationNumber))
                 .toList());
 
+        // O ajuste manual conta como novidade para os alunos (notificação em "Projetos").
+        context.touch();
         return currentGroups(context, true);
     }
 
@@ -192,7 +247,8 @@ public class TeacherGroupService {
 
         Map<Long, Student> enrolledStudents = enrolledStudents(courseUnitId);
         GroupMembershipRules.validateMembers(studentIds, enrolledStudents.keySet(),
-                groupOfStudent(contextId, generationNumber), group.getGroupNumber(), GroupSizeLimits.DEFAULT);
+                groupOfStudent(contextId, generationNumber), group.getGroupNumber(),
+                GroupSizeLimits.forGroupSize(context.getGroupSize()));
         addToContextIfMissing(context, studentIds, enrolledStudents);
 
         // Só se apaga quem sai e só se insere quem entra: os que ficam não mudam,
@@ -211,6 +267,8 @@ public class TeacherGroupService {
                 .map(id -> new GroupMember(group, enrolledStudents.get(id), contextId, generationNumber))
                 .toList());
 
+        // O ajuste manual conta como novidade para os alunos (notificação em "Projetos").
+        context.touch();
         return currentGroups(context, true);
     }
 
@@ -225,6 +283,8 @@ public class TeacherGroupService {
         members.deleteAll(members.findByGroup_IdOrderByStudent_StudentNumberAsc(groupId));
         groups.delete(group);
 
+        // O ajuste manual conta como novidade para os alunos (notificação em "Projetos").
+        context.touch();
         return currentGroups(context, true);
     }
 
@@ -342,7 +402,8 @@ public class TeacherGroupService {
 
     private TeacherGroupContextResponse toContextResponse(GroupContext context, int studentCount) {
         return new TeacherGroupContextResponse(context.getId(), context.getCourseUnitId(), context.getName(),
-                studentCount, context.getCreatedAt(), context.getGeneratedAt(), currentGeneration(context.getId()));
+                studentCount, context.getCreatedAt(), context.getGeneratedAt(), currentGeneration(context.getId()),
+                context.getDescription(), context.getDueDate(), context.getGroupSize());
     }
 
     /**
