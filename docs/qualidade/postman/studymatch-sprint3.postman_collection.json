@@ -616,6 +616,47 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 4.6 - Consultar Grupos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\nconst targetStudentId = Number(pm.environment.get(\"t4StudentId\"));\r\n\r\npm.test(\"Grupos consultados incluem o aluno do fluxo\", function () {\r\n  pm.expect(jsonData).to.be.an(\"array\");\r\n  pm.expect(jsonData.length).to.be.greaterThan(0);\r\n\r\n  const hasStudent = jsonData.some((group) =>\r\n    group.members.some((member) => member.studentId === targetStudentId)\r\n  );\r\n  pm.expect(hasStudent).to.be.true;\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/group-contexts/{{t4ContextId}}/groups",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "group-contexts",
+            "{{t4ContextId}}",
+            "groups"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
