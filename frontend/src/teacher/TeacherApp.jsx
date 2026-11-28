@@ -5,6 +5,7 @@ import AcademicHistory from '../components/AcademicHistory';
 import CompetencyProfile from '../components/CompetencyProfile';
 import GroupContexts from '../groups/GroupContexts.jsx';
 import CourseUnitWork from './CourseUnitWork.jsx';
+import TeacherMessages from './TeacherMessages.jsx';
 import '../App.css';
 import './teacher.css';
 
@@ -14,6 +15,7 @@ const SECTIONS = [
   { id: 'students', label: 'Alunos' },
   { id: 'work', label: 'Trabalho' },
   { id: 'groups', label: 'Grupos' },
+  { id: 'messages', label: 'Mensagens' },
 ];
 
 /**
@@ -113,6 +115,9 @@ export default function TeacherApp({ name, onLogout }) {
 
             {section === 'students' && <CourseUnitStudents key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />}
             {section === 'work' && <CourseUnitWork key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />}
+            {section === 'messages' && (
+              <TeacherMessages key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />
+            )}
             {section === 'groups' && (
               <CourseUnitGroups key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />
             )}
