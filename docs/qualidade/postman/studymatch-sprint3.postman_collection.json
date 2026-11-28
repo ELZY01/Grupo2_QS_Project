@@ -339,6 +339,55 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Teste 6 - Atualizar Estudante",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 OK\", function () {\r\n  pm.response.to.have.status(200);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Estudante atualizado com os novos dados\", function () {\r\n  pm.expect(jsonData.id).to.eql(1);\r\n  pm.expect(jsonData.studentNumber).to.eql(\"20260001\");\r\n  pm.expect(jsonData.academicYear).to.eql(3);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"studentNumber\": \"20260001\",\r\n  \"name\": \"Estudante Teste Atualizado\",\r\n  \"email\": \"estudante.teste@example.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 3\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/students/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
     }
   ]
 }
