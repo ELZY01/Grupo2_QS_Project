@@ -1,6 +1,6 @@
 
 -- ============================================================
--- V4 - Criacao das tabelas de formacao automatica de grupos
+-- V7 - Criacao das tabelas de formacao automatica de grupos
 -- Issue #68
 -- ============================================================
 
