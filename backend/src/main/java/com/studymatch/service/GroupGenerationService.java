@@ -1,16 +1,21 @@
-
 package com.studymatch.service;
 
 import com.studymatch.dto.CreateGroupContextRequest;
 import com.studymatch.dto.GeneratedGroupResponse;
 import com.studymatch.dto.GroupContextResponse;
+import com.studymatch.dto.SwapStudentsRequest;
+import com.studymatch.dto.SwapStudentsResponse;
 import com.studymatch.grouping.FormedGroup;
 import com.studymatch.grouping.GroupCandidate;
 import com.studymatch.grouping.GroupFormation;
 import com.studymatch.grouping.GroupFormationResult;
+import com.studymatch.grouping.GroupStatistics;
+import com.studymatch.grouping.GroupSwapRules;
+import com.studymatch.model.Competency;
 import com.studymatch.model.GroupContext;
 import com.studymatch.model.GroupContextStudent;
 import com.studymatch.model.GroupMember;
+import com.studymatch.model.GroupSwapLog;
 import com.studymatch.model.Student;
 import com.studymatch.model.StudentGroup;
 import com.studymatch.profile.StudentProfile;
@@ -18,6 +23,7 @@ import com.studymatch.repository.CompetencyRepository;
 import com.studymatch.repository.GroupContextRepository;
 import com.studymatch.repository.GroupContextStudentRepository;
 import com.studymatch.repository.GroupMemberRepository;
+import com.studymatch.repository.GroupSwapLogRepository;
 import com.studymatch.repository.StudentGroupRepository;
 import com.studymatch.repository.StudentRepository;
 
@@ -31,16 +37,20 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
 @Service
 public class GroupGenerationService {
 
+    private static final double EPSILON = 1e-9;
+
     private final GroupContextRepository contextRepository;
     private final GroupContextStudentRepository contextStudentRepository;
     private final StudentGroupRepository studentGroupRepository;
     private final GroupMemberRepository groupMemberRepository;
+    private final GroupSwapLogRepository groupSwapLogRepository;
     private final StudentRepository studentRepository;
     private final CompetencyRepository competencyRepository;
     private final ProfileService profileService;
@@ -51,6 +61,7 @@ public class GroupGenerationService {
             GroupContextStudentRepository contextStudentRepository,
             StudentGroupRepository studentGroupRepository,
             GroupMemberRepository groupMemberRepository,
+            GroupSwapLogRepository groupSwapLogRepository,
             StudentRepository studentRepository,
             CompetencyRepository competencyRepository,
             ProfileService profileService,
@@ -60,6 +71,7 @@ public class GroupGenerationService {
         this.contextStudentRepository = contextStudentRepository;
         this.studentGroupRepository = studentGroupRepository;
         this.groupMemberRepository = groupMemberRepository;
+        this.groupSwapLogRepository = groupSwapLogRepository;
         this.studentRepository = studentRepository;
         this.competencyRepository = competencyRepository;
         this.profileService = profileService;
@@ -242,6 +254,201 @@ public class GroupGenerationService {
         contextRepository.save(context);
 
         return getGenerationResponse(contextId, generationNumber);
+    }
+
+    /**
+     * Troca dois alunos entre grupos distintos da geração mais recente de um contexto (Issue #112).
+     */
+    @Transactional
+    public SwapStudentsResponse swapStudents(Long contextId,
+                                             SwapStudentsRequest request,
+                                             String performedBy) {
+        GroupContext context = findContext(contextId);
+
+        if (request == null || request.firstStudentId() == null || request.secondStudentId() == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Os IDs dos dois alunos a trocar são obrigatórios."
+            );
+        }
+
+        Long firstStudentId = request.firstStudentId();
+        Long secondStudentId = request.secondStudentId();
+
+        studentRepository.findById(firstStudentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Estudante não encontrado: " + firstStudentId
+                ));
+
+        studentRepository.findById(secondStudentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Estudante não encontrado: " + secondStudentId
+                ));
+
+        List<StudentGroup> allGroups = studentGroupRepository
+                .findByContext_IdOrderByGenerationNumberDescGroupNumberAsc(contextId);
+
+        if (allGroups.isEmpty()) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Não existem grupos gerados para este contexto."
+            );
+        }
+
+        int currentGeneration = allGroups.get(0).getGenerationNumber();
+        List<GroupMember> generationMembers = groupMemberRepository
+                .findByContextIdAndGenerationNumber(contextId, currentGeneration);
+
+        GroupMember firstMember = generationMembers.stream()
+                .filter(m -> m.getStudent().getId().equals(firstStudentId))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "O aluno " + firstStudentId + " não pertence a nenhum grupo deste contexto."
+                ));
+
+        GroupMember secondMember = generationMembers.stream()
+                .filter(m -> m.getStudent().getId().equals(secondStudentId))
+                .findFirst()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "O aluno " + secondStudentId + " não pertence a nenhum grupo deste contexto."
+                ));
+
+        StudentGroup firstGroup = firstMember.getGroup();
+        StudentGroup secondGroup = secondMember.getGroup();
+
+        try {
+            GroupSwapRules.validateDifferentGroups(
+                    firstStudentId,
+                    firstGroup.getId(),
+                    secondStudentId,
+                    secondGroup.getId()
+            );
+        } catch (IllegalArgumentException ex) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
+        }
+
+        Integer firstPreviousGroupNumber = firstGroup.getGroupNumber();
+        Integer secondPreviousGroupNumber = secondGroup.getGroupNumber();
+
+        Student firstStudent = firstMember.getStudent();
+        Student secondStudent = secondMember.getStudent();
+
+        groupMemberRepository.delete(firstMember);
+        groupMemberRepository.delete(secondMember);
+        groupMemberRepository.flush();
+
+        groupMemberRepository.save(new GroupMember(
+                secondGroup,
+                firstStudent,
+                contextId,
+                currentGeneration
+        ));
+        groupMemberRepository.save(new GroupMember(
+                firstGroup,
+                secondStudent,
+                contextId,
+                currentGeneration
+        ));
+
+        List<StudentGroup> updatedGroups = studentGroupRepository
+                .findByContext_IdAndGenerationNumberOrderByGroupNumberAsc(
+                        contextId,
+                        currentGeneration
+                );
+
+        List<String> competencyCodes = competencyRepository
+                .findAllByOrderByIdAsc()
+                .stream()
+                .map(Competency::getCode)
+                .toList();
+
+        List<List<GroupCandidate>> candidatesByGroup = new ArrayList<>();
+        for (StudentGroup group : updatedGroups) {
+            List<GroupCandidate> groupCandidates = groupMemberRepository
+                    .findByGroup_IdOrderByStudent_StudentNumberAsc(group.getId())
+                    .stream()
+                    .map(member -> {
+                        Student s = member.getStudent();
+                        StudentProfile profile = profileService.getStudentProfile(s.getId());
+                        return GroupCandidate.fromProfile(
+                                s.getId(),
+                                s.getStudentNumber(),
+                                s.getName(),
+                                profile
+                        );
+                    })
+                    .toList();
+            candidatesByGroup.add(groupCandidates);
+        }
+
+        double maxAverageGap = GroupFormation.MAX_AVERAGE_GAP;
+        double averageSpread = 0.0;
+        boolean balanced = true;
+
+        if (!competencyCodes.isEmpty() && !candidatesByGroup.isEmpty()) {
+            List<GroupStatistics> statistics =
+                    GroupStatistics.ofAll(competencyCodes, candidatesByGroup);
+
+            for (int i = 0; i < updatedGroups.size(); i++) {
+                GroupStatistics stats = statistics.get(i);
+                updatedGroups.get(i).updateAverages(stats.average(), stats.gapToOthers());
+            }
+            studentGroupRepository.saveAll(updatedGroups);
+
+            double maxAvg = statistics.stream()
+                    .mapToDouble(GroupStatistics::average)
+                    .max()
+                    .orElse(0.0);
+            double minAvg = statistics.stream()
+                    .mapToDouble(GroupStatistics::average)
+                    .min()
+                    .orElse(0.0);
+            averageSpread = maxAvg - minAvg;
+            balanced = averageSpread <= maxAverageGap + EPSILON;
+        }
+
+        String actor = (performedBy == null || performedBy.isBlank()) ? "ADMIN" : performedBy;
+        GroupSwapLog savedLog = groupSwapLogRepository.save(new GroupSwapLog(
+                context,
+                currentGeneration,
+                actor,
+                firstStudentId,
+                firstPreviousGroupNumber,
+                secondStudentId,
+                secondPreviousGroupNumber
+        ));
+
+        String warning = balanced
+                ? null
+                : "Aviso: a diferença entre a maior e a menor média de grupo ("
+                + String.format(Locale.US, "%.2f", averageSpread)
+                + ") ultrapassou o limite recomendado de "
+                + String.format(Locale.US, "%.1f", maxAverageGap) + " (RN24).";
+
+        SwapStudentsResponse.SwapAudit audit = new SwapStudentsResponse.SwapAudit(
+                savedLog.getId(),
+                savedLog.getPerformedBy(),
+                savedLog.getSwappedAt(),
+                savedLog.getFirstStudentId(),
+                savedLog.getFirstPreviousGroupNumber(),
+                savedLog.getSecondStudentId(),
+                savedLog.getSecondPreviousGroupNumber()
+        );
+
+        return new SwapStudentsResponse(
+                contextId,
+                currentGeneration,
+                maxAverageGap,
+                averageSpread,
+                balanced,
+                warning,
+                audit,
+                getGenerationResponse(contextId, currentGeneration)
+        );
     }
 
     /**
