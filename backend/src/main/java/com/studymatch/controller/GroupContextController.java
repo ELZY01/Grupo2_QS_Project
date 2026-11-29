@@ -4,6 +4,9 @@ package com.studymatch.controller;
 import com.studymatch.dto.CreateGroupContextRequest;
 import com.studymatch.dto.GeneratedGroupResponse;
 import com.studymatch.dto.GroupContextResponse;
+import com.studymatch.dto.SwapStudentsRequest;
+import com.studymatch.dto.SwapStudentsResponse;
+import org.springframework.security.core.Authentication;
 import com.studymatch.grouping.ImpossibleGroupConfigurationException;
 import com.studymatch.service.GroupGenerationService;
 
@@ -77,6 +80,21 @@ public class GroupContextController {
         );
     }
 
+
+    @PostMapping("/{id}/swap")
+    public ResponseEntity<SwapStudentsResponse> swapStudents(
+            @PathVariable Long id,
+            @RequestBody SwapStudentsRequest request,
+            Authentication authentication) {
+        String performedBy = (authentication != null
+                && authentication.getName() != null
+                && !authentication.getName().isBlank())
+                ? authentication.getName()
+                : "ADMIN";
+        return ResponseEntity.ok(
+                groupGenerationService.swapStudents(id, request, performedBy)
+        );
+    }
     /**
      * Configuração impossível (ex.: 7 alunos) → 400 com a mensagem, como o frontend espera.
      * Sem isto a exceção chegava ao cliente como 500 (Issue #113, ADR-003 D1).
