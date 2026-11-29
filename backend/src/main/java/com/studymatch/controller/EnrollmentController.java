@@ -61,4 +61,20 @@ public class EnrollmentController {
 
         return enrollmentService.getStudentEnrollments(studentId);
     }
+
+    /**
+     * Apaga uma inscrição do histórico (só o admin, ver SecurityConfig).
+     *
+     * DELETE /api/students/{studentId}/enrollments/{enrollmentId}
+     *
+     * Devolve HTTP 204 quando a inscrição é apagada.
+     */
+    @DeleteMapping("/{enrollmentId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteEnrollment(
+            @PathVariable Long studentId,
+            @PathVariable Long enrollmentId) {
+
+        enrollmentService.deleteEnrollment(studentId, enrollmentId);
+    }
 }

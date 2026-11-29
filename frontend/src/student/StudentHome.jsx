@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { getStudentProjects, markProjectSeen } from '../api/groupApi';
 import { getProfile } from '../api/profileApi';
 import AcademicHistory from '../components/AcademicHistory';
 import CompetencyProfile from '../components/CompetencyProfile';
 import '../components/StudentRecords.css';
 import Mascot from '../mascot/Mascot.jsx';
 import { AREAS, pickMascot } from '../mascot/mascot.js';
+import EvaluationRequired from './EvaluationRequired.jsx';
+import StudentProjects from './StudentProjects.jsx';
+import { pendingEvaluations } from './projectStatus.js';
+import UnreadBadge from './UnreadBadge.jsx';
 import { useTabBar } from './useTabBar.js';
 
 // O que cada área acrescenta ao Pix em cada nível (igual à folha de design).
@@ -18,6 +23,7 @@ const UNLOCKS = {
 const TABS = [
   { id: 'pix', label: 'O meu Pix' },
   { id: 'grades', label: 'As minhas cadeiras' },
+  { id: 'projects', label: 'Projetos' },
   { id: 'profile', label: 'Como é calculado' },
 ];
 
@@ -26,8 +32,14 @@ const TABS = [
  */
 export default function StudentHome({ studentId, onLogout }) {
   const [tab, setTab] = useState('pix');
+  // Projeto aberto em "Projetos" e pedido para descer até à avaliação (aviso obrigatório, #26).
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [focusEvaluation, setFocusEvaluation] = useState(0);
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState(null);
+  // Projetos (#137): carregados logo à entrada, para a notificação aparecer no separador.
+  const [projects, setProjects] = useState(null);
+  const [projectsError, setProjectsError] = useState(null);
 
   const load = useCallback(() => {
     getProfile(studentId)
@@ -38,6 +50,37 @@ export default function StudentHome({ studentId, onLogout }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  const reloadProjects = useCallback(() => {
+    getStudentProjects(studentId)
+      .then((data) => {
+        setProjects(data);
+        setProjectsError(null);
+      })
+      .catch((err) => setProjectsError(err.message));
+  }, [studentId]);
+
+  // Vai buscar as novidades (projetos e mensagens dos chats) a cada 20 s.
+  useEffect(() => {
+    reloadProjects();
+    const id = setInterval(reloadProjects, 20000);
+    return () => clearInterval(id);
+  }, [reloadProjects]);
+
+  // Abrir um projeto com novidades apaga a notificação (aqui e no backend).
+  const openProject = (contextId) => {
+    setProjects((current) => {
+      if (!current) return current;
+      const clear = (list) => list.map((p) => (p.contextId === contextId ? { ...p, unread: false } : p));
+      return {
+        ...current,
+        unreadCount: Math.max(0, current.unreadCount - 1),
+        courseUnits: current.courseUnits.map((u) => ({ ...u, projects: clear(u.projects) })),
+        otherProjects: clear(current.otherProjects),
+      };
+    });
+    markProjectSeen(studentId, contextId).catch(() => {});
+  };
 
   const mascot = profile ? pickMascot(profile.competencies) : null;
   const navRef = useRef(null);
@@ -58,6 +101,10 @@ export default function StudentHome({ studentId, onLogout }) {
               onClick={() => setTab(t.id)}
             >
               {t.label}
+              {t.id === 'projects' && (
+                <UnreadBadge count={(projects?.unreadCount ?? 0) + (projects?.unreadMessages ?? 0)
+                  + pendingEvaluations(projects).length} />
+              )}
             </button>
           ))}
           {bar && (
@@ -142,8 +189,37 @@ export default function StudentHome({ studentId, onLogout }) {
           <AcademicHistory studentId={studentId} readOnly />
         )}
 
+        {tab === 'projects' && (
+          <StudentProjects
+            data={projects}
+            error={projectsError}
+            myCompetencies={profile?.competencies}
+            onOpen={openProject}
+            onChatRead={reloadProjects}
+            onChanged={reloadProjects}
+            selectedId={selectedProject}
+            onSelect={setSelectedProject}
+            focusEvaluation={focusEvaluation}
+          />
+        )}
+
         {tab === 'profile' && <CompetencyProfile studentId={studentId} />}
       </main>
+
+      {/* Avaliação obrigatória: só desaparece quando o aluno está no projeto a avaliar. */}
+      <EvaluationRequired
+        projects={pendingEvaluations(projects).filter(
+          (p) => !(tab === 'projects' && selectedProject === p.contextId),
+        )}
+        onEvaluate={(contextId) => {
+          setTab('projects');
+          setSelectedProject(contextId);
+          const project = pendingEvaluations(projects).find((p) => p.contextId === contextId);
+          if (project?.unread) openProject(contextId);
+          setFocusEvaluation((n) => n + 1);
+        }}
+        onLogout={onLogout}
+      />
     </div>
   );
 }

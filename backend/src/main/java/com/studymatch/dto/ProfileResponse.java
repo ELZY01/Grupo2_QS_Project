@@ -34,6 +34,9 @@ public record ProfileResponse(
      * @param quizLevel     resultado do quiz nesta competência, ou null
      * @param historyLevel  nível vindo das notas, ou null
      * @param contributions UCs que contribuíram para o nível histórico
+     * @param peerLevel        média das notas dos colegas nesta área (Issue #26), ou null
+     * @param peerEvaluators   quantos colegas avaliaram (0 sem avaliação)
+     * @param levelBeforePeers nível antes da avaliação dos colegas, ou null se ela não entrou
      */
     public record CompetencyProfile(
             String code,
@@ -43,6 +46,15 @@ public record ProfileResponse(
             double quizWeight,
             Double quizLevel,
             Double historyLevel,
-            List<Contribution> contributions) {
+            List<Contribution> contributions,
+            Double peerLevel,
+            int peerEvaluators,
+            Double levelBeforePeers) {
+
+        /** Competência sem avaliação dos colegas (como antes da #26). */
+        public CompetencyProfile(String code, String name, Double level, LevelOrigin origin, double quizWeight,
+                                 Double quizLevel, Double historyLevel, List<Contribution> contributions) {
+            this(code, name, level, origin, quizWeight, quizLevel, historyLevel, contributions, null, 0, null);
+        }
     }
 }

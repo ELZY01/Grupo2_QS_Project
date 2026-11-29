@@ -24,6 +24,16 @@ public record GroupSizeLimits(int min, int max) {
         }
     }
 
+    /**
+     * Limites de um contexto com o máximo de alunos por grupo escolhido pelo docente.
+     * Sem máximo ({@code null}) é equilibrado: {@link #DEFAULT}. Com máximo, o ajuste manual
+     * aceita de 1 até esse máximo (a geração pode dar grupos com menos, ver
+     * {@link SnakeGroupFormation#planSizes(int, Integer)}).
+     */
+    public static GroupSizeLimits forGroupSize(Integer groupSize) {
+        return groupSize == null ? DEFAULT : new GroupSizeLimits(1, groupSize);
+    }
+
     /** {@code true} se um grupo com {@code size} alunos respeita os limites. */
     public boolean allows(int size) {
         return size >= min && size <= max;

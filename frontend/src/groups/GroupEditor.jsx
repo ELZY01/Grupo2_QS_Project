@@ -12,10 +12,13 @@ const NEW_GROUP = 'new';
  * tira-se do grupo onde está (fica sem grupo) e junta-se ao outro.
  * O backend valida tudo outra vez e responde 409 com a mensagem a mostrar.
  *
- * @param {{ generation: object, onCreate: Function, onUpdate: Function, onDelete: Function }} props
+ * @param {{ generation: object, groupSize?: number | null, onCreate: Function, onUpdate: Function, onDelete: Function }} props
+ *   groupSize: máximo de alunos por grupo escolhido no trabalho (vazio = 4 ou 5)
  */
-export default function GroupEditor({ generation, onCreate, onUpdate, onDelete }) {
+export default function GroupEditor({ generation, groupSize = null, onCreate, onUpdate, onDelete }) {
   const { groups = [], unassigned = [] } = generation;
+  // Para criar um grupo novo é preciso ter alunos sem grupo que cheguem ao mínimo.
+  const minNew = groupSize ? 1 : MIN_GROUP_SIZE;
   const [target, setTarget] = useState('');
   const [selected, setSelected] = useState(() => new Set());
   const [error, setError] = useState(null);
@@ -56,7 +59,7 @@ export default function GroupEditor({ generation, onCreate, onUpdate, onDelete }
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const message = groupSizeError(selected.size);
+    const message = groupSizeError(selected.size, groupSize);
     if (message) {
       setError(message);
       return;
@@ -81,8 +84,8 @@ export default function GroupEditor({ generation, onCreate, onUpdate, onDelete }
           {groups.map((g) => (
             <option key={g.id} value={String(g.id)}>Grupo {g.number}</option>
           ))}
-          <option value={NEW_GROUP} disabled={unassigned.length < MIN_GROUP_SIZE}>
-            Novo grupo{unassigned.length < MIN_GROUP_SIZE ? ` (precisa de ${MIN_GROUP_SIZE} alunos sem grupo)` : ''}
+          <option value={NEW_GROUP} disabled={unassigned.length < minNew}>
+            Novo grupo{unassigned.length < minNew ? ` (precisa de ${minNew} aluno${minNew === 1 ? '' : 's'} sem grupo)` : ''}
           </option>
         </select>
       </label>

@@ -11,15 +11,18 @@ import com.studymatch.model.Student;
 import com.studymatch.profile.AcademicResult;
 import com.studymatch.profile.CompetencyLevel;
 import com.studymatch.profile.CompetencyWeight;
+import com.studymatch.profile.PeerAdjustment;
 import com.studymatch.profile.ProfileCalculator;
 import com.studymatch.profile.StudentProfile;
 import com.studymatch.repository.AnswerRepository;
 import com.studymatch.repository.CompetencyRepository;
 import com.studymatch.repository.CourseUnitCompetencyRepository;
 import com.studymatch.repository.EnrollmentRepository;
+import com.studymatch.repository.PeerEvaluationRepository;
 import com.studymatch.repository.QuizSubmissionRepository;
 import com.studymatch.repository.StudentRepository;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -47,6 +50,12 @@ public class ProfileService {
     private final QuizSubmissionRepository quizSubmissionRepository;
     private final AnswerRepository answerRepository;
 
+    /**
+     * Avaliações entre pares (Issue #26). Pode ser null quando o serviço é criado sem elas
+     * (testes antigos): nesse caso o perfil não usa a avaliação dos colegas.
+     */
+    private final PeerEvaluationRepository peerEvaluationRepository;
+
     private final ProfileCalculator calculator = new ProfileCalculator();
 
     public ProfileService(
@@ -57,6 +66,24 @@ public class ProfileService {
             QuizSubmissionRepository quizSubmissionRepository,
             AnswerRepository answerRepository) {
 
+        this(studentRepository, enrollmentRepository, competencyRepository, courseUnitCompetencyRepository,
+                quizSubmissionRepository, answerRepository, null);
+    }
+
+    /**
+     * Construtor usado pelo Spring: com as avaliações entre pares (Issue #26).
+     */
+    @Autowired
+    public ProfileService(
+            StudentRepository studentRepository,
+            EnrollmentRepository enrollmentRepository,
+            CompetencyRepository competencyRepository,
+            CourseUnitCompetencyRepository courseUnitCompetencyRepository,
+            QuizSubmissionRepository quizSubmissionRepository,
+            AnswerRepository answerRepository,
+            PeerEvaluationRepository peerEvaluationRepository) {
+
+        this.peerEvaluationRepository = peerEvaluationRepository;
         this.studentRepository = studentRepository;
         this.enrollmentRepository = enrollmentRepository;
         this.competencyRepository = competencyRepository;
@@ -79,7 +106,19 @@ public class ProfileService {
                         "Estudante não encontrado."
                 ));
 
-        return calculateStudentProfile(studentId);
+        return PeerAdjustment.apply(calculateStudentProfile(studentId), peerScores(studentId));
+    }
+
+    /**
+     * Média das notas que os colegas deram ao aluno em cada área (Issue #26).
+     */
+    private Map<String, PeerAdjustment.PeerScore> peerScores(Long studentId) {
+        if (peerEvaluationRepository == null) {
+            return Map.of();
+        }
+        return PeerAdjustment.averages(peerEvaluationRepository.findByEvaluatedId(studentId).stream()
+                .map(e -> new PeerAdjustment.Rating(e.getEvaluatorId(), e.getCompetencyCode(), e.getScore()))
+                .toList());
     }
 
     /**
@@ -94,7 +133,11 @@ public class ProfileService {
                         "Estudante não encontrado."
                 ));
 
-        StudentProfile profile = calculateStudentProfile(studentId);
+        StudentProfile base = calculateStudentProfile(studentId);
+        Map<String, PeerAdjustment.PeerScore> peers = peerScores(studentId);
+        StudentProfile profile = PeerAdjustment.apply(base, peers);
+        Map<String, Double> baseLevels = new HashMap<>();
+        base.competencies().forEach(level -> baseLevels.put(level.competencyCode(), level.level()));
 
         List<Competency> competencies =
                 competencyRepository.findAllByOrderByIdAsc();
@@ -109,7 +152,9 @@ public class ProfileService {
                 .stream()
                 .map(level -> toCompetencyProfile(
                         level,
-                        namesByCode.get(level.competencyCode())
+                        namesByCode.get(level.competencyCode()),
+                        baseLevels.get(level.competencyCode()),
+                        peers.get(level.competencyCode())
                 ))
                 .toList();
 
@@ -207,7 +252,12 @@ public class ProfileService {
 
     private static CompetencyProfile toCompetencyProfile(
             CompetencyLevel level,
-            String name) {
+            String name,
+            Double levelBeforePeers,
+            PeerAdjustment.PeerScore peer) {
+
+        // A avaliação dos colegas só aparece quando mexeu no nível (a área tinha dados).
+        boolean peerUsed = peer != null && levelBeforePeers != null;
 
         return new CompetencyProfile(
                 level.competencyCode(),
@@ -217,7 +267,10 @@ public class ProfileService {
                 level.quizWeight(),
                 level.quizLevel(),
                 level.historyLevel(),
-                level.contributions()
+                level.contributions(),
+                peerUsed ? peer.average() : null,
+                peerUsed ? peer.evaluators() : 0,
+                peerUsed ? levelBeforePeers : null
         );
     }
 }

@@ -91,6 +91,16 @@
 			<artifactId>h2</artifactId>
 			<scope>test</scope>
 		</dependency>
+
+<!--
+    Apache PDFBox: lê o texto de um PDF para o enunciado do trabalho
+    (separador "Trabalho" do docente). Os .docx e .txt são lidos sem dependências.
+-->
+		<dependency>
+			<groupId>org.apache.pdfbox</groupId>
+			<artifactId>pdfbox</artifactId>
+			<version>3.0.5</version>
+		</dependency>
 	</dependencies>
 
 	<build>

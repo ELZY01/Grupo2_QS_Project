@@ -152,7 +152,7 @@ Os testes do backend **não precisam das credenciais da base de dados**: usam um
 
 #### O que cada teste verifica
 
-Depois da #106 há 319 testes no backend e 119 no frontend. No backend há 297 métodos `@Test`. A diferença vem dos testes parametrizados, que correm uma vez por cada valor da lista.
+Há 488 testes no backend e 204 no frontend. No backend há 420 métodos de teste (`@Test` e `@ParameterizedTest`). A diferença vem dos testes parametrizados, que correm uma vez por cada valor da lista.
 
 Usamos quatro tipos de teste:
 
@@ -991,7 +991,385 @@ O `GroupGenerationService` (#69) subiu porque o teste do fluxo completo gera gru
 
 Os testes do frontend estão em `groups/TeacherGroups.test.jsx`, `api/groupApi.test.js` e nos testes novos de `GroupContexts`, `groupPlan` e `TeacherApp` (ver a lista do frontend acima).
 
-**O que fica de fora:** a troca de dois alunos num só passo é a #112 (backend). Na área do docente, um aluno muda de grupo saindo de um e entrando no outro. O tamanho dos grupos fica em 4–5 (ADR-003 D1), porque o algoritmo só faz grupos de 4 e 5.
+**O que fica de fora:** a troca de dois alunos num só passo é a #112 (backend). Na área do docente, um aluno muda de grupo saindo de um e entrando no outro. O tamanho dos grupos fica em 4–5 (ADR-003 D1), porque o algoritmo só faz grupos de 4 e 5. A 3.ª parte (abaixo) deixa o docente escolher o máximo de alunos por grupo.
+
+#### Histórico académico: apagar inscrições e plano de estudos (Issue #139)
+
+O admin pode apagar uma inscrição registada por engano, e cada UC passa a só aceitar inscrições no semestre em que existe no plano de estudos de Engenharia Informática.
+
+**Base de dados.** O `V9__insert_study_plan.sql` põe no código o plano de estudos completo: as 30 UCs dos três anos, com ECTS, ano e semestre, e os pesos de cada UC nas quatro competências do perfil. As UCs do `V3` mantêm o código, para as inscrições que já existem continuarem ligadas: `PROG1` passa a *Algoritmia e Programação* (7 ECTS) e `BD` passa para o 2.º semestre do 2.º ano, como no plano. Usa `ON CONFLICT`, por isso pode ser corrido mais de uma vez. O `U9` reverte. Os pesos das UCs novas são uma proposta e podem ser afinados pela equipa.
+
+**API.**
+
+| Pedido | O que faz | Erros |
+|---|---|---|
+| `DELETE /api/students/{id}/enrollments/{enrollmentId}` | Apaga a inscrição (só o ADMIN). As tentativas que ficam nessa UC são renumeradas (1, 2, 3…) | 403 aluno ou docente, 404 inscrição de outro aluno ou que não existe |
+| `POST /api/students/{id}/enrollments` | Passa a recusar uma UC no semestre errado | 400 "Bases de Dados é do 2.º semestre, não do 1.º." |
+
+O `EnrollmentService` faz `flush()` depois de apagar e antes de renumerar: sem isso, o Hibernate faria primeiro os `UPDATE` e só depois o `DELETE`.
+
+**Ecrã.** Admin → *Estudantes* → histórico académico: cada linha tem um botão *Apagar*, que pede confirmação na própria linha (*Confirmar* / *Cancelar*, sem janelas do browser). Depois de apagar, o histórico e o perfil voltam a ser lidos. No formulário *Nova inscrição*, o semestre vem antes da UC e só aparecem as UCs desse semestre, agrupadas por ano. Se o semestre mudar, a UC escolhida do outro semestre é limpa. O aluno e o docente veem o histórico sem botões (`readOnly`).
+
+| Classe | Antes (linhas / ramos) | Depois (linhas / ramos) |
+|---|---|---|
+| `EnrollmentService` | 83,6% / 68,4% | **87,3%** (69/79) / **73,9%** (34/46) |
+| `EnrollmentController` | 100% (5/5) / sem ramos | **100%** (7/7) / sem ramos |
+
+No projeto todo, a cobertura passa de 92,5% para **92,7%** nas linhas (1588/1713) e de 87,7% para **87,9%** nos ramos (465/529).
+
+**`EnrollmentDeletionServiceTest`** (`service/`, unitário com Mockito).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `deletingFlushesBeforeRenumberingTheAttemptsThatRemain` | Apagar a 2.ª de três tentativas | As tentativas 1 e 3 passam a 1 e 2; a ordem é `delete` → `flush` → `saveAll` |
+| `anEnrollmentOfAnotherStudentIsNotFound` | Apagar, através da Ana, uma inscrição do Rui | 404 e nada é apagado |
+| `anUnknownEnrollmentIsNotFound` | Apagar uma inscrição que não existe | 404 |
+| `aCourseUnitOfTheSecondSemesterRefusesTheFirst` | Inscrever em Bases de Dados (2.º semestre) no 1.º | 400 "Bases de Dados é do 2.º semestre, não do 1.º." e nada é guardado |
+| `aCourseUnitWithoutSemesterAcceptsBoth` | UC sem semestre definido | A inscrição é aceite no 2.º semestre |
+
+**`EnrollmentDeletionFlowTest`** (`security/`, backend completo com a H2).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `theAdminDeletesAnAttemptAndTheOtherAttemptsAreRenumbered` | O admin regista três tentativas e apaga a 2.ª | 204; ficam duas, com as tentativas 1 e 2; apagar outra vez dá 404 |
+| `anEnrollmentOfAnotherStudentCannotBeDeletedThroughThisStudent` | Apagar a inscrição do Rui pelo URL da Ana | 404 e a inscrição do Rui continua lá |
+| `onlyTheAdminCanDeleteEnrollments` | O próprio aluno, o docente e um pedido sem sessão | 403, 403 e 401; a inscrição continua lá |
+| `aCourseUnitOnlyAcceptsEnrollmentsInItsSemester` | UC do 1.º semestre no 2.º e UC do 2.º no 1.º | 400 com a mensagem de cada UC; no semestre certo dá 201 |
+
+**`AcademicHistoryDelete.test.jsx`** (`components/`, frontend).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `asks for confirmation in the row, deletes and reloads the renumbered history` | *Apagar* → *Confirmar* | Só apaga depois de confirmar; mostra "Inscrição apagada…", o histórico renumerado e chama o `onChange` |
+| `cancels without deleting` | *Apagar* → *Cancelar* | Nada é apagado e as linhas ficam |
+| `shows the error from the API and keeps the row` | A API responde 403 | Mostra a mensagem e a linha fica |
+| `has no delete button when read only (student and teacher)` | Histórico em `readOnly` | Sem botões nem coluna de ações |
+| `groups the units of one semester by curricular year` | `unitsOfSemester` | UCs do semestre escolhido, por ano curricular |
+| `keeps units without a semester in both` | UC sem semestre | Aparece nos dois semestres |
+| `only offers the units of the chosen semester and clears a unit of the other one` | Mudar de semestre com uma UC escolhida | Só as UCs desse semestre, em grupos "1.º ano"/"2.º ano"; a UC do outro semestre é limpa |
+| `sends the unit and the semester chosen` | Registar uma inscrição no 2.º semestre | O pedido leva a UC 3, o semestre 2 e a nota 15 |
+
+
+#### Trabalho, alunos por grupo e Projetos do aluno (Issue #106, 3.ª parte, e Issue #137)
+
+Cada contexto de grupos passa a ser também o **trabalho**: o docente escreve o enunciado (ou importa-o de um documento), marca a data de entrega e escolhe quantos alunos quer por grupo (R5: "tamanho 4–5 por omissão, configurável por contexto"). No separador **Projetos**, cada aluno vê os projetos das cadeiras em que está inscrito, o lobby do seu grupo, porque ficou nele, sugestões e uma notificação quando há novidades.
+
+**Base de dados.** O `V10__add_work_info_to_group_contexts.sql` junta à tabela `group_contexts` as colunas `description` (`TEXT`), `due_date` (`DATE`) e `group_size` (`INTEGER`, de 2 a 10, ou `NULL` para equilibrado). Junta também `updated_at`, que muda sempre que o trabalho ou os grupos mudam (é o que acende a notificação do aluno). O `V11__create_student_project_views.sql` cria a tabela `student_project_views` (aluno, contexto e quando o abriu). Os dois têm de ser corridos no Supabase antes de arrancar o backend (`ddl-auto=validate`). O `U10` e o `U11` revertem.
+
+**Alunos por grupo.** Sem escolha, fica como antes: grupos de 4 ou 5 (ADR-003 D1). Com um máximo *N*, o `SnakeGroupFormation.planSizes(n, N)` faz ⌈n/N⌉ grupos, o mais iguais possível, sem nenhum passar de *N* (13 alunos com máximo 5 → 5 + 4 + 4). A serpentina e a melhoria da complementaridade (#71) não mudam, porque só trocam alunos entre grupos e por isso mantêm os tamanhos. No ajuste manual, com um máximo escolhido, um grupo pode ter de 1 a *N* alunos (`GroupSizeLimits.forGroupSize`). O `GroupFormation` ganhou um método `default`, para as outras estratégias e os testes do #69 continuarem a funcionar sem mudanças.
+
+**API.**
+
+| Pedido | O que faz | Erros |
+|---|---|---|
+| `POST /api/teacher/course-units/{id}/group-contexts` | Aceita também `groupSize` | 400 fora de 2–10 |
+| `PUT /api/teacher/course-units/{id}/group-contexts/{contextId}` | Guarda o nome, o enunciado, a data de entrega e o `groupSize`; vale para a próxima geração | 400 sem nome, nome com mais de 255 carateres, enunciado com mais de 50 000 ou tamanho fora de 2–10; 403/404 como os outros |
+| `POST /api/teacher/documents/text` (multipart, `file`) | Devolve o texto de um PDF (Apache PDFBox), Word `.docx` ou `.txt`/`.md`. Não guarda nada | 400 formato não suportado, ficheiro vazio, partido, protegido por palavra-passe ou sem texto (PDF digitalizado); 413 acima de 10 MB |
+| `GET /api/students/{id}/projects` | As UCs em que o aluno está inscrito, cada uma com os seus projetos (e "outros projetos" sem UC). Em cada projeto: enunciado, entrega, tamanho, se tem novidades (`unread`) e o grupo da geração mais recente, com a área mais forte de cada membro, as áreas do grupo, porque ficou nele e sugestões. Traz também `unreadCount` | 403 outro aluno, 404 aluno que não existe |
+| `POST /api/students/{id}/projects/{contextId}/seen` | O aluno abriu o projeto: deixa de ser novo até o docente o mudar outra vez | 403 se não é o próprio aluno, 404 projeto em que não está |
+
+O `.docx` é lido sem bibliotecas extra: é um zip, e o texto está nos `w:t` do `word/document.xml`. O XML é lido com StAX sem DTD nem entidades externas (proteção contra XXE), e com um limite de tamanho (proteção contra *zip bombs*).
+
+**Ecrãs.**
+- Docente → separador novo *Trabalho*: lista dos trabalhos da UC e um editor com o nome, a data de entrega, os alunos por grupo e o enunciado. *Importar PDF, Word ou TXT* põe o texto do ficheiro no editor, para o docente o rever antes de *Guardar* (com *Desfazer*). Um trabalho novo criado aqui fica com todos os alunos inscritos.
+- Docente → *Grupos*: o formulário *Novo contexto* e o contexto aberto têm o seletor *Alunos por grupo* (*Equilibrado (4 ou 5)* ou *Até N por grupo*), e o plano de grupos é calculado com o máximo escolhido.
+- Aluno → separador novo *Projetos*, com um contador vermelho de novidades (como nas mensagens):
+  - à esquerda, as cadeiras em que está inscrito (por ano e semestre), cada uma com os seus projetos, o contador dessa cadeira e um ponto azul nos projetos que ainda não abriu ou que mudaram;
+  - a data de entrega tem cor: **vermelha** até 3 dias, **amarela** até 7 e **verde** com mais tempo (cinzenta se o prazo já passou);
+  - ao abrir um projeto: o **lobby do grupo**, em que os Pix dos membros caem um a um no lobby, cada um à frente da bandeira da sua área mais forte, e ficam "prontos" (o próprio aluno com a etiqueta "Tu");
+  - por baixo, *Porque ficaste neste grupo*, *Competências do grupo* (quem é o mais forte em cada área e o nível do próprio aluno), *Sugestões para o grupo* (incluindo uma "Para ti"), os contactos dos colegas e o enunciado.
+
+**Explicação e sugestões** (`ProjectInsights`). A explicação diz como o algoritmo forma os grupos (serpentina e complementaridade), se o grupo ficou equilibrado, o que o aluno traz ao grupo (as áreas em que é o mais forte) e que áreas estão cobertas ou em falta (ninguém com nível 3,5 ou mais). As sugestões dão um papel a quem é o mais forte em cada área (ex.: Programação → "liderar a parte técnica e rever o código"), uma dica para cada área em falta (ex.: Gestão de tempo → "marquem entregas intermédias todas as semanas até 18/12") e, só para o próprio aluno, a sua área mais fraca e com quem a pode trabalhar. Tudo respeita a **RN26**: dos colegas só aparecem a área mais forte e quem é o mais forte em cada área, nunca notas nem níveis (os Pix dos colegas são o da área mais forte, sem os acessórios que mostrariam os outros níveis). Também não se mostram médias do grupo, porque num grupo de 2 deixariam adivinhar o nível do colega.
+
+| Classe | Antes (linhas / ramos) | Depois (linhas / ramos) |
+|---|---|---|
+| `DocumentTextService` | (nova) | **96,7%** (87/90) / **92,7%** (51/55) |
+| `StudentProjectService` | (nova) | **100%** (132/132) / **94,8%** (55/58) |
+| `ProjectInsights` | (nova) | **100%** (97/97) / **97,1%** (68/70) |
+| `TeacherDocumentController` | (nova) | **100%** (4/4) / sem ramos |
+| `StudentProjectController` | (nova) | **100%** (6/6) / sem ramos |
+| `TeacherGroupService` | 100% / 100% | 100% (212/212) / 96,1% (73/76) |
+| `SnakeGroupFormation` | 100% / 97,6% | 100% (141/141) / **97,9%** (94/96) |
+| `GroupFormation` | (sem código) | **100%** (3/3) / **100%** (2/2) |
+| `GroupSizeLimits` | 100% / 100% | 100% (9/9) / 100% (10/10) |
+| `GroupGenerationService` | 86,2% / 76,7% | **95,4%** (125/131) / **81,2%** (26/32) |
+| `GroupContext` | 90,5% / 50,0% | **97,7%** (43/44) / **77,8%** (14/18) |
+
+Os 3 ramos que ficam por cobrir no `TeacherGroupService` são novos e estão todos no `updateContext`: o pedido `null` (pelo HTTP, o Spring responde 400 antes de chegar ao serviço), o pedido sem `name` e um enunciado só com espaços (que é guardado como vazio). A cobertura total do projeto, com estas partes, os chats e a avaliação entre pares, está no fim da secção da #26.
+
+**`ChosenGroupSizeTest`** (`grouping/`, unitário).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `planSizesNeverPassTheMaximumAndAreAsEvenAsPossible` (8 casos) | `planSizes(n, N)` para 13/5, 12/3, 7/3, 7/2, 6/5, 4/10, 1/2 e 20/4 | Ex.: 13/5 → 5 + 4 + 4; a soma é *n*, nenhum grupo passa de *N* e os grupos diferem no máximo 1 aluno |
+| `withoutAMaximumTheRuleOfFourOrFiveStays` | `planSizes(n, null)` | Igual a `planSizes(n)`; 7 alunos continua impossível |
+| `aMaximumOutsideTwoToTenIsRejected` (5 casos) | Máximo −1, 0, 1, 11 e 50 | Erro "entre 2 e 10" |
+| `withoutStudentsThereIsNothingToForm` | 0 alunos com máximo 3 | Configuração impossível |
+| `distributeUsesTheChosenMaximumAndPutsEveryStudentInOneGroup` | 13 alunos, até 3 | 5 grupos de no máximo 3, cada aluno num só grupo |
+| `formWithAMaximumKeepsTheSizesAfterImprovingComplementarity` | 10 alunos, até 2 | 5 grupos de 2 depois das trocas da complementaridade |
+| `formWithoutAMaximumIsTheSameAsBefore` | `form(..., null)` e `form(...)` | Os mesmos grupos |
+| `anOldStrategyAcceptsNoMaximumButRefusesAChosenOne` | Método `default` do `GroupFormation` | Sem máximo chama o `form` antigo; com máximo, `UnsupportedOperationException` |
+| `theLimitsOfAManualGroupFollowTheChosenMaximum` | `GroupSizeLimits.forGroupSize` | Sem máximo é o `DEFAULT` (4–5); com 3 aceita de 1 a 3 |
+
+**`DocumentTextServiceTest`** (`service/`, unitário; os PDF e `.docx` são criados no próprio teste).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `readsATextFileInUtf8WithoutTheBom` | `.txt` em UTF-8 com BOM | O texto, sem o BOM |
+| `readsAnOldWindowsTextFile` | `.TXT` em Windows-1252 | "Aplicação de gestão" com os acentos certos |
+| `readsMarkdownAsText` | `.md` | O texto |
+| `readsTheParagraphsOfAWordDocument` | `.docx` com três parágrafos, texto partido em vários `w:t`, tabulação, quebra de linha e `&amp;` | Uma linha por parágrafo, `\t`, `\n` e "&" |
+| `aWordDocumentWithAnExternalEntityIsNotFollowed` | `.docx` com uma entidade externa (`file:///etc/passwd`) | 400, sem ler o ficheiro (XXE) |
+| `readsTheTextOfAPdf` | PDF com uma linha de texto | "Projeto final de QS" |
+| `aPdfWithAPasswordIsRefusedWithAClearMessage` | PDF protegido | 400 "…palavra-passe." |
+| `aPdfWithoutTextLooksLikeAScan` | PDF sem texto | 400 "…não tem texto…" |
+| `brokenFilesGive400` | `.pdf` e `.docx` que não o são | 400 "não é um PDF válido" / "não é um Word (.docx) válido" |
+| `aZipWithoutTheWordBodyIsNotAWordDocument` | Zip sem `word/document.xml` | 400 |
+| `otherFormatsAreNotSupported` (4 casos) | `.doc`, `.exe`, sem extensão, `.png` | 400 "Formato não suportado…" |
+| `anEmptyFileGives400` | Ficheiro vazio, `null` e só espaços | 400 |
+| `aVeryLongDocumentIsCutAtTheLimit` | Texto com mais de 50 000 carateres | Cortado em 50 000 e `truncated = true` |
+| `normalizeUnifiesLineEndsAndRemovesNoise` | `\r\n`, `\r`, espaços no fim, `\0` e várias linhas em branco | Fins de linha `\n`, no máximo uma linha em branco seguida |
+| `theExtensionDecidesTheFormat` | `Enunciado.Final.PDF`, sem extensão, `null` | `pdf`, vazio, vazio |
+
+**`ProjectInsightsTest`** (`grouping/`, unitário). Grupo de exemplo: Ana (forte em Organização, fraca em Programação), Rui (forte em Programação) e Eva (forte em Trabalho em grupo); ninguém forte em Gestão de tempo.
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `eachAreaSaysIfItIsCoveredAndWhoIsTheStrongestButOnlyMyLevel` | Áreas do grupo vistas pela Ana | Organização coberta pela Ana (o nível 4,6 é dela); Programação coberta pelo Rui, mas o nível que aparece é o da Ana (1,8), nunca o do Rui (RN26); Gestão de tempo sem ninguém |
+| `theReasonsExplainTheAlgorithmTheBalanceWhatIBringAndWhatIsMissing` | As quatro razões | Serpentina; "O teu grupo ficou equilibrado…"; "Trazes ao grupo Organização…"; "…3 de 4 áreas (…); falta alguém forte em Gestão de tempo." |
+| `myWeakestAreaIsPairedWithTheStrongestColleagueAndEveryAreaGetsARoleOrATip` | As sugestões, com entrega a 18/12 | Primeiro a pessoal ("…trabalha essa parte com Rui…"); depois "Tu podes coordenar…", a dica de Gestão de tempo "…até 18/12.", o papel do Rui e o da Eva |
+| `whenIAmTheStrongestInMyWeakestAreaThereIsNobodyToPairWith` | Grupo sem ninguém forte | "…aproveita este projeto para a treinares."; as outras são só dicas para lacunas |
+| `withoutAProfileTheStudentCountedAsNeutralAndHasNoPersonalTip` | Aluno sem quiz nem notas | Razão da média neutra 3,0, sem sugestão pessoal e sem nível |
+| `aColleagueWhoIsStrongerEverywhereLeavesMeWithMyBestArea` | Uma colega mais forte em tudo | "A tua área mais forte é Gestão de tempo." e todas as áreas cobertas |
+| `theBalanceAndHowTheGroupWasMadeAreDescribed` | Grupo acima, abaixo, único e feito à mão | "…acima…", "…abaixo…", "É o único grupo…", "…formado à mão pelo docente." |
+| `anAreaWithoutAKnownRoleOrNameStillGetsATextAndNoNamesUseTheCodes` | Competências desconhecidas e sem nomes | Textos com o código ("…ajudar os colegas em XYZ.", "…dividam esta parte por todos.") |
+| `aStudentOutsideTheGroupIsAnError` | Pedir a explicação para quem não está no grupo | Erro |
+| `bestAndWeakestAreaUseTheFirstOneOnTies` | Empates e aluno sem dados | A primeira área; `null` sem dados |
+| `namesAreJoinedInPortuguese` | `joinNames` | "", "A", "A e B", "A, B e C" |
+
+**`StudentProjectServiceTest`** (`service/`, unitário com Mockito).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `projectsAreGroupedByTheEnrolledUnitsInPlanOrder` | Ana inscrita em QS (3.º ano), POO (1.º) e BD (2.º); um projeto de QS, um sem UC e um de uma UC em que já não está | UCs por ano e semestre (POO, BD, QS); POO sem projetos; os outros dois em "Outros projetos"; 3 por ler |
+| `aProjectIsNewUntilSeenAndAgainAfterAChange` | Um nunca aberto, um aberto depois da última mudança e um que mudou depois de aberto | Por ler, lido, por ler; contador 2 |
+| `projectsWithADueDateComeFirstTheClosestOneFirst` | Dois com data e dois sem | Protótipo, Relatório, Ficha 2 (mais recente), Ficha 1 |
+| `theGroupComesFromTheLatestGenerationWithTheExplanationAndOnlyTheStrongestAreaOfEachMember` | Ana no grupo 3 da geração 2 (a geração 1 também existe) | Grupo 3, "me" só na Ana, emails dos colegas, sem área mais forte (sem perfil), 2 áreas, razão da média neutra; a geração antiga nem é lida |
+| `withoutGroupsOrOutsideTheLatestGenerationThereIsNoGroupYet` | Projeto sem grupos e projeto em que a Ana ficou de fora | Sem grupo nos dois |
+| `withoutCompetenciesTheGroupCannotBeExplained` | Sem competências na base de dados | Sem grupo (não há explicação possível) |
+| `anUnknownStudentGives404` | Aluno que não existe | 404 |
+| `openingAProjectForTheFirstTimeSavesWhenItWasSeen` | Primeira vez que abre | Guarda aluno, projeto e a hora |
+| `openingItAgainUpdatesTheSameRow` | Abrir outra vez | Atualiza a mesma linha |
+| `aProjectTheStudentIsNotInGives404` | Projeto em que o aluno não está | 404 e nada é guardado |
+
+**`WorkAndStudentGroupFlowTest`** (`security/`, backend completo com a H2).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `theChosenGroupSizeIsUsedWhenGeneratingAndCanBeChangedInTheWorkTab` | Contexto com 7 alunos "até 3", gerar, guardar a informação com "até 2", gerar outra vez, voltar a equilibrado | 3 grupos de no máximo 3; os campos guardados (nome sem espaços, enunciado, data, 2); 4 grupos de no máximo 2; equilibrado com 7 alunos dá 400 "4 ou 5" |
+| `theManualAdjustmentRespectsTheChosenMaximum` | Grupo à mão de 4 e de 2 com "até 3" | 409 "entre 1 e 3" para 4; 201 para 2 |
+| `invalidWorkInformationGives400` | Nome em branco ou com 256 carateres, tamanho 1, 11 ou 20, enunciado com 50 001 carateres; aluno a editar; contexto que não existe | 400 com a mensagem; 403; 404 |
+| `eachStudentSeesTheProjectsOfTheirUnitsWithTheGroupAndWhy` | Aluna antes e depois de gerar; aluno sem UCs; admin; aluno que não existe | Antes: QS-TESTE com o projeto, sem grupo. Depois: grupo 1 com os 4 colegas, "me" só na Ana, o enunciado, a data, 4 áreas, as razões (serpentina, média neutra) e 4 sugestões; dos colegas só vêm `id`, número, nome, email, `me` e `strongestArea` (RN26). Aluno sem UCs: listas vazias e 0 por ler; 403 nos projetos da Ana. Admin: 200. Aluno inexistente: 404 |
+| `aProjectIsNewUntilTheStudentOpensItAndAgainWhenTheTeacherChangesIt` | Ana abre o projeto, a docente muda-o, a Ana abre outra vez; outros a tentar marcar | Por ler → lido (contador −1) → por ler outra vez → lido; outro aluno e a docente: 403; projeto em que o aluno não está: 404 |
+| `aTeacherImportsTheTextOfADocumentAndOthersCannot` | `.txt` e `.exe` como docente; aluno; sem sessão | Texto arrumado; 400 "Formato não suportado"; 403; 401 |
+
+**Frontend.**
+
+| Ficheiro | Teste | O que verifica |
+|---|---|---|
+| `teacher/CourseUnitWork.test.jsx` | `opens the first work of the unit with its information` | Abre o primeiro trabalho com a data, o tamanho e o enunciado; *Guardar* desativado sem alterações |
+| | `saves the name, brief, due date and the chosen group size` | O pedido `PUT` leva os quatro campos e o ecrã mostra "até 3 por grupo" |
+| | `sends empty fields as null (balanced groups, no date, no brief)` | Campos vazios vão como `null` |
+| | `imports the text of a document into the editor and can undo it` | O texto do PDF vai para o editor sem guardar, com o aviso de que foi cortado, e *Desfazer* repõe o anterior |
+| | `shows why a document could not be read` | Mostra o erro da API e o enunciado fica |
+| | `creates a work with every student enrolled in the unit` | Cria com os 3 alunos inscritos e abre-o |
+| | `does not create a work without a name or without students` | Pede o nome; sem alunos inscritos não cria |
+| | `shows the error when saving fails` | Mostra o 400 da API |
+| `student/StudentProjects.test.jsx` | `lists the projects by enrolled unit with the notification count` | Contador 2 no título, POO "Sem projetos nesta cadeira." com "1.º ano · 2.º semestre", QS com "1 novidade", um ponto azul e "Grupos por formar"; "Outros projetos" |
+| | `colours the due date by how close it is` | 2 dias vermelho, 6 dias amarelo, sem data cinzento |
+| | `opening a new project clears its notification and shows the lobby, why and suggestions` | Chama `onOpen(20)`; lobby "3/3 prontos" com "Tu", o Pix do Rui (Programação) e o Pix bebé da Eva (sem perfil); razões, "Forte: tu", "Forte: Rui Costa", 2 "Ninguém forte", o nível da Ana, "Para ti" e o email só dos colegas |
+| | `a project already seen does not call onOpen and a project without groups says so` | Não marca outra vez; "Ainda não há grupos…" e o enunciado aberto |
+| | `a project without unit or brief is shown under "Outros projetos"` | "Outros projetos" e "O docente ainda não escreveu o enunciado…" |
+| | `has empty, loading and error states` | Sem cadeiras, a carregar e erro |
+| | `shows the unread count on the tab and lowers it when a project is opened` (com o `StudentHome`) | O separador *Projetos* mostra 2; abrir um projeto chama `markProjectSeen(7, 20)` e passa a 1; a Ana aparece com o seu Pix completo |
+| | `counts calendar days to the due date` (`dueDateHint`) | "entrega hoje", "falta 1 dia", "faltam 10 dias", "o prazo já passou" |
+| | `is red up to 3 days, yellow up to a week and green after` (`dueDateTone`) | 0 e 3 dias vermelho, 4 e 7 amarelo, 8 verde, passado cinzento |
+| `groups/groupSize.test.js` | 14 testes de `planGroups`, `describePlan`, `GROUP_SIZE_OPTIONS`, `describeGroupSize` e `groupSizeError` com máximo | Os mesmos tamanhos que o backend (13/5 → 5 + 4 + 4…) e as mensagens de cada caso |
+| `groups/TeacherGroupSize.test.jsx` | `creating a context with a maximum shows the plan and sends the size` | 7 alunos não dão 4 ou 5, mas dão "3 + 2 + 2" com "até 3"; o pedido leva `groupSize: 3` |
+| | `balanced keeps the old request without groupSize` | Equilibrado não manda `groupSize` |
+| | `changing the size next to "Gerar grupos" saves it in the work and keeps the rest` | O `PUT` leva o nome, o enunciado e a data que já existiam, e o novo tamanho |
+| | `the admin screen has no size selector` | O ecrã do admin não tem o seletor |
+
+**O que fica de fora:** o aluno vê sempre a geração mais recente; ainda não há um passo de "publicar" os grupos (cada geração nova acende a notificação). A notificação aparece na app, não por email. O ficheiro importado não é guardado, só o texto. Um PDF digitalizado (só imagem) não tem texto para ler.
+
+#### Chats do grupo e com o docente (Issue #138)
+
+Cada grupo tem dois chats, que o aluno abre no projeto (*Projetos* → projeto → *Chat*) e o docente no separador novo *Mensagens*:
+
+- **Grupo** (`STUDENTS`): só os alunos do grupo. Texto, emojis, GIFs e ficheiros até 10 MB; as imagens e os GIFs aparecem no chat, os outros ficheiros descarregam-se.
+- **Docente** (`TEACHER`): o grupo e o docente da UC. O docente decide, com um interruptor, se os alunos podem escrever. Se não puderem (é o estado inicial), a mensagem de um aluno fica como **pedido** (`PENDING`): só o autor e o docente a veem, até o docente a **aceitar** (passa a `VISIBLE`, todos a veem) ou **recusar** (`REJECTED`, só o autor a vê, riscada). Se puderem, é um chat aberto. Com o chat fechado, cada aluno só pode ter **um pedido à espera de cada vez**: o seguinte só se envia depois de o docente responder ao anterior (409 no backend; no ecrã, a caixa fica bloqueada com o aviso). Um pedido recusado também deixa de estar à espera, para o aluno não ficar bloqueado.
+
+**GIFs do GIPHY.** O botão *GIF* abre a pesquisa do GIPHY (sem texto mostra os GIFs em alta, com "Powered by GIPHY"); clicar num GIF envia-o. O backend faz a pesquisa (`GiphyService`, `GET /api/gifs?q=…`) para a chave nunca chegar ao browser, e no chat só aceita endereços `https` de `media*.giphy.com` e `i.giphy.com` (nada de imagens de outros sites). A chave é gratuita (developers.giphy.com) e lê-se da variável de ambiente `GIPHY_API_KEY`; **não vai para o repositório**. Sem chave, a pesquisa diz que não está disponível e os GIFs podem ser enviados do computador (📎).
+
+As mensagens novas de outros contam para a notificação: no separador *Projetos* (somam-se aos projetos com novidades), em cada cadeira, no projeto (💬) e nos separadores *Grupo*/*Docente*; no docente, cada grupo mostra as mensagens novas e os pedidos por responder. O ecrã vai buscar mensagens novas a cada 4 s.
+
+**Base de dados.** O `V12__create_group_chats.sql` cria `chat_messages` (grupo, canal, autor, estado, texto e dados do ficheiro), `chat_attachments` (o conteúdo dos ficheiros, à parte para a lista de mensagens não carregar os bytes), `group_chat_settings` (se os alunos podem escrever) e `chat_reads` (até onde cada utilizador leu, para as notificações). Tudo com `ON DELETE CASCADE` a partir do grupo. O `U12` reverte.
+
+**API** (`ChatService`, `ChatController` e `TeacherChatController`). Basta ter sessão; o serviço confirma que é aluno do grupo ou docente da UC (403 caso contrário).
+
+| Pedido | O que faz | Erros |
+|---|---|---|
+| `GET /api/chat/groups/{id}` | Resumo: projeto, membros, se os alunos podem escrever, que chats há, mensagens novas e pedidos | 403, 404 |
+| `GET /api/chat/groups/{id}/{teacher\|students}/messages` | As últimas 200 mensagens que quem pede pode ver; marca o chat como lido | 400 chat desconhecido, 403 (o docente não entra no chat do grupo; um projeto sem UC não tem chat com o docente) |
+| `POST /api/chat/groups/{id}/{canal}/messages` (multipart: `text`, `file` e/ou `gifUrl`) | Envia; no chat do docente fechado, a mensagem de um aluno fica `PENDING` | 400 vazia, mais de 4000 carateres, ficheiro acima de 10 MB ou GIF que não é do GIPHY; 409 se o aluno já tem um pedido à espera |
+| `GET /api/gifs?q=…` | GIFs do GIPHY (sem texto, os em alta): `{enabled, gifs: [{id, title, url, previewUrl, width, height}]}` | `enabled: false` sem chave; 503 se o GIPHY não responder |
+| `PUT /api/chat/groups/{id}/settings` `{studentsCanWrite}` | O docente abre ou fecha o chat aos alunos | 400 sem o campo, 403 se não é o docente |
+| `POST /api/chat/groups/{id}/requests/{messageId}/accept` e `/reject` | O docente responde a um pedido | 403, 404, 409 se já foi respondido |
+| `GET /api/chat/groups/{id}/messages/{messageId}/attachment` | O ficheiro. Só PNG, JPEG, GIF e WebP vão com o seu tipo (para aparecerem no chat); o resto vai como `application/octet-stream` e `attachment`, sempre com `X-Content-Type-Options: nosniff` | 403, 404 |
+| `GET /api/teacher/course-units/{id}/chats` | Os grupos da UC (geração mais recente de cada projeto) com mensagens novas e pedidos | 403, 404 |
+
+O nome dos ficheiros perde as pastas (`../../notas.pdf` → `notas.pdf`). O `V14` junta a coluna `gif_url` a `chat_messages`.
+
+| Classe | Antes (linhas / ramos) | Depois (linhas / ramos) |
+|---|---|---|
+| `ChatService` | (nova) | **96,3%** (183/190) / **83,9%** (130/155) |
+| `ChatController` | (nova) | **100%** (23/23) / **92,9%** (13/14) |
+| `TeacherChatController` | (nova) | **100%** (4/4) / sem ramos |
+| `ChatChannel` | (nova) | **100%** (9/9) / **100%** (5/5) |
+| `GiphyService` | (nova) | **80,6%** (50/62) / **85,0%** (34/40) |
+| `GifController` | (nova) | **85,7%** (6/7) / 50,0% (1/2) |
+
+No `GiphyService` fica de fora o pedido HTTP real ao GIPHY (os testes não vão à Internet: simulam a resposta), e no `GifController` o caminho com chave.
+
+**`GroupChatFlowTest`** (`security/`, backend completo com a H2). Grupo de três alunos (Ana, Rui e Eva) e um aluno de outro grupo (Leo).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `theStudentsChatIsOnlyForTheStudentsOfTheGroupAndAcceptsFiles` | Ana escreve com emoji, Rui envia um GIF, Ana envia um PDF; docente, Leo e admin tentam entrar; mensagem vazia, longa e chat desconhecido | 201 `VISIBLE`; a Eva vê as duas mensagens e o GIF (`image/gif`, `nosniff`); o PDF vem como download e sem pastas no nome; 403 para o docente, o Leo e o admin; 400, 400 e 400; grupo inexistente 404 |
+| `whenTheTeacherClosesTheChatStudentMessagesAreRequestsUntilAccepted` | Chat fechado: pedidos da Ana e do Rui; o Rui tenta aceitar; a docente aceita um e recusa o outro | `PENDING`; a Eva não vê nada, a Ana vê o seu; 2 pedidos para a docente, 1 para a Ana; 403 para o Rui; `VISIBLE` e `REJECTED`; responder outra vez dá 409; a Eva passa a ver a mensagem aceite e o recusado só o Rui; a resposta da docente vai direta |
+| `aStudentOnlyHasOneRequestWaitingAtATime` | Dois pedidos seguidos da Ana; o Rui pede; a docente aceita; novo pedido; a docente recusa; outro pedido; chat do grupo | O segundo da Ana dá 409 com a mensagem; o do Rui passa; depois de aceite a Ana pode pedir outra vez; depois de recusado também; no chat do grupo escreve à vontade |
+| `gifsFromGiphyAreSentByAddressAndOthersAreRefused` | GIF do GIPHY, GIF de outro site, pesquisa sem chave, sem sessão | 201 com `gifUrl` (o Rui vê-o); 400 "Só se podem enviar GIFs do GIPHY."; `enabled: false`; 401 |
+| `whenTheTeacherOpensTheChatStudentsWriteDirectly` | Abrir o chat (aluno, sem campo, docente) e fechar outra vez | 403, 400, 200; a Ana escreve direto; fechado volta a ser pedido |
+| `newMessagesNotifyUntilTheChatIsOpened` | Mensagens da Ana, do Rui e da docente | A Eva tem 2 novas no grupo e 1 no docente (3 em *Projetos*); a Ana não conta as suas; abrir o chat do grupo apaga essas 2; a docente vê 1 pedido e 0 novas no grupo; o aluno não vê a lista do docente (403) e uma UC inexistente dá 404 |
+
+**`GiphyServiceTest`** (`service/`, unitário; o pedido ao GIPHY é simulado).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `searchesWithTheKeyAndKeepsOnlyGiphyImages` | Pesquisa "  parabéns  " com uma resposta com 4 GIFs (um de outro site, um sem versão pequena, um sem imagens) | URL com a chave, `q=parab%C3%A9ns` e `rating=pg`; ficam 2 GIFs, com título, endereços e largura; sem versão pequena usa a normal |
+| `withoutTextItShowsTheTrendingGifs` | Pesquisa vazia | Pede `trending` |
+| `withoutAKeyTheSearchIsUnavailable` | Sem chave (vazia ou `null`) | `enabled` falso e 503 |
+| `whenGiphyFailsTheUserIsToldToTryAgain` | O GIPHY responde com erro | 503 |
+| `aResponseWithoutDataHasNoGifs` | Resposta sem `data` | Lista vazia |
+| `imagesFromGiphyAreAccepted` (4 casos) e `otherAddressesAreRefused` (6 casos) | `isGiphyMedia` | Só `https` de `media*.giphy.com` e `i.giphy.com`; recusa `http`, `giphy.com/gifs`, domínios parecidos, `javascript:` e texto |
+| `emptyOrHugeAddressesAreRefused` | `null` e mais de 500 carateres | Recusados |
+
+**`ChatRulesTest`** (`service/`, unitário).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `aPendingRequestIsSeenByItsAuthorAndTheTeacherAndARejectedOneOnlyByTheAuthor` | `canSee` para cada estado | Pedido: autor e docente; recusado: só o autor; visível: todos |
+| `theStudentsChatIsOnlyForMembersAndTheTeacherChatNeedsAUnit` | `canUse` | Chat do grupo só para membros; chat com o docente só com UC |
+| `fileNamesLoseTheirFoldersAndUnknownTypesBecomeDownloads` | `cleanName` e `cleanType` | Sem pastas (`/` e `\`), "ficheiro" sem nome, no máximo 255 carateres; tipo desconhecido → `application/octet-stream` |
+| `onlyPngJpegGifAndWebpAreShownInTheChat` | `isImage` | GIF e WebP sim; SVG e HTML não |
+| `channelsComeFromTheUrl` | `ChatChannel.fromPath` | `teacher`/`STUDENTS`; outro valor ou `null` dá erro |
+
+#### Avaliação entre pares no fim do trabalho (Issue #26, US15)
+
+Quando o projeto termina (o docente carrega em *Terminar projeto e abrir avaliação* no separador *Trabalho*, ou a data de entrega passa), cada aluno dá a cada colega do grupo uma nota de **1 a 5 em cada área** (Organização, Gestão de tempo, Programação e Trabalho em grupo). É **anónima**: o avaliado só vê médias e quantos colegas o avaliaram. Pode ser mudada enquanto estiver aberta; o docente pode *Reabrir projeto*, o que a fecha.
+
+**Efeito no perfil** (`PeerAdjustment`). Em cada área, a média das notas que os colegas deram ao aluno (de todos os projetos) pesa **20%** no nível: `nível = 80% × nível do quiz e das notas + 20% × média dos colegas`, sempre entre 1 e 5. Se os colegas dão mais do que o nível atual, o nível sobe; se dão menos, desce. Uma área sem dados (nem quiz nem notas) não muda: a avaliação ajusta, não cria níveis. Como os grupos usam o perfil, a avaliação conta para os próximos grupos. Em *Como é calculado*, cada área mostra a linha *Colegas* com a média, quantos colegas avaliaram e o nível antes e depois.
+
+**Base de dados.** O `V13__create_peer_evaluations.sql` junta `finished_at` a `group_contexts` e cria `peer_evaluations` (grupo, quem avalia, quem é avaliado, área e nota de 1 a 5, sem se avaliar a si próprio e uma nota por par e área). O `U13` reverte.
+
+**API.**
+
+| Pedido | O que faz | Erros |
+|---|---|---|
+| `GET /api/evaluations/groups/{id}` | Colegas, áreas, notas já dadas, se está aberta e quantos colegas já avaliaram o aluno | 403 se não é aluno do grupo, 404 |
+| `PUT /api/evaluations/groups/{id}` `{evaluations: [{studentId, scores: {ORG: 4, …}}]}` | Guarda (ou muda) as notas para todos os colegas | 409 fechada; 400 falta um colega ou uma área, nota fora de 1–5, alguém de fora ou o próprio aluno |
+| `POST` / `DELETE /api/teacher/course-units/{id}/group-contexts/{contextId}/finish` | O docente termina (abre a avaliação) ou reabre o projeto; conta como novidade para os alunos | 403, 404 |
+| `GET /api/students/{id}/profile` | Cada área traz também `peerLevel`, `peerEvaluators` e `levelBeforePeers` | — |
+| `GET /api/teacher/course-units/{id}/group-contexts/{contextId}/grades` | Os grupos do trabalho: se a avaliação está aberta, se falta alguma nota e, por aluno, a nota, se aprovou e se já avaliou os colegas | 403, 404 |
+| `PUT …/group-contexts/{contextId}/groups/{groupId}/grades` `{grades: [{studentId, grade}]}` | Lança, muda ou apaga (`null`) as notas; arredonda a uma casa decimal | 409 antes da data de entrega; 400 nota fora de 0–20, aluno de fora ou lista vazia; 403, 404 |
+| `GET /api/students/{id}/projects` | Cada projeto traz `grade` e `passed` do aluno (só depois de ele avaliar os colegas) | — |
+
+**Avaliação obrigatória.** Quando o trabalho acaba, aparece ao aluno um aviso que cobre a página e não se fecha: só *Avaliar agora* (abre o projeto na avaliação) ou *Sair*. Volta a aparecer enquanto houver avaliações por fazer, e cada uma conta para a notificação do separador *Projetos*.
+
+**Notas do trabalho, por aluno.** Depois da data de entrega (ou de o docente terminar o projeto), cada grupo no separador *Grupos* do docente tem por cima o separador **⏳ Avaliação pendente**. Ao abrir, mostra o nome de cada aluno (e se já avaliou os colegas) com um campo para a nota de 0 a 20; ao escrever aparece logo **Aprovado** (9,5 ou mais) ou **Reprovado**. Pode colar-se uma coluna de notas (ex.: do Excel), que preenche os alunos seguintes. Com todas as notas lançadas, o separador passa a **✓ Avaliado**. Lançar notas conta como novidade para os alunos.
+
+**Estado do trabalho para o aluno.** Depois de avaliar os colegas: **🕒 Concluído · pendente** (amarelo) enquanto o docente não lança a nota, e **✓ Trabalho de grupo concluído** com a nota e "Aprovado" ou "Reprovado" quando já há nota. A nota só aparece depois de o aluno avaliar os colegas. O `V14` cria a tabela `project_grades` (grupo, aluno, nota de 0 a 20, uma por aluno e grupo).
+
+| Classe | Antes (linhas / ramos) | Depois (linhas / ramos) |
+|---|---|---|
+| `PeerEvaluationService` | (nova) | **98,9%** (90/91) / **85,7%** (48/56) |
+| `PeerEvaluationController` | (nova) | **100%** (5/5) / sem ramos |
+| `PeerAdjustment` | (nova) | **100%** (30/30) / **100%** (12/12) |
+| `GroupGradeService` | (nova) | **96,6%** (84/87) / **83,3%** (40/48) |
+| `TeacherGradeController` | (nova) | **100%** (6/6) / 50,0% (1/2) |
+| `ProjectGrade` | (nova) | **81,2%** (13/16) / **100%** (2/2) |
+| `ProfileService` | 100% / 100% | 98,0% (96/98) / 92,9% (13/14) |
+
+O `ProfileResponse.CompetencyProfile` mantém também o construtor antigo (sem os colegas), para os testes do `ProfileController` (#113) continuarem a compilar sem mudanças. O `ProfileService` desce um pouco porque o construtor antigo (sem as avaliações, mantido para os testes do #45 continuarem a compilar) já não é usado pelo Spring. Com os chats, a avaliação entre pares e as notas, a cobertura do projeto fica em **94,5%** nas linhas (2647/2800) e **88,4%** nos ramos (990/1120), contra 92,7% e 87,9% com a #139 (92,5% e 87,7% na `main`).
+
+**`PeerEvaluationFlowTest`** (`security/`, backend completo com a H2).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `theEvaluationOpensWhenTheTeacherFinishesAndChangesTheLevelsOfTheProfile` | Ana (com perfil), Rui e Eva; avaliar antes e depois de a docente terminar; notas erradas; o Rui e a Eva dão à Ana 5 em Programação e 1 em Organização; a Eva muda a nota; a docente reabre | Fechada (409) com a entrega em 2099; depois de terminar abre e o projeto mostra *Avaliar colegas*; 400 a faltar colega, nota 6, alguém de fora ou sem corpo; guardar dá `done`; mudar atualiza (não duplica); a Ana tem 2 avaliadores; no perfil, Programação passa a `0,8 × antes + 0,2 × 5` (sobe) e Organização a `0,8 × antes + 0,2 × 1` (desce), com `peerLevel` 5 e 2 colegas; reabrir fecha |
+| `onlyStudentsOfTheGroupCanEvaluate` | Aluno de fora, docente, grupo inexistente, aluno a terminar o projeto | 403, 403, 404, 403 |
+
+**`ProjectGradeFlowTest`** (`security/`, backend completo com a H2).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `theTeacherGradesEachStudentAfterTheDueDateAndTheStudentSeesItAfterEvaluating` | Ana e Rui num grupo, entrega em 2099; lançar antes e depois de terminar; notas erradas; Ana 15,46 e Rui 9,4, depois Rui 9,5; a Ana antes e depois de avaliar o Rui; apagar a nota do Rui; aluno, trabalho, grupo e UC errados | 409 antes; depois "pendente" sem notas; 400 para 20,5, aluno de fora e lista vazia; Ana 15,5 aprovada e Rui reprovado, com 9,5 já aprovado; a Ana só vê 15,5 (aprovada) depois de avaliar; o docente vê quem já avaliou; apagar volta a "pendente"; 403 e 404 |
+
+**`PeerAdjustmentTest`** (`profile/`, unitário).
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `theColleaguesAverageWeighsTwentyPercent` | 3 com média 5; 4 com média 1 | 3,4 e 3,4 |
+| `goodRatingsRaiseTheLevelAndBadRatingsLowerIt` | Média acima, abaixo e igual | Sobe, desce, igual |
+| `theLevelStaysBetweenOneAndFive` | Extremos | 5 e 1 |
+| `withoutDataOrWithoutRatingsNothingChanges` | Sem nível ou sem notas | Fica igual |
+| `averagesCountEachEvaluatorOncePerArea` | Notas de dois colegas, um deles em dois projetos | Média 4,5 com 2 avaliadores; 3,0 com 1 |
+| `applyAdjustsOnlyTheAreasWithRatingsAndData` | Perfil com 3 áreas | Só Programação muda (3,4); as outras ficam o mesmo objeto; sem notas devolve o mesmo perfil |
+
+**Frontend.**
+
+| Ficheiro | Teste | O que verifica |
+|---|---|---|
+| `chat/GroupChat.test.jsx` | `shows the messages with the author, mine on the other side, and marks them as read` | Nome do autor, as minhas à direita, chama `onRead` |
+| | `sends a message with Enter and adds emojis` | O emoji entra no texto; Enter envia e limpa a caixa |
+| | `sends a GIF and shows images inside the chat` | O GIF recebido aparece como imagem; enviar um GIF manda o ficheiro |
+| | `other files are downloaded and files over 10 MB are refused` | Descarrega o PDF; um ficheiro de 11 MB dá erro sem enviar |
+| | `when the teacher closed the chat, a student sends a request` | Aviso do chat fechado, "Pedido enviado…", "Pedido recusado…", botão *Enviar pedido* |
+| | `the teacher accepts or rejects requests in the chat` | *Aceitar* e *Recusar* chamam a API; o recusado desaparece |
+| | `shows the API errors and polls for new messages` | Mostra o 403 e vai buscar mensagens novas |
+| `teacher/TeacherMessages.test.jsx` | `lists the groups by project with new messages and requests` | Grupos por projeto, "2 mensagens novas", "1 pedido" |
+| | `opens a group chat and opens or closes it to the students` | Abre o chat; o interruptor chama `setStudentsCanWrite(1, true)` |
+| | `has empty and error states` | Sem grupos e erro |
+| `student/ProjectChatsAndEvaluation.test.jsx` | `has a group chat and a teacher chat, each with its new messages` | Separadores *Grupo* (3 novas) e *Docente*; o aviso de pedido no chat do docente |
+| | `without a unit there is only the group chat` | Um só separador |
+| | `shows the error from the API` | Mostra o 403 |
+| | `is closed until the teacher finishes the project` | Mensagem de fechada |
+| | `asks for a score in every area for every colleague and saves it` | *Enviar* só fica ativo com tudo preenchido; envia as notas; "Avaliação guardada", *Atualizar avaliação* e "2 colegas já te avaliaram" |
+| | `shows the errors from the API` | 409 ao guardar e 403 ao abrir |
+| `components/CompetencyProfilePeers.test.jsx` | 3 testes | A linha *Colegas* com a média, os colegas e o nível antes e depois; nada sem avaliações; singular com 1 colega |
+| `teacher/CourseUnitWork.test.jsx` | `finishes the project to open the peer evaluation and can reopen it` e `shows the error when finishing fails` | *Terminar projeto* chama `finish`, mostra "Terminado a …" e o aviso; *Reabrir* chama `reopen`; erro 403 |
+| `groups/GroupGradeTab.test.jsx` | `only appears after the due date` | Antes da data de entrega não aparece |
+| | `shows "Avaliação pendente" and each student with a grade field` | Os alunos, quem já avaliou, a nota já lançada e "Sem nota" |
+| | `says passed or failed as soon as the grade is typed` | 9,5 → Aprovado; 9.4 → Reprovado; 21 → Nota inválida (e não deixa lançar) |
+| | `pasting a column of grades fills the next students and saves them` | Colar "15,5 / 8 / 17" preenche os três; *Lançar notas* manda as três |
+| | `a single pasted value goes to that field only, and errors are shown` | Um valor só preenche esse campo; mostra o 409 |
+| | 2 testes de `grades.js` | Lê "15,46", " 9.5 ", 20 e 0; recusa 20,1, -1 e texto; aprova a partir de 9,5; escreve 15,5 com vírgula |
+| `groups/TeacherGrading.test.jsx` | `each group has its tab after the due date and saving updates it` e `before the due date there is no tab` | Cada grupo tem o seu separador; lançar as notas passa a "✓ Avaliado"; antes da data não há separador |
+| `student/ProjectCompletion.test.jsx` | 3 testes de `projectStatus` | Sem estado antes do fim; avaliar → pendente → concluído com nota; lista do que falta avaliar |
+| | 3 testes de `ProjectStatus` | "🕒 Concluído · pendente" amarelo; "✓ Trabalho de grupo concluído" com "Nota 15,5 · Aprovado" ou "Nota 8 · Reprovado"; "Avaliar colegas" |
+| | 2 testes de `EvaluationRequired` | Não tem *Fechar*: só *Avaliar agora* e *Sair*; conta vários trabalhos; desaparece sem avaliações |
+| | `the notice opens the project at the peer evaluation and counts on the tab` | Com o `StudentHome`: o aviso conta no separador, *Avaliar agora* abre o projeto na avaliação e o aviso volta se o aluno sair sem avaliar |
+| `chat/GroupChat.test.jsx` | `searches GIPHY and sends the chosen GIF`, `without a GIPHY key the picker says so` e `with a request waiting, the student cannot send another one` | Os GIFs em alta, a pesquisa e o envio do `gifUrl`; o aviso sem chave; a caixa bloqueada com um pedido à espera |
 
 ## Documentação
 

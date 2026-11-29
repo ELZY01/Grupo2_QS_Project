@@ -392,3 +392,24 @@
 .competency-area-tempo { --area: var(--area-tempo); }
 .competency-area-prog { --area: var(--area-prog); }
 .competency-area-equipa { --area: var(--area-equipa); }
+
+/* Apagar uma inscrição do histórico: pede confirmação na própria linha */
+.record-actions {
+  display: inline-flex;
+  gap: var(--s-1);
+}
+
+.record-delete {
+  padding: 2px var(--s-2);
+  font-size: var(--text-xs);
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.record-delete:hover:not(:disabled),
+.record-delete.confirm {
+  border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
