@@ -359,3 +359,117 @@
 .group-delete:hover:not(:disabled) {
   background: var(--danger-soft);
 }
+
+/* Docente: alunos por grupo ao lado de "Gerar grupos" (#106, R5) */
+.group-current-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.group-size-picker {
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-xs, 0.8rem);
+  color: var(--muted);
+}
+
+/* Notas do trabalho por aluno (#26): separador por cima de cada grupo do docente */
+.grade-tab-wrap {
+  display: grid;
+  gap: 8px;
+  margin: -6px 0 6px;
+}
+
+.grade-tab {
+  justify-self: start;
+  padding: 3px 12px;
+  border-radius: 8px 8px 0 0;
+  font-size: var(--text-sm, 0.8125rem);
+  font-weight: 700;
+}
+
+.grade-tab.pending {
+  border-color: #e8be55;
+  background: #fbf0cf;
+  color: #8a6200;
+}
+
+.grade-tab.done {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.grade-panel {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 8px);
+  background: var(--bg);
+}
+
+.grade-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.grade-panel li {
+  display: grid;
+  grid-template-columns: 1fr 76px 96px;
+  align-items: center;
+  gap: 8px;
+}
+
+.grade-panel input {
+  height: 32px;
+  text-align: center;
+}
+
+.grade-student {
+  display: grid;
+  font-weight: 600;
+  font-size: var(--text-sm, 0.8125rem);
+}
+
+.grade-muted,
+.grade-hint {
+  margin: 0;
+  font-weight: 400;
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--muted);
+}
+
+.grade-result {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 700;
+}
+
+.grade-result.pass { background: var(--success-soft); color: var(--success); }
+.grade-result.fail { background: var(--danger-soft); color: var(--danger); }
+.grade-result.invalid { background: #fbf0cf; color: #8a6200; }
+.grade-result.empty { color: var(--muted); }
+
+.grade-error,
+.grade-saved {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: var(--text-sm, 0.8125rem);
+}
+
+.grade-error { background: var(--danger-soft); color: var(--danger); }
+.grade-saved { background: var(--success-soft); color: var(--success); }
+
+@media (max-width: 520px) {
+  .grade-panel li { grid-template-columns: 1fr 70px; }
+  .grade-result { grid-column: 1 / -1; }
+}

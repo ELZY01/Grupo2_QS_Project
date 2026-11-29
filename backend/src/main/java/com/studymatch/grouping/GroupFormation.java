@@ -38,4 +38,22 @@ public interface GroupFormation {
      *                                               ou se há alunos repetidos
      */
     GroupFormationResult form(List<String> competencyCodes, List<GroupCandidate> candidates);
+
+    /** Limites do máximo de alunos por grupo que o docente pode escolher (Issue #106, R5). */
+    int MIN_CHOSEN_SIZE = 2;
+    int MAX_CHOSEN_SIZE = 10;
+
+    /**
+     * Como {@link #form(List, List)}, mas com o máximo de alunos por grupo escolhido pelo docente
+     * (Issue #106, R5: "tamanho 4–5 por omissão, configurável por contexto").
+     *
+     * @param groupSize máximo de alunos por grupo; {@code null} = equilibrado (4 ou 5)
+     */
+    default GroupFormationResult form(List<String> competencyCodes, List<GroupCandidate> candidates,
+                                      Integer groupSize) {
+        if (groupSize == null) {
+            return form(competencyCodes, candidates);
+        }
+        throw new UnsupportedOperationException("Esta estratégia não aceita um tamanho de grupo escolhido.");
+    }
 }

@@ -183,8 +183,10 @@ public class GroupGenerationService {
         }
 
         // O algoritmo valida se é possível formar grupos de 4 ou 5.
-        GroupFormationResult result =
-                groupFormation.form(competencyCodes, candidates);
+        // Se o docente escolheu quantos alunos quer por grupo (Issue #106, R5), usa esse máximo.
+        GroupFormationResult result = context.getGroupSize() == null
+                ? groupFormation.form(competencyCodes, candidates)
+                : groupFormation.form(competencyCodes, candidates, context.getGroupSize());
 
         // Calcular o número da nova geração.
         List<StudentGroup> previousGroups =

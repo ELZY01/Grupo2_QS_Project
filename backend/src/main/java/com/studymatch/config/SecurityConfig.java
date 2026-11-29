@@ -89,6 +89,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, STUDENT + "/enrollments").hasRole(admin)
                         .requestMatchers(HttpMethod.DELETE, STUDENT + "/enrollments/*").hasRole(admin)
                         .requestMatchers(HttpMethod.POST, STUDENT + "/quiz-submissions").access(student(access::isSelf))
+                        // "Projetos" (#137): só o próprio aluno marca um projeto como visto.
+                        .requestMatchers(HttpMethod.POST, STUDENT + "/projects/*/seen").access(student(access::isSelf))
                         .requestMatchers(HttpMethod.GET, STUDENT, STUDENT + "/**").access(student(access::canView))
 
                         // Resto (quiz, UCs...): basta ter sessão

@@ -4,6 +4,8 @@ import { getCourseUnitStudents, getMyCourseUnits } from '../api/teacherApi';
 import AcademicHistory from '../components/AcademicHistory';
 import CompetencyProfile from '../components/CompetencyProfile';
 import GroupContexts from '../groups/GroupContexts.jsx';
+import CourseUnitWork from './CourseUnitWork.jsx';
+import TeacherMessages from './TeacherMessages.jsx';
 import '../App.css';
 import './teacher.css';
 
@@ -11,12 +13,15 @@ const countStudents = (n) => `${n} ${n === 1 ? 'aluno' : 'alunos'}`;
 
 const SECTIONS = [
   { id: 'students', label: 'Alunos' },
+  { id: 'work', label: 'Trabalho' },
   { id: 'groups', label: 'Grupos' },
+  { id: 'messages', label: 'Mensagens' },
 ];
 
 /**
  * Área do docente (R3 a R6):
  * as suas UCs → alunos inscritos → estatísticas de cada aluno (perfil e histórico),
+ * a informação de cada trabalho (enunciado escrito ou importado, entrega e alunos por grupo)
  * e os grupos da UC: contextos, geração, estatísticas por grupo e ajuste manual (#106).
  */
 export default function TeacherApp({ name, onLogout }) {
@@ -109,6 +114,10 @@ export default function TeacherApp({ name, onLogout }) {
             </div>
 
             {section === 'students' && <CourseUnitStudents key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />}
+            {section === 'work' && <CourseUnitWork key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />}
+            {section === 'messages' && (
+              <TeacherMessages key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />
+            )}
             {section === 'groups' && (
               <CourseUnitGroups key={current.courseUnit.id} courseUnitId={current.courseUnit.id} />
             )}

@@ -19,6 +19,9 @@ public interface CourseUnitStudentRepository extends JpaRepository<CourseUnitStu
 
     List<CourseUnitStudent> findByCourseUnitIdOrderByStudentNameAsc(Long courseUnitId);
 
+    /** UCs em que um aluno está inscrito: o aluno vê os projetos de cada uma em "Projetos" (Issue #137). */
+    List<CourseUnitStudent> findByStudentId(Long studentId);
+
     long countByCourseUnitId(Long courseUnitId);
 
     /**

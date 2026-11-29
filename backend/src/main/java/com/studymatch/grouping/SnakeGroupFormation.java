@@ -40,10 +40,20 @@ public class SnakeGroupFormation implements GroupFormation {
 
     @Override
     public GroupFormationResult form(List<String> competencyCodes, List<GroupCandidate> candidates) {
+        return form(competencyCodes, candidates, null);
+    }
+
+    /**
+     * Igual a {@link #form(List, List)}, mas com o máximo de alunos por grupo escolhido
+     * pelo docente (Issue #106, R5). {@code null} mantém os grupos de 4 ou 5.
+     */
+    @Override
+    public GroupFormationResult form(List<String> competencyCodes, List<GroupCandidate> candidates,
+                                     Integer groupSize) {
         if (competencyCodes == null || competencyCodes.isEmpty()) {
             throw new IllegalArgumentException("É preciso indicar pelo menos uma competência.");
         }
-        List<List<GroupCandidate>> groups = distribute(candidates);
+        List<List<GroupCandidate>> groups = distribute(candidates, groupSize);
         return explain(competencyCodes, improveComplementarity(competencyCodes, groups));
     }
 
@@ -132,13 +142,21 @@ public class SnakeGroupFormation implements GroupFormation {
      * (da maior para a menor) e aplicando uma distribuição em serpentina.
      */
     public List<List<GroupCandidate>> distribute(List<GroupCandidate> students) {
+        return distribute(students, null);
+    }
+
+    /**
+     * Como {@link #distribute(List)}, com o máximo de alunos por grupo escolhido pelo docente
+     * ({@code null} = grupos de 4 ou 5). Ver {@link #planSizes(int, Integer)}.
+     */
+    public List<List<GroupCandidate>> distribute(List<GroupCandidate> students, Integer groupSize) {
 
         if (students == null) {
             throw new IllegalArgumentException("A lista de estudantes não pode ser nula.");
         }
 
         validateStudents(students);
-        int numberOfGroups = planSizes(students.size()).size();
+        int numberOfGroups = planSizes(students.size(), groupSize).size();
 
         List<GroupCandidate> ordered = new ArrayList<>(students);
         ordered.sort(BY_AVERAGE_DESC);
@@ -217,6 +235,37 @@ public class SnakeGroupFormation implements GroupFormation {
             }
         }
         return strongest;
+    }
+
+    /**
+     * Tamanhos dos grupos quando o docente escolhe o máximo de alunos por grupo (Issue #106, R5).
+     * k = ⌈n/máximo⌉ grupos, o mais iguais possível, e nenhum passa do máximo.
+     * Ex.: 13 alunos com máximo 5 → [5, 4, 4]; 12 com máximo 3 → [3, 3, 3, 3].
+     *
+     * @param groupSize máximo por grupo, entre {@value #MIN_CHOSEN_SIZE} e {@value #MAX_CHOSEN_SIZE};
+     *                  {@code null} usa a regra dos grupos de 4 ou 5 ({@link #planSizes(int)})
+     * @throws ImpossibleGroupConfigurationException sem alunos
+     * @throws IllegalArgumentException              com um máximo fora dos limites
+     */
+    public static List<Integer> planSizes(int n, Integer groupSize) {
+        if (groupSize == null) {
+            return planSizes(n);
+        }
+        if (groupSize < MIN_CHOSEN_SIZE || groupSize > MAX_CHOSEN_SIZE) {
+            throw new IllegalArgumentException("O número de alunos por grupo tem de estar entre "
+                    + MIN_CHOSEN_SIZE + " e " + MAX_CHOSEN_SIZE + ".");
+        }
+        if (n <= 0) {
+            throw new ImpossibleGroupConfigurationException("Não há alunos elegíveis para formar grupos.");
+        }
+        int numberOfGroups = (n + groupSize - 1) / groupSize;
+        int base = n / numberOfGroups;
+        int bigger = n % numberOfGroups;
+        List<Integer> sizes = new ArrayList<>();
+        for (int i = 0; i < numberOfGroups; i++) {
+            sizes.add(i < bigger ? base + 1 : base);
+        }
+        return sizes;
     }
 
     /**

@@ -4,6 +4,7 @@ import com.studymatch.dto.CreateGroupContextRequest;
 import com.studymatch.dto.GroupMembersRequest;
 import com.studymatch.dto.TeacherGroupContextResponse;
 import com.studymatch.dto.TeacherGroupsResponse;
+import com.studymatch.dto.UpdateGroupContextRequest;
 import com.studymatch.grouping.GroupAccessDeniedException;
 import com.studymatch.grouping.GroupMembershipConflictException;
 import com.studymatch.grouping.ImpossibleGroupConfigurationException;
@@ -81,6 +82,34 @@ public class TeacherGroupController {
                                                              @RequestBody GroupMembersRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(service.createGroup(user.id(), courseUnitId, contextId, request));
+    }
+
+    /**
+     * PUT {contextId} — guarda a informação do trabalho: nome, enunciado, data de entrega
+     * e máximo de alunos por grupo (separador "Trabalho", R5).
+     */
+    @PutMapping("/{contextId}")
+    public TeacherGroupContextResponse updateContext(@AuthenticationPrincipal AuthenticatedUser user,
+                                                     @PathVariable Long courseUnitId,
+                                                     @PathVariable Long contextId,
+                                                     @RequestBody UpdateGroupContextRequest request) {
+        return service.updateContext(user.id(), courseUnitId, contextId, request);
+    }
+
+    /** POST {contextId}/finish — termina o projeto e abre a avaliação entre pares (Issue #26). */
+    @PostMapping("/{contextId}/finish")
+    public TeacherGroupContextResponse finish(@AuthenticationPrincipal AuthenticatedUser user,
+                                              @PathVariable Long courseUnitId,
+                                              @PathVariable Long contextId) {
+        return service.finish(user.id(), courseUnitId, contextId, true);
+    }
+
+    /** DELETE {contextId}/finish — volta a abrir o projeto (fecha a avaliação). */
+    @DeleteMapping("/{contextId}/finish")
+    public TeacherGroupContextResponse reopen(@AuthenticationPrincipal AuthenticatedUser user,
+                                              @PathVariable Long courseUnitId,
+                                              @PathVariable Long contextId) {
+        return service.finish(user.id(), courseUnitId, contextId, false);
     }
 
     /** PUT {contextId}/groups/{groupId} — muda os membros de um grupo (R4, R5). */
