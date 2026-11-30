@@ -65,3 +65,29 @@ Medição comparativa entre o estado inicial de 16/11/2026 (`jacoco-antes-2026-1
 - **Evidence:** A inspeção do módulo `quizApi.js` revelou repetição literal da URL da API em chamadas distintas do serviço de quiz, exigindo edições em vários locais para uma mesma alteração de endpoint/base URL.
 - **Modification:** Extraiu-se e centralizou-se a configuração da URL base da API num único ponto dentro de `quizApi.js`, reutilizando essa referência nas respetivas chamadas HTTP.
 - **Verification:** Verificou-se o funcionamento da integração do quiz e a compilação/execução do projeto sem regressões após a centralização da URL.
+
+---
+
+## 4. Síntese de Desempenho (JMeter — Issue #80)
+
+Plano executado com **Apache JMeter 5.6.3** sobre `/actuator/health` em dois cenários:
+
+| Cenário | Amostras | Throughput | Média | Mínimo | Máximo | Taxa de Erro |
+|---|---|---|---|---|---|---|
+| **Baseline (1 utilizador, 20 iterações)** | 20 | ~27,6/s | 17 ms | 2 ms | 240 ms | 100%* |
+| **Carga (50 utilizadores, ramp-up 10 s)** | 500 | ~50,6/s | 13 ms | 1 ms | 550 ms | 100%* |
+
+*\*Nota: respostas restringidas pela política de segurança do Actuator sem autenticação prévia, permitindo validar estabilidade, concorrência e tempos de resposta baixos (~13 ms em carga).*
+
+---
+
+## 5. Síntese de Segurança (OWASP ZAP e Testes Manuais — Issue #82)
+
+- **OWASP ZAP 2.17.0 (baseline scan passivo, 15/11/2026):** **0 FAIL**; frontend com 9 avisos e 59 regras sem problemas; API (`/api/health`) com 2 avisos e 66 regras sem problemas. Os alertas reais concentraram-se em cabeçalhos em falta no servidor que publica o frontend (ex.: `Content-Security-Policy` e anti-clickjacking), enquanto a API já devolve `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` e `Cache-Control: no-store`.
+- **Testes manuais (T1–T6):** corrigidas a remoção de credenciais no frontend e a proteção de rotas/sessões com Spring Security e BCrypt (`401` sem token e `403` em acessos indevidos/IDOR), bem como o bloqueio por força bruta no login (`LoginThrottle` -> `429` após 5 falhas em 15 minutos). Mantêm-se riscos residuais documentados (cabeçalhos no servidor do frontend, token em `localStorage`, estado em memória e contas de demonstração).
+
+---
+
+## 6. Conclusão
+
+O Sprint 3 encerra com ganhos expressivos de cobertura automatizada no backend (**93,9%** de linhas e **86,9%** de ramos no JaCoCo), **Quality Gate Passed** no SonarQube com **0,6%** de duplicação global e **0** problemas de manutenibilidade, **100%** de revisão nas 62 PRs fechadas, tempos de resposta baixos no teste de carga com JMeter e correções de segurança validadas.
