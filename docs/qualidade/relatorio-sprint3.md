@@ -58,3 +58,10 @@ Medição comparativa entre o estado inicial de 16/11/2026 (`jacoco-antes-2026-1
 - **Evidence:** Antes da correção, a execução da suíte de testes falhava em `GroupContextErrorsTest.generate_impossibleConfiguration_returns400WithMessage` com erro `500` (`Impossível formar grupos de 4 ou 5` com 7 alunos), resultando em `BUILD FAILURE` (`Tests run: 376, Failures: 0, Errors: 1`), conforme registado em `docs/qualidade/evidencias/113-antes-erro-500.png`.
 - **Modification:** Padronizou-se o tratamento de erros de domínio/validação na API para que condições inválidas de configuração/entrada sejam mapeadas para respostas HTTP `400` com mensagem explicativa em vez de propagarem como erro interno `500`.
 - **Verification:** Após a correção e nova execução de `./mvnw clean test`, `GroupContextErrorsTest` passou a validar corretamente o `400` com mensagem, e a suíte completa terminou com `Tests run: 376, Failures: 0, Errors: 0, Skipped: 0` e `BUILD SUCCESS`, evidenciado em `docs/qualidade/evidencias/113-depois-400-build-success.png`.
+
+### Melhoria 2 — Centralização da URL base da API no `quizApi.js` (#87)
+
+- **Problem:** A URL base da API encontrava-se repetida em múltiplos pontos de `quizApi.js`, aumentando o risco de inconsistências ou erros de digitação quando fosse necessário alterar o endereço ou prefixo da API entre ambientes.
+- **Evidence:** A inspeção do módulo `quizApi.js` revelou repetição literal da URL da API em chamadas distintas do serviço de quiz, exigindo edições em vários locais para uma mesma alteração de endpoint/base URL.
+- **Modification:** Extraiu-se e centralizou-se a configuração da URL base da API num único ponto dentro de `quizApi.js`, reutilizando essa referência nas respetivas chamadas HTTP.
+- **Verification:** Verificou-se o funcionamento da integração do quiz e a compilação/execução do projeto sem regressões após a centralização da URL.
