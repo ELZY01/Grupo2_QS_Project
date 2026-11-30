@@ -47,3 +47,14 @@ Medição comparativa entre o estado inicial de 16/11/2026 (`jacoco-antes-2026-1
 | `com.studymatch` | 1 / 3 | **33,3%** | 0 / 0 | n/a |
 
 **Leitura:** a introdução dos testes `@WebMvcTest` dos controllers, da formação de grupos (`grouping`) e dos caminhos de erro nos serviços elevou a cobertura de linhas para **93,9%** e a de ramos para **86,9%**, mantendo-se no pacote `model` essencialmente getters/setters e campos não exercitados diretamente.
+
+---
+
+## 3. Melhorias Documentadas (Problem -> Evidence -> Modification -> Verification)
+
+### Melhoria 1 — Resposta HTTP 400 em configurações de grupos inválidas em vez de erro 500 não tratado (#83 / #113)
+
+- **Problem:** Cenários inválidos na geração/configuração de grupos (como tentar formar grupos de 4 ou 5 elementos para um número impossível de alunos, por exemplo 7 alunos) provocavam exceções não tratadas na camada HTTP (`Servlet Request processing failed` / `500`), em vez de devolverem uma resposta controlada `400` com mensagem clara ao cliente.
+- **Evidence:** Antes da correção, a execução da suíte de testes falhava em `GroupContextErrorsTest.generate_impossibleConfiguration_returns400WithMessage` com erro `500` (`Impossível formar grupos de 4 ou 5` com 7 alunos), resultando em `BUILD FAILURE` (`Tests run: 376, Failures: 0, Errors: 1`), conforme registado em `docs/qualidade/evidencias/113-antes-erro-500.png`.
+- **Modification:** Padronizou-se o tratamento de erros de domínio/validação na API para que condições inválidas de configuração/entrada sejam mapeadas para respostas HTTP `400` com mensagem explicativa em vez de propagarem como erro interno `500`.
+- **Verification:** Após a correção e nova execução de `./mvnw clean test`, `GroupContextErrorsTest` passou a validar corretamente o `400` com mensagem, e a suíte completa terminou com `Tests run: 376, Failures: 0, Errors: 0, Skipped: 0` e `BUILD SUCCESS`, evidenciado em `docs/qualidade/evidencias/113-depois-400-build-success.png`.
