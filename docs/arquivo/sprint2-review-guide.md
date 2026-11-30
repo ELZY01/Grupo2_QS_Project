@@ -1,3 +1,9 @@
+> **Nota de arquivo:** Este guia documenta a *Sprint 2 Review* (Issue #52) e corresponde ao fluxo anterior ao 
+> PR #64 (antes das alterações ao estado inicial da mascote, quiz obrigatório e área de administração). 
+> Para a demonstração final atualizada do projeto, consulte [`docs/sprint3-review-guide.md`](../sprint3-review-guide.md).
+
+---
+
 # Relatório de Preparação e Validação — Sprint 2 Review (Issue #52)
 
 **Objetivo**: Garantir a execução sem falhas dos 4 cenários principais da Sprint 2 Review.
