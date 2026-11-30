@@ -33,3 +33,30 @@
 * **O que demonstrar**:
     * **Ajuste manual de grupos (UC12 / #23 / #112)**: trocar manualmente dois alunos entre grupos distintos (`POST /api/group-contexts/{id}/swap`), mantendo grupos de 4–5 alunos, recalculando médias, emitindo aviso se a diferença ultrapassar `0,5` (RN24) e registando auditoria (`GroupSwapLog` — RN25).
     * **Animação de carregamento "A formar grupos..."**: entrada dos 4 Pix representativos das 4 áreas de competência a juntarem-se no centro, com duração mínima perceptível e suporte a `prefers-reduced-motion`.
+
+---
+
+## Parte II — Testes Funcionais, Integração e Desempenho (Pontos 5 a 7)
+
+### 5. JUnit — Execução e Discussão de Testes Unitários e de Regressão
+* **O que demonstrar**: Correr `./mvnw test` no terminal (ou no IntelliJ) e apresentar a organização das suítes de testes.
+* **Pontos-chave a explicar**:
+    * **Regressão garantida**: todos os **57 testes do Sprint 2** continuam verdes sem desativações.
+    * **Testes da lógica nova (Sprint 3)**: validação das dimensões de grupos (4 ou 5 alunos) e casos de fronteira impossíveis (`1, 2, 3, 6, 7, 11` vs. `12` e `23` alunos), elegibilidade, prevenção de duplicados, determinismo no desempate, *cold start*, complemento de competências e troca manual entre grupos (`GroupGenerationServiceSwapTest`).
+    * **Testes de controllers (`@WebMvcTest`)**: cobertura da camada HTTP sem dependência da base de dados.
+
+### 6. Postman — Fluxo Completo de Integração da API
+* **O que demonstrar**: Executar a coleção Postman exportada do projeto (`Issue #79`) com asserts automáticos ativos.
+* **Pontos-chave a explicar**:
+    * **Teste 1 (Operação válida)**: criação ou consulta de estudante/perfil com validação de status HTTP e payload.
+    * **Teste 2 (Operação inválida)**: envio de dados inválidos ou identificadores inexistentes e verificação de resposta de erro controlada (`400` / `404`).
+    * **Teste 3 (Persistência)**: criação de registo via API seguida de `GET` para confirmar gravação efetiva.
+    * **Teste 4 (Fluxo de negócio completo)**: encadeamento de pedidos com variáveis Postman (criar/obter alunos -> associar notas -> consultar perfis -> criar contexto e gerar grupos -> consultar grupos gerados).
+    * **Teste 5 (Geração de grupos)**: validação dedicada do endpoint de geração e posterior consulta das equipas persistidas.
+
+### 7. JMeter — Resultados de Baseline e Teste de Carga
+* **O que demonstrar**: Apresentar o plano de testes Apache JMeter (`Issue #80`) e comparar os resultados obtidos entre o cenário de *baseline* e o cenário de carga.
+* **Pontos-chave a explicar**:
+    * **Operação testada e justificação**: endpoint crítico escolhido (ex.: consulta de perfil de estudante ou geração/consulta de grupos).
+    * **Configuração dos cenários**: *Baseline* (1 utilizador virtual, poucas iterações) vs. *Load Test* (múltiplos utilizadores concorrentes, *ramp-up* e número de iterações documentados).
+    * **Análise comparativa das 5 métricas obrigatórias**: Tempo Médio (*Average*), Mediana (*Median*), Percentil 95 (*p95*), *Throughput* (pedidos/s) e Taxa de Erro (*Error Rate*), interpretando o impacto da concorrência.
