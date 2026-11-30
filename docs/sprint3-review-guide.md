@@ -60,3 +60,33 @@
     * **Operação testada e justificação**: endpoint crítico escolhido (ex.: consulta de perfil de estudante ou geração/consulta de grupos).
     * **Configuração dos cenários**: *Baseline* (1 utilizador virtual, poucas iterações) vs. *Load Test* (múltiplos utilizadores concorrentes, *ramp-up* e número de iterações documentados).
     * **Análise comparativa das 5 métricas obrigatórias**: Tempo Médio (*Average*), Mediana (*Median*), Percentil 95 (*p95*), *Throughput* (pedidos/s) e Taxa de Erro (*Error Rate*), interpretando o impacto da concorrência.
+
+---
+
+## Parte III — Qualidade, Segurança e Release Final (Pontos 8 a 11)
+
+### 8. Quality Metrics — JaCoCo, SonarQube e Problema Mais Relevante
+* **O que demonstrar**: Apresentar os relatórios do **JaCoCo** (cobertura de linhas e de ramos, incluindo comparação antes/depois e eventuais exclusões justificadas como modelos/DTOs) e do **SonarQube** (complexidade ciclomática, duplicação de linhas, problemas de manutenibilidade e métrica extra da equipa).
+* **Pontos-chave a explicar**:
+    * Interpretação dos valores em conjunto (não apenas números isolados), destacando como os testes unitários e de fronteira cobrem a lógica crítica de negócio.
+    * Identificação do problema de qualidade mais relevante encontrado na análise e decisão sobre o tratamento.
+
+### 9. Improvement — Exemplo Concreto (Antes -> Problema -> Melhoria -> Depois)
+* **O que demonstrar**: Mostrar um exemplo real e concreto de melhoria/refatoração aplicado durante o Sprint 3 (com foco em desenho ou manutenibilidade, conforme a secção 11 do enunciado).
+* **Pontos-chave a explicar**:
+    * **Antes**: estado inicial e evidência objetiva do problema (ex.: erro 500 em vez de 404/400 no quiz, cadeia de `if` em `validateStudent`, duplicação de URL em `quizApi.js` ou remoção de código morto).
+    * **Problema**: impacto na manutenibilidade, fiabilidade ou experiência de utilização.
+    * **Melhoria**: alteração aplicada e respetiva justificação técnica.
+    * **Depois**: evidência após a alteração (testes verdes e nova medição/análise).
+
+### 10. Security — Análise OWASP ZAP e Teste Manual de Segurança
+* **O que demonstrar**: Apresentar os resultados do scan automático **OWASP ZAP** e a execução/resultado de pelo menos **um teste manual de segurança** na API (ex.: via Postman).
+* **Pontos-chave a explicar**:
+    * **OWASP ZAP**: análise de alertas relevantes, componente afetado, avaliação se constituem risco real ou falso positivo e ações tomadas.
+    * **Teste manual de segurança**: cenário testado, comportamento esperado, comportamento observado e conclusão.
+
+### 11. Final Release — Versão Final, Build Reprodutível e Execução
+* **O que demonstrar**: Apresentar a release **v1.0.0** no GitHub (tag, *Release Notes*, funcionalidades, melhorias, limitações conhecidas como UC14/UC15 e `CHANGELOG.md`) e demonstrar como obter, compilar e executar o projeto de raiz.
+* **Pontos-chave a explicar**:
+    * **Build reprodutível**: execução limpa via `./mvnw clean test package` (e configuração da base de dados/variáveis conforme o `README.md`), sem depender apenas de configurações locais de IDE.
+    * **Arranque da aplicação**: como iniciar backend e frontend para a demonstração final.
