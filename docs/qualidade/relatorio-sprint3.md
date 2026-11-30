@@ -16,3 +16,34 @@ Este documento consolida as evidências de qualidade do Sprint 3 (testes, desemp
 | **Duplicated Lines (SonarQube)** | **0,6%** (44 linhas / 2 blocos em 2 ficheiros) | Duplicação global reduzida, concentrada em `Competency.java` (19,6%) e `CourseUnit.java` (17,6%) no pacote `model`. |
 | **Maintainability Issues (SonarQube)** | **0 problemas** reportados pelo SonarQube | Nenhuma falha de manutenibilidade assinalada pela análise estática; mantém-se o acompanhamento de `TeacherGroupService.java`. |
 | **Métrica da Equipa — Revisão de PRs** | **100%** (62 / 62 PRs revistas; 0 sem revisão) | Regra de pelo menos 1 revisor por Pull Request cumprida integralmente, reforçando a revisão cruzada antes do merge. |
+
+---
+
+## 2. Cobertura de Testes (JaCoCo — Antes e Depois)
+
+Medição comparativa entre o estado inicial de 16/11/2026 (`jacoco-antes-2026-11-16.csv`) e a medição final de 30/11/2026 (`jacoco-depois-2026-11-30.csv`, via `./mvnw clean test` e relatório JaCoCo 0.8.13).
+
+### Comparação global
+
+| Métrica | Antes (16/11/2026) | Depois (30/11/2026) | Variação | Meta |
+|---|---|---|---|---|
+| **Line Coverage** | **78,0%** (895 / 1 148) | **93,9%** (2 768 / 2 949) | **+15,9 pp** | >= 85% |
+| **Branch Coverage** | **68,6%** (238 / 347) | **86,9%** (1 004 / 1 156) | **+18,3 pp** | >= 90% em negócio |
+| **Instruction Coverage** | **80,6%** (3 938 / 4 884) | **94,9%** (13 458 / 14 180) | **+14,3 pp** | — |
+| **Method Coverage** | **72,0%** (275 / 382) | **90,5%** (720 / 796) | **+18,5 pp** | — |
+
+### Detalhe final por pacote (30/11/2026)
+
+| Pacote | Linhas cobertas | Line Coverage | Ramos cobertos | Branch Coverage |
+|---|---|---|---|---|
+| `com.studymatch.grouping` | 397 / 399 | **99,5%** | 246 / 252 | **97,6%** |
+| `com.studymatch.security` | 94 / 94 | **100,0%** | 52 / 57 | **91,2%** |
+| `com.studymatch.service` | 1 420 / 1 497 | **94,9%** | 587 / 686 | **85,6%** |
+| `com.studymatch.profile` | 118 / 123 | **95,9%** | 64 / 76 | **84,2%** |
+| `com.studymatch.controller` | 161 / 165 | **97,6%** | 21 / 32 | **65,6%** |
+| `com.studymatch.model` | 402 / 493 | **81,5%** | 31 / 47 | **66,0%** |
+| `com.studymatch.config` | 91 / 91 | **100,0%** | 3 / 6 | **50,0%** |
+| `com.studymatch.dto` | 84 / 84 | **100,0%** | 0 / 0 | n/a |
+| `com.studymatch` | 1 / 3 | **33,3%** | 0 / 0 | n/a |
+
+**Leitura:** a introdução dos testes `@WebMvcTest` dos controllers, da formação de grupos (`grouping`) e dos caminhos de erro nos serviços elevou a cobertura de linhas para **93,9%** e a de ramos para **86,9%**, mantendo-se no pacote `model` essencialmente getters/setters e campos não exercitados diretamente.
