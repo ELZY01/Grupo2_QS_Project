@@ -181,6 +181,38 @@ class PeerEvaluationFlowTest {
         mvc.perform(auth(post(base + "/" + context + "/finish"), outsider.token())).andExpect(status().isForbidden());
     }
 
+    @Test
+    void onlyTheGroupOfTheLatestGenerationCanBeEvaluated() throws Exception {
+        List<Registered> s = enrolledStudents(3);
+        Registered ana = s.get(0);
+        String base = "/api/teacher/course-units/" + unit + "/group-contexts";
+        String created = mvc.perform(json(auth(post(base), teacher),
+                        "{\"name\":\"Projeto refeito\",\"studentIds\":" + ids(s) + ",\"groupSize\":3}"))
+                .andReturn().getResponse().getContentAsString();
+        int context = JsonPath.read(created, "$.id");
+        String manual = mvc.perform(json(auth(post(base + "/" + context + "/groups"), teacher),
+                        "{\"studentIds\":" + ids(s) + "}"))
+                .andReturn().getResponse().getContentAsString();
+        int oldGroup = JsonPath.read(manual, "$.groups[0].id");
+
+        // A docente gera os grupos outra vez (nova geração) e termina o projeto.
+        String generated = mvc.perform(auth(post(base + "/" + context + "/generate"), teacher))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        int newGroup = JsonPath.read(generated, "$.groups[0].id");
+        mvc.perform(auth(post(base + "/" + context + "/finish"), teacher)).andExpect(status().isOk());
+
+        String old = "/api/evaluations/groups/" + oldGroup;
+        mvc.perform(auth(get(old), ana.token()))
+                .andExpect(status().isConflict())
+                .andExpect(status().reason("O docente refez os grupos deste projeto: avalia os colegas do teu grupo atual."));
+        mvc.perform(json(auth(put(old), ana.token()), all(s.get(1), s.get(2), 3)))
+                .andExpect(status().isConflict());
+        mvc.perform(auth(get("/api/evaluations/groups/" + newGroup), ana.token()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.open").value(true));
+    }
+
     // --- Ajudas -----------------------------------------------------------
 
     /** Uma nota em cada área para a Ana, para o perfil ter dados (uma UC com peso em todas as áreas). */
