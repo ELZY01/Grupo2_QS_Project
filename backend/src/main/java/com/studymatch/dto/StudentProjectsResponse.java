@@ -18,6 +18,10 @@ import java.util.List;
 public record StudentProjectsResponse(int unreadCount, long unreadMessages, List<UnitProjects> courseUnits,
                                       List<Project> otherProjects) {
 
+    /** Só os contadores (o que o ecrã pergunta a cada 20 s). */
+    public record Unread(int unreadCount, long unreadMessages) {
+    }
+
     /** Uma UC e os seus projetos (pode não ter nenhum). */
     public record UnitProjects(Long id, String code, String name, Integer academicYear, Integer semester,
                                List<Project> projects) {

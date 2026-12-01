@@ -277,6 +277,53 @@ class StudentProjectServiceTest {
     }
 
     @Test
+    void theCountersCountTheUnreadProjectsAndMessagesWithoutCalculatingProfiles() {
+        AppUser account = mock(AppUser.class);
+        when(account.getId()).thenReturn(50L);
+        when(users.findByStudentId(ANA)).thenReturn(Optional.of(account));
+        GroupContext unitWork = context(20L, "Da UC", 31L, null);
+        GroupContext adminWork = context(21L, "Do admin", null, null);
+        GroupContext noGroups = context(22L, "Sem grupos", null, null);
+        eligibleIn(unitWork, adminWork, noGroups);
+        // O 21 foi aberto depois da última mudança; o 20 e o 22 nunca foram abertos.
+        when(views.findByStudentId(ANA)).thenReturn(List.of(new StudentProjectView(ANA, 21L, MONDAY.plusHours(1))));
+        StudentGroup mine = group(200L, 2, 1);
+        StudentGroup older = group(100L, 1, 1);
+        StudentGroup adminGroup = group(300L, 1, 1);
+        GroupMember otherIn = member(student(7L, "a7", "Outro"), mine);
+        GroupMember anaIn = member(student(ANA, "a1", "Ana"), mine);
+        GroupMember anaInAdmin = member(student(ANA, "a1", "Ana"), adminGroup);
+        when(groups.findByContext_IdOrderByGenerationNumberDescGroupNumberAsc(20L)).thenReturn(List.of(mine, older));
+        when(groups.findByContext_IdOrderByGenerationNumberDescGroupNumberAsc(21L)).thenReturn(List.of(adminGroup));
+        when(groups.findByContext_IdOrderByGenerationNumberDescGroupNumberAsc(22L)).thenReturn(List.of());
+        when(members.findByContextIdAndGenerationNumber(20L, 2)).thenReturn(List.of(otherIn, anaIn));
+        when(members.findByContextIdAndGenerationNumber(21L, 1)).thenReturn(List.of(anaInAdmin));
+        when(chat.unread(50L, 200L, ChatChannel.STUDENTS)).thenReturn(3L);
+        when(chat.unread(50L, 200L, ChatChannel.TEACHER)).thenReturn(2L);
+        when(chat.unread(50L, 300L, ChatChannel.STUDENTS)).thenReturn(1L);
+
+        StudentProjectsResponse.Unread unread = service.unreadOf(ANA);
+
+        assertEquals(2, unread.unreadCount());
+        // 3 + 2 no projeto da UC; o do admin não tem chat com o docente.
+        assertEquals(6, unread.unreadMessages());
+        verify(chat, never()).unread(50L, 300L, ChatChannel.TEACHER);
+        org.mockito.Mockito.verifyNoInteractions(profiles);
+    }
+
+    @Test
+    void withoutAnAccountTheCountersHaveNoMessagesAndAnUnknownStudentGives404() {
+        eligibleIn(context(20L, "Projeto", null, null));
+
+        assertEquals(new StudentProjectsResponse.Unread(1, 0), service.unreadOf(ANA));
+        org.mockito.Mockito.verifyNoInteractions(chat, members);
+
+        when(students.existsById(99L)).thenReturn(false);
+        assertEquals(HttpStatus.NOT_FOUND,
+                assertThrows(ResponseStatusException.class, () -> service.unreadOf(99L)).getStatusCode());
+    }
+
+    @Test
     void anUnknownStudentGives404() {
         when(students.existsById(99L)).thenReturn(false);
 
@@ -380,6 +427,12 @@ class StudentProjectServiceTest {
     private static GroupMember member(Student student) {
         GroupMember member = mock(GroupMember.class);
         lenient().when(member.getStudent()).thenReturn(student);
+        return member;
+    }
+
+    private static GroupMember member(Student student, StudentGroup group) {
+        GroupMember member = member(student);
+        lenient().when(member.getGroup()).thenReturn(group);
         return member;
     }
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getStudentProjects, markProjectSeen } from '../api/groupApi';
+import { getStudentProjects, getStudentProjectsUnread, markProjectSeen } from '../api/groupApi';
 import { getProfile } from '../api/profileApi';
 import AcademicHistory from '../components/AcademicHistory';
 import CompetencyProfile from '../components/CompetencyProfile';
@@ -51,21 +51,42 @@ export default function StudentHome({ studentId, onLogout }) {
     load();
   }, [load]);
 
+  // Contadores da última lista carregada, para saber se há novidades.
+  const counters = useRef(null);
+
   const reloadProjects = useCallback(() => {
     getStudentProjects(studentId)
       .then((data) => {
+        counters.current = { unreadCount: data.unreadCount, unreadMessages: data.unreadMessages };
         setProjects(data);
         setProjectsError(null);
       })
       .catch((err) => setProjectsError(err.message));
   }, [studentId]);
 
-  // Vai buscar as novidades (projetos e mensagens dos chats) a cada 20 s.
+  // A cada 20 s só pergunta os contadores (projetos e mensagens dos chats), que são baratos;
+  // a lista completa calcula o perfil de cada colega e só se volta a carregar se eles mudarem.
+  // Com o separador do browser escondido não pergunta nada; ao voltar, pergunta logo.
   useEffect(() => {
     reloadProjects();
-    const id = setInterval(reloadProjects, 20000);
-    return () => clearInterval(id);
-  }, [reloadProjects]);
+    const check = () => {
+      if (document.hidden || !counters.current) return;
+      getStudentProjectsUnread(studentId)
+        .then((now) => {
+          const before = counters.current;
+          if (before && (now.unreadCount !== before.unreadCount || now.unreadMessages !== before.unreadMessages)) {
+            reloadProjects();
+          }
+        })
+        .catch(() => {});
+    };
+    const id = setInterval(check, 20000);
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, [reloadProjects, studentId]);
 
   // Abrir um projeto com novidades apaga a notificação (aqui e no backend).
   const openProject = (contextId) => {

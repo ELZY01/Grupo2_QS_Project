@@ -19,6 +19,7 @@ import com.studymatch.model.GroupMember;
 import com.studymatch.model.Student;
 import com.studymatch.model.StudentGroup;
 import com.studymatch.model.StudentProjectView;
+import com.studymatch.profile.StudentProfile;
 import com.studymatch.repository.AppUserRepository;
 import com.studymatch.repository.CompetencyRepository;
 import com.studymatch.repository.CourseUnitStudentRepository;
@@ -122,10 +123,7 @@ public class StudentProjectService {
                 .toList();
         Set<Long> unitIds = units.stream().map(CourseUnit::getId).collect(Collectors.toSet());
 
-        Map<Long, LocalDateTime> seen = new HashMap<>();
-        for (StudentProjectView view : views.findByStudentId(studentId)) {
-            seen.put(view.getContextId(), view.getSeenAt());
-        }
+        Map<Long, LocalDateTime> seen = seenAt(studentId);
 
         Map<String, String> names = new LinkedHashMap<>();
         for (Competency competency : competencies.findAllByOrderByIdAsc()) {
@@ -140,14 +138,11 @@ public class StudentProjectService {
         List<Project> others = new ArrayList<>();
         int unread = 0;
         long unreadMessages = 0;
-        List<GroupContext> contexts = contextStudents.findByStudent_Id(studentId).stream()
-                .map(GroupContextStudent::getContext)
-                .filter(Objects::nonNull)
-                .distinct()
-                .sorted(BY_DUE_DATE)
-                .toList();
-        for (GroupContext context : contexts) {
-            Project project = toProject(context, studentId, userId, seen.get(context.getId()), codes, names);
+        // O perfil de cada colega só se calcula uma vez por pedido (custa várias consultas SQL).
+        Map<Long, StudentProfile> profileCache = new HashMap<>();
+        for (GroupContext context : contextsOf(studentId)) {
+            Project project = toProject(context, studentId, userId, seen.get(context.getId()), codes, names,
+                    profileCache);
             if (project.unread()) {
                 unread++;
             }
@@ -170,6 +165,35 @@ public class StudentProjectService {
     }
 
     /**
+     * Só os contadores do separador "Projetos", para o ecrã perguntar a cada 20 s sem calcular
+     * os perfis de todos os colegas: projetos por abrir e mensagens novas nos chats.
+     *
+     * @throws ResponseStatusException 404 se o aluno não existe
+     */
+    @Transactional(readOnly = true)
+    public StudentProjectsResponse.Unread unreadOf(Long studentId) {
+        if (!students.existsById(studentId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Estudante não encontrado.");
+        }
+        Map<Long, LocalDateTime> seen = seenAt(studentId);
+        Long userId = users.findByStudentId(studentId).map(AppUser::getId).orElse(null);
+        int unread = 0;
+        long unreadMessages = 0;
+        for (GroupContext context : contextsOf(studentId)) {
+            if (isUnread(context, seen.get(context.getId()))) {
+                unread++;
+            }
+            if (userId != null) {
+                StudentGroup mine = currentGroupOf(context.getId(), studentId);
+                if (mine != null) {
+                    unreadMessages += unreadMessages(userId, mine.getId(), context);
+                }
+            }
+        }
+        return new StudentProjectsResponse.Unread(unread, unreadMessages);
+    }
+
+    /**
      * O aluno abriu o projeto: deixa de aparecer como novo até o docente o mudar outra vez.
      *
      * @throws ResponseStatusException 404 se o aluno não está neste projeto
@@ -186,11 +210,55 @@ public class StudentProjectService {
         views.save(view);
     }
 
-    private Project toProject(GroupContext context, Long studentId, Long userId, LocalDateTime seenAt,
-                              List<String> codes, Map<String, String> names) {
+    private Map<Long, LocalDateTime> seenAt(Long studentId) {
+        Map<Long, LocalDateTime> seen = new HashMap<>();
+        for (StudentProjectView view : views.findByStudentId(studentId)) {
+            seen.put(view.getContextId(), view.getSeenAt());
+        }
+        return seen;
+    }
+
+    private List<GroupContext> contextsOf(Long studentId) {
+        return contextStudents.findByStudent_Id(studentId).stream()
+                .map(GroupContextStudent::getContext)
+                .filter(Objects::nonNull)
+                .distinct()
+                .sorted(BY_DUE_DATE)
+                .toList();
+    }
+
+    private static boolean isUnread(GroupContext context, LocalDateTime seenAt) {
         LocalDateTime last = context.lastChangeAt();
-        boolean unread = seenAt == null || (last != null && last.isAfter(seenAt));
-        Group group = groupOf(context, studentId, userId, codes, names);
+        return seenAt == null || (last != null && last.isAfter(seenAt));
+    }
+
+    /** Grupo do aluno na geração mais recente, ou null. */
+    private StudentGroup currentGroupOf(Long contextId, Long studentId) {
+        List<StudentGroup> all = groups.findByContext_IdOrderByGenerationNumberDescGroupNumberAsc(contextId);
+        if (all.isEmpty()) {
+            return null;
+        }
+        return members.findByContextIdAndGenerationNumber(contextId, all.get(0).getGenerationNumber()).stream()
+                .filter(member -> member.getStudent().getId().equals(studentId))
+                .map(GroupMember::getGroup)
+                .findFirst()
+                .orElse(null);
+    }
+
+    /** Mensagens novas no chat do grupo e, se o projeto é de uma UC, no chat com o docente. */
+    private long unreadMessages(Long userId, Long groupId, GroupContext context) {
+        long unread = chat.unread(userId, groupId, ChatChannel.STUDENTS);
+        if (context.getCourseUnitId() != null) {
+            unread += chat.unread(userId, groupId, ChatChannel.TEACHER);
+        }
+        return unread;
+    }
+
+    private Project toProject(GroupContext context, Long studentId, Long userId, LocalDateTime seenAt,
+                              List<String> codes, Map<String, String> names, Map<Long, StudentProfile> profileCache) {
+        LocalDateTime last = context.lastChangeAt();
+        boolean unread = isUnread(context, seenAt);
+        Group group = groupOf(context, studentId, userId, codes, names, profileCache);
         boolean evaluationOpen = group != null && context.evaluationOpen(LocalDate.now());
         boolean evaluationDone = evaluationOpen
                 && peerEvaluations.done(group.id(), studentId, group.members().size() - 1);
@@ -205,7 +273,7 @@ public class StudentProjectService {
 
     /** Grupo do aluno na geração mais recente, com a explicação, ou null se ainda não tem grupo. */
     private Group groupOf(GroupContext context, Long studentId, Long userId, List<String> codes,
-                          Map<String, String> names) {
+                          Map<String, String> names, Map<Long, StudentProfile> profileCache) {
         List<StudentGroup> all = groups.findByContext_IdOrderByGenerationNumberDescGroupNumberAsc(context.getId());
         if (all.isEmpty()) {
             return null;
@@ -225,7 +293,7 @@ public class StudentProjectService {
                 Student student = member.getStudent();
                 studentsById.put(student.getId(), student);
                 candidates.add(GroupCandidate.fromProfile(student.getId(), student.getStudentNumber(),
-                        student.getName(), profiles.getStudentProfile(student.getId())));
+                        student.getName(), profileCache.computeIfAbsent(student.getId(), profiles::getStudentProfile)));
                 if (student.getId().equals(studentId)) {
                     mine = group;
                     mineIndex = generation.size();
@@ -253,13 +321,7 @@ public class StudentProjectService {
                             ProjectInsights.bestArea(codes, candidate));
                 })
                 .toList();
-        long unreadMessages = 0;
-        if (userId != null) {
-            unreadMessages = chat.unread(userId, mine.getId(), ChatChannel.STUDENTS);
-            if (context.getCourseUnitId() != null) {
-                unreadMessages += chat.unread(userId, mine.getId(), ChatChannel.TEACHER);
-            }
-        }
+        long unreadMessages = userId == null ? 0 : unreadMessages(userId, mine.getId(), context);
         return new Group(mine.getId(), mine.getGroupNumber(), unreadMessages, generated, stats.balanced(), memberViews,
                 insights.areas(), insights.reasons(), insights.suggestions());
     }
