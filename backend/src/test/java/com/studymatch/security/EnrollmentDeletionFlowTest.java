@@ -82,6 +82,24 @@ class EnrollmentDeletionFlowTest {
     }
 
     @Test
+    void deletingTheFirstOfThreeAttemptsRenumbersTheOthersWithoutBreakingTheUniqueKey() throws Exception {
+        Registered ana = register();
+        String url = "/api/students/" + ana.id() + "/enrollments";
+        int first = enroll(ana.id(), 2023, "REPROVADO", 6);
+        int second = enroll(ana.id(), 2024, "REPROVADO", 8);
+        int third = enroll(ana.id(), 2025, "APROVADO", 14);
+
+        // As duas que ficam mudam de número (2 → 1 e 3 → 2): a UK (aluno, UC, tentativa) não pode falhar.
+        mvc.perform(auth(delete(url + "/" + first), admin)).andExpect(status().isNoContent());
+
+        String body = mvc.perform(auth(get(url), admin))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertEquals(List.of(second, third), JsonPath.read(body, "$[*].id"));
+        assertEquals(List.of(1, 2), JsonPath.read(body, "$[*].attemptNumber"));
+    }
+
+    @Test
     void anEnrollmentOfAnotherStudentCannotBeDeletedThroughThisStudent() throws Exception {
         Registered ana = register();
         Registered rui = register();

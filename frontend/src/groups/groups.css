@@ -360,6 +360,12 @@
   background: var(--danger-soft);
 }
 
+.group-delete-warning {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--danger);
+}
+
 /* Docente: alunos por grupo ao lado de "Gerar grupos" (#106, R5) */
 .group-current-actions {
   display: flex;

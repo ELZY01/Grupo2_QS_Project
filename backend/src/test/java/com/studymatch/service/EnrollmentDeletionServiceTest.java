@@ -79,7 +79,9 @@ class EnrollmentDeletionServiceTest {
         InOrder order = inOrder(enrollments);
         order.verify(enrollments).delete(wrong);
         order.verify(enrollments).flush();
-        order.verify(enrollments).saveAll(List.of(first, third));
+        order.verify(enrollments).saveAndFlush(third);
+        // A 1.ª não muda de número, por isso não é gravada.
+        verify(enrollments, never()).saveAndFlush(first);
     }
 
     @Test

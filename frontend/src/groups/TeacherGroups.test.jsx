@@ -171,9 +171,31 @@ describe('teacher groups (#106)', () => {
 
     pick('32');
     fireEvent.click(within(editor()).getByRole('button', { name: 'Apagar grupo 2' }));
+    // Primeiro pede confirmação e avisa o que se perde.
+    expect(within(editor()).getByRole('status')).toHaveTextContent('apaga também o chat, as avaliações entre pares e as notas');
+    expect(api.deleteGroup).not.toHaveBeenCalled();
+    fireEvent.click(within(editor()).getByRole('button', { name: 'Confirmar apagar grupo 2' }));
 
     await waitFor(() => expect(api.deleteGroup).toHaveBeenCalledWith(20, 32));
     await waitFor(() => expect(screen.queryByRole('article', { name: 'Grupo 2' })).toBeNull());
+  });
+
+  it('cancels deleting a group', async () => {
+    api.groups.mockResolvedValue(groups([groupView(31, 1, [1, 2, 3, 4]), groupView(32, 2, [5, 6, 7, 8])]));
+    await open();
+    await screen.findByRole('article', { name: 'Grupo 2' });
+
+    pick('32');
+    fireEvent.click(within(editor()).getByRole('button', { name: 'Apagar grupo 2' }));
+    fireEvent.click(within(editor()).getByRole('button', { name: 'Cancelar' }));
+
+    expect(within(editor()).getByRole('button', { name: 'Apagar grupo 2' })).toBeInTheDocument();
+    expect(within(editor()).queryByRole('status')).toBeNull();
+    // Escolher outro grupo também desfaz o pedido de confirmação.
+    fireEvent.click(within(editor()).getByRole('button', { name: 'Apagar grupo 2' }));
+    pick('31');
+    expect(within(editor()).getByRole('button', { name: 'Apagar grupo 1' })).toBeInTheDocument();
+    expect(api.deleteGroup).not.toHaveBeenCalled();
   });
 
   it('generates the groups of the unit and has no swap panel', async () => {

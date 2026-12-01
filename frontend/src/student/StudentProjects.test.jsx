@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as groupApi from '../api/groupApi';
 import * as profileApi from '../api/profileApi';
@@ -10,6 +10,7 @@ import { dueDateHint, dueDateTone } from './dueDate.js';
 
 vi.mock('../api/groupApi', () => ({
   getStudentProjects: vi.fn(),
+  getStudentProjectsUnread: vi.fn(),
   markProjectSeen: vi.fn(),
 }));
 
@@ -181,6 +182,37 @@ describe('notificação no separador "Projetos"', () => {
     expect(within(tab).getByRole('img', { name: '1 novidade' })).toBeInTheDocument();
     // O próprio aluno aparece com o seu Pix completo.
     expect(screen.getByRole('img', { name: 'Pix de Ana Ferreira: Organização' })).toBeInTheDocument();
+  });
+
+  it('every 20 s only asks for the counters and reloads the list when they change', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    groupApi.getStudentProjects.mockClear();
+    groupApi.getStudentProjects.mockResolvedValue({ ...DATA, unreadMessages: 0 });
+    try {
+      groupApi.getStudentProjectsUnread
+        .mockResolvedValueOnce({ unreadCount: 2, unreadMessages: 0 })
+        .mockResolvedValueOnce({ unreadCount: 2, unreadMessages: 1 });
+      render(<StudentHome studentId={7} onLogout={vi.fn()} />);
+      const tab = await screen.findByRole('button', { name: /Projetos/ });
+      await waitFor(() => expect(within(tab).getByRole('img', { name: '2 novidades' })).toBeInTheDocument());
+
+      // Nada mudou: não volta a carregar a lista (que calcula o perfil de cada colega).
+      await act(() => vi.advanceTimersByTimeAsync(20000));
+      expect(groupApi.getStudentProjectsUnread).toHaveBeenCalledWith(7);
+      expect(groupApi.getStudentProjects).toHaveBeenCalledTimes(1);
+
+      // Chegou uma mensagem: carrega a lista outra vez.
+      await act(() => vi.advanceTimersByTimeAsync(20000));
+      await waitFor(() => expect(groupApi.getStudentProjects).toHaveBeenCalledTimes(2));
+
+      // Com o separador do browser escondido não pergunta nada.
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+      await act(() => vi.advanceTimersByTimeAsync(20000));
+      expect(groupApi.getStudentProjectsUnread).toHaveBeenCalledTimes(2);
+    } finally {
+      delete document.hidden;
+      vi.useRealTimers();
+    }
   });
 });
 

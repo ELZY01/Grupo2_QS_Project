@@ -31,6 +31,12 @@ public class StudentProjectController {
         return service.projectsOf(studentId);
     }
 
+    /** GET /api/students/{studentId}/projects/unread — só os contadores, para a verificação a cada 20 s. */
+    @GetMapping("/unread")
+    public StudentProjectsResponse.Unread unread(@PathVariable Long studentId) {
+        return service.unreadOf(studentId);
+    }
+
     /** POST /api/students/{studentId}/projects/{contextId}/seen — o aluno abriu o projeto (204). */
     @PostMapping("/{contextId}/seen")
     @ResponseStatus(HttpStatus.NO_CONTENT)

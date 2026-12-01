@@ -158,10 +158,15 @@ public class EnrollmentService {
         List<Enrollment> remaining = new ArrayList<>(enrollmentRepository
                 .findByStudentIdAndCourseUnitIdOrderByAttemptNumberDesc(studentId, courseUnitId));
         Collections.reverse(remaining);
+        // Uma linha de cada vez, da menor para a maior: a UK (aluno, UC, tentativa) é verificada
+        // a cada UPDATE e o Hibernate não garante a ordem dos updates num flush só.
         for (int i = 0; i < remaining.size(); i++) {
-            remaining.get(i).setAttemptNumber(i + 1);
+            Enrollment attempt = remaining.get(i);
+            if (attempt.getAttemptNumber() != i + 1) {
+                attempt.setAttemptNumber(i + 1);
+                enrollmentRepository.saveAndFlush(attempt);
+            }
         }
-        enrollmentRepository.saveAll(remaining);
     }
 
     /**

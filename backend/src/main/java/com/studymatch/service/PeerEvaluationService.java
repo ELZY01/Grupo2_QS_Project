@@ -160,6 +160,13 @@ public class PeerEvaluationService {
         if (!member) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Só os alunos do grupo fazem esta avaliação.");
         }
+        // Só se avalia o grupo da geração mais recente: os grupos antigos já não são os do projeto.
+        Integer latest = groups.findByContext_IdOrderByGenerationNumberDescGroupNumberAsc(group.getContext().getId())
+                .get(0).getGenerationNumber();
+        if (!group.getGenerationNumber().equals(latest)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "O docente refez os grupos deste projeto: avalia os colegas do teu grupo atual.");
+        }
         return new Membership(group, group.getContext(), students);
     }
 

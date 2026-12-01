@@ -182,6 +182,17 @@ export function getStudentProjects(studentId) {
 }
 
 /**
+ * GET /api/students/{id}/projects/unread
+ * Só os contadores do separador "Projetos" ({ unreadCount, unreadMessages }), para a verificação a cada 20 s.
+ */
+export function getStudentProjectsUnread(studentId) {
+  return request(`/students/${studentId}/projects/unread`, {}, {
+    403: 'Não tens permissão para ver estes projetos.',
+    404: 'Estudante não encontrado.',
+  });
+}
+
+/**
  * POST /api/students/{id}/projects/{contextId}/seen (#137)
  * O aluno abriu o projeto: deixa de aparecer como novo até o docente o mudar.
  */
