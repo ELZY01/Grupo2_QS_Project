@@ -152,7 +152,7 @@ Os testes do backend **não precisam das credenciais da base de dados**: usam um
 
 #### O que cada teste verifica
 
-Há 488 testes no backend e 204 no frontend. No backend há 420 métodos de teste (`@Test` e `@ParameterizedTest`). A diferença vem dos testes parametrizados, que correm uma vez por cada valor da lista.
+Há 506 testes no backend e 206 no frontend. No backend há 438 métodos de teste (`@Test` e `@ParameterizedTest`). A diferença vem dos testes parametrizados, que correm uma vez por cada valor da lista.
 
 Usamos quatro tipos de teste:
 
@@ -1370,6 +1370,48 @@ O `ProfileResponse.CompetencyProfile` mantém também o construtor antigo (sem o
 | | 2 testes de `EvaluationRequired` | Não tem *Fechar*: só *Avaliar agora* e *Sair*; conta vários trabalhos; desaparece sem avaliações |
 | | `the notice opens the project at the peer evaluation and counts on the tab` | Com o `StudentHome`: o aviso conta no separador, *Avaliar agora* abre o projeto na avaliação e o aviso volta se o aluno sair sem avaliar |
 | `chat/GroupChat.test.jsx` | `searches GIPHY and sends the chosen GIF`, `without a GIPHY key the picker says so` e `with a request waiting, the student cannot send another one` | Os GIFs em alta, a pesquisa e o envio do `gifUrl`; o aviso sem chave; a caixa bloqueada com um pedido à espera |
+
+#### Correções da revisão (Issues #151, #152, #153 e #154)
+
+A revisão do histórico académico (#139), dos Projetos (#137), dos chats (#138) e da avaliação entre pares (#26) encontrou quatro erros. Cada um tem a sua issue e um teste que falhava antes da correção.
+
+- **#151, apagar a 1.ª de 3 tentativas dava erro 500.** As outras duas passam de 2.ª para 1.ª e de 3.ª para 2.ª, mas o Hibernate fazia os dois `UPDATE` num só flush e às vezes começava pelo 3 → 2, quando a tentativa 2 ainda existia: a restrição `uk_enrollment_attempt` (aluno, UC, tentativa) falhava. Agora o `EnrollmentService` renumera uma tentativa de cada vez, da menor para a maior, com `saveAndFlush`, e só grava as que mudam de número.
+- **#152, "Apagar grupo" apagava à primeira.** Apagar um grupo apaga também, em cascata (`V12` a `V14`), o chat, as avaliações entre pares e as notas. O botão passa a mostrar o aviso "Apagar o grupo N apaga também o chat, as avaliações entre pares e as notas dele." com *Confirmar* e *Cancelar*; escolher outro grupo também cancela.
+- **#153, a avaliação entre pares aceitava grupos antigos.** Se o docente refazia os grupos, um aluno ainda podia avaliar os colegas do grupo antigo, e essas notas contavam para o perfil. Agora ver ou enviar a avaliação de um grupo que não é da geração mais recente dá **409**: "O docente refez os grupos deste projeto: avalia os colegas do teu grupo atual."
+- **#154, o separador Projetos fazia demasiadas consultas.** Para cada colega calculava o perfil completo (várias consultas por aluno), repetido em cada projeto, e o ecrã pedia a lista toda a cada 20 s. Agora o perfil de cada colega calcula-se uma vez por pedido, e a verificação a cada 20 s usa um endpoint novo só com os contadores; a lista só se volta a carregar quando eles mudam. Com o separador do browser escondido o ecrã não pergunta nada (e pergunta logo ao voltar).
+
+| Pedido (2 projetos, 3 grupos de 4, 12 colegas) | Antes | Depois |
+|---|---|---|
+| `GET /api/students/{id}/projects` (abrir o separador) | 158 consultas | **98** |
+| Verificação a cada 20 s | 158 consultas (a lista toda) | **19** (`/projects/unread`), e só recarrega a lista se houver novidades |
+| Separador do browser escondido | 158 consultas a cada 20 s | **nenhuma** |
+
+A lista ainda cresce com o número de colegas, porque o perfil de cada um vem do `ProfileService` (várias consultas por aluno). Para baixar mais seria preciso calcular os perfis em lote nesse serviço.
+
+| Endpoint | Resposta | Erros |
+|---|---|---|
+| `GET /api/students/{id}/projects/unread` | `{ unreadCount, unreadMessages }`: projetos por abrir e mensagens novas, os mesmos números da lista. Pode pedir o próprio aluno, o admin ou um docente de uma UC do aluno (a mesma regra do `GET /projects`) | 403, 404 |
+
+| Classe | Antes (linhas / ramos) | Depois (linhas / ramos) |
+|---|---|---|
+| `EnrollmentService` | 87,3% (69/79) / 73,9% (34/46) | 87,7% (71/81) / 75,0% (36/48) |
+| `PeerEvaluationService` | 98,9% (89/90) / 85,7% (48/56) | 98,9% (93/94) / **86,2%** (50/58) |
+| `StudentProjectService` | 100% (132/132) / 94,8% (55/58) | 100% (160/160) / **97,1%** (68/70) |
+| `StudentProjectController` | 100% (6/6) / sem ramos | 100% (7/7) / sem ramos |
+
+No projeto todo, a cobertura passa de 93,4% para **93,5%** nas linhas (2895/3097) e de 85,8% para **86,1%** nos ramos (1054/1224). São 506 testes no backend e 206 no frontend, todos a passar.
+
+| Teste | O que verifica | Resultado esperado |
+|---|---|---|
+| `EnrollmentDeletionFlowTest` · `deletingTheFirstOfThreeAttemptsRenumbersTheOthersWithoutBreakingTheUniqueKey` | A Ana tem três tentativas na mesma UC (2023 e 2024 reprovada, 2025 aprovada); o admin apaga a 1.ª | 204; ficam a de 2024 e a de 2025, como 1.ª e 2.ª tentativa (antes da correção: 500 com a violação da `uk_enrollment_attempt`) |
+| `EnrollmentDeletionServiceTest` · `deletingFlushesBeforeRenumberingTheAttemptsThatRemain` (alterado) | Apagar a 2.ª de 3 com o repositório simulado | `delete`, `flush` e depois `saveAndFlush` só da 3.ª (passa a 2.ª); a 1.ª não muda e não é gravada |
+| `PeerEvaluationFlowTest` · `onlyTheGroupOfTheLatestGenerationCanBeEvaluated` | A docente cria um grupo à mão, gera os grupos outra vez e termina o projeto; a Ana abre e envia a avaliação do grupo antigo e abre a do grupo novo | 409 com a mensagem nos dois pedidos do grupo antigo; 200 e `open: true` no grupo atual |
+| `StudentProjectsQueryCountTest` · `theProjectsOfAStudentTakeAFixedNumberOfQueriesPerProject` | 12 alunos em 2 projetos com 3 grupos de 4; conta as consultas SQL (estatísticas do Hibernate) da lista e dos contadores; outro aluno pede os contadores da Ana | A lista mostra os 8 colegas da Ana com no máximo 110 consultas (98); os contadores são os mesmos da lista, com no máximo 25 consultas (19); 403 para o outro aluno |
+| `StudentProjectServiceTest` · `theCountersCountTheUnreadProjectsAndMessagesWithoutCalculatingProfiles` | Três projetos (de uma UC, com o grupo na 2.ª geração; do admin; sem grupos), um já visto; 3 e 2 mensagens novas no grupo da UC, 1 no do admin | 2 projetos por abrir e 6 mensagens; no projeto do admin não se pergunta o chat com o docente; nenhum perfil é calculado |
+| `StudentProjectServiceTest` · `withoutAnAccountTheCountersHaveNoMessagesAndAnUnknownStudentGives404` | Aluno sem conta com 1 projeto; aluno que não existe | `{1, 0}` sem ler chats nem membros; 404 |
+| `groups/TeacherGroups.test.jsx` · `deletes a group` (alterado) | Escolher o grupo 2, carregar em *Apagar grupo 2* e depois em *Confirmar* | Aparece o aviso e ainda não apaga; ao confirmar chama `deleteGroup(20, 32)` e o grupo desaparece |
+| `groups/TeacherGroups.test.jsx` · `cancels deleting a group` | *Apagar* → *Cancelar*; *Apagar* → escolher o grupo 1 | Volta o botão *Apagar grupo 2* sem aviso; com o grupo 1 aparece *Apagar grupo 1*; nunca chama `deleteGroup` |
+| `student/StudentProjects.test.jsx` · `every 20 s only asks for the counters and reloads the list when they change` | Com o relógio simulado: 20 s sem novidades, 20 s com uma mensagem nova, 20 s com o separador do browser escondido | 1.ª vez: pede os contadores e não recarrega a lista; 2.ª: recarrega a lista; 3.ª: não pede nada |
 
 ## Documentação
 
