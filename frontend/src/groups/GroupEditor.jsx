@@ -23,6 +23,8 @@ export default function GroupEditor({ generation, groupSize = null, onCreate, on
   const [selected, setSelected] = useState(() => new Set());
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
+  // "Apagar grupo" pede confirmação antes de apagar.
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const group = groups.find((g) => String(g.id) === target);
   const candidates = target === NEW_GROUP ? unassigned : group ? [...group.members, ...unassigned] : [];
@@ -30,6 +32,7 @@ export default function GroupEditor({ generation, groupSize = null, onCreate, on
   const choose = (value) => {
     setTarget(value);
     setError(null);
+    setConfirmDelete(false);
     const chosen = groups.find((g) => String(g.id) === value);
     setSelected(new Set(chosen ? chosen.members.map((m) => m.studentId) : []));
   };
@@ -50,6 +53,7 @@ export default function GroupEditor({ generation, groupSize = null, onCreate, on
       await action();
       setTarget('');
       setSelected(new Set());
+      setConfirmDelete(false);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -107,10 +111,29 @@ export default function GroupEditor({ generation, groupSize = null, onCreate, on
             <button type="submit" className="btn-primary" disabled={saving}>
               {target === NEW_GROUP ? 'Criar grupo' : 'Guardar membros'}
             </button>
-            {group && (
-              <button type="button" className="group-delete" disabled={saving} onClick={() => run(() => onDelete(group.id))}>
+            {group && !confirmDelete && (
+              <button type="button" className="group-delete" disabled={saving} onClick={() => setConfirmDelete(true)}>
                 Apagar grupo {group.number}
               </button>
+            )}
+            {group && confirmDelete && (
+              <>
+                <p className="group-delete-warning" role="status">
+                  Apagar o grupo {group.number} apaga também o chat, as avaliações entre pares e as notas dele.
+                </p>
+                <button
+                  type="button"
+                  className="group-delete"
+                  disabled={saving}
+                  onClick={() => run(() => onDelete(group.id))}
+                  aria-label={`Confirmar apagar grupo ${group.number}`}
+                >
+                  Confirmar
+                </button>
+                <button type="button" disabled={saving} onClick={() => setConfirmDelete(false)}>
+                  Cancelar
+                </button>
+              </>
             )}
           </div>
         </>
