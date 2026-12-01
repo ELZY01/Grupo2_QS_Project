@@ -26,6 +26,13 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     // Verifica se outro estudante já utiliza este número.
     boolean existsByStudentNumberAndIdNot(String studentNumber, Long id);
 
+
+    Optional<Student> findByEmailIgnoreCase(String email);
+
+    Optional<Student> findByStudentNumberIgnoreCase(String studentNumber);
+
+
+
     // Procura o estudante pelo email ou pelo número (login do aluno).
     Optional<Student> findByEmailIgnoreCaseOrStudentNumberIgnoreCase(String email, String studentNumber);
 }
