@@ -296,11 +296,23 @@
       "name": "Teste 5 - Criar Estudante",
       "event": [
         {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Número e email únicos em cada execução: sem isto a 2.ª corrida dá 409 (já existe).",
+              "const run = Date.now().toString().slice(-7);",
+              "pm.environment.set(\"t5Number\", \"27\" + run);",
+              "pm.environment.set(\"t5Email\", \"estudante.sprint3.\" + run + \"@example.com\");"
+            ]
+          }
+        },
+        {
           "listen": "test",
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Estudante criado com ID e campos esperados\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n  pm.expect(jsonData.studentNumber).to.eql(\"2027000\");\r\n  pm.expect(jsonData.name).to.eql(\"Estudante Teste Sprint 3\");\r\n  pm.expect(jsonData.email).to.eql(\"estudante.sprint3@examplee.com\");\r\n});"
+              "pm.test(\"Status é 201 Created\", function () {\r\n  pm.response.to.have.status(201);\r\n});\r\n\r\nconst jsonData = pm.response.json();\r\n\r\npm.test(\"Estudante criado com ID e campos esperados\", function () {\r\n  pm.expect(jsonData.id).to.not.be.undefined;\r\n  pm.expect(jsonData.studentNumber).to.eql(pm.environment.get(\"t5Number\"));\r\n  pm.expect(jsonData.name).to.eql(\"Estudante Teste Sprint 3\");\r\n  pm.expect(jsonData.email).to.eql(pm.environment.get(\"t5Email\"));\r\n});"
             ]
           }
         }
@@ -320,7 +332,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"studentNumber\": \"2027000\",\r\n  \"name\": \"Estudante Teste Sprint 3\",\r\n  \"email\": \"estudante.sprint3@examplee.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
+          "raw": "{\r\n  \"studentNumber\": \"{{t5Number}}\",\r\n  \"name\": \"Estudante Teste Sprint 3\",\r\n  \"email\": \"{{t5Email}}\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -393,6 +405,19 @@
       "name": "Teste 4.1 - Criar Aluno (Fluxo)",
       "event": [
         {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Aluno novo em cada execução e sem ID antigo guardado (evita 409 e /students/null).",
+              "pm.environment.unset(\"t4StudentId\");",
+              "const run = Date.now().toString().slice(-7);",
+              "pm.environment.set(\"t4Number\", \"26\" + run);",
+              "pm.environment.set(\"t4Email\", \"aluno.fluxo.\" + run + \"@example.com\");"
+            ]
+          }
+        },
+        {
           "listen": "test",
           "script": {
             "type": "text/javascript",
@@ -417,7 +442,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"studentNumber\": \"2026801\",\r\n  \"name\": \"Aluno Fluxo Sprint 3\",\r\n  \"email\": \"aluno.fluxo801@example.com\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
+          "raw": "{\r\n  \"studentNumber\": \"{{t4Number}}\",\r\n  \"name\": \"Aluno Fluxo Sprint 3\",\r\n  \"email\": \"{{t4Email}}\",\r\n  \"course\": \"Engenharia Informatica\",\r\n  \"academicYear\": 2\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -556,7 +581,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"name\": \"Contexto Fluxo Sprint 3\",\r\n  \"studentIds\": [1, 2, 3, 44]\r\n}",
+          "raw": "{\r\n  \"name\": \"Contexto Fluxo Sprint 3\",\r\n  \"studentIds\": [1, 2, 3, {{t4StudentId}}]\r\n}",
           "options": {
             "raw": {
               "language": "json"
