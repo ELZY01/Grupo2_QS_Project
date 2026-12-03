@@ -98,7 +98,7 @@ export async function getGroups(contextId, generationNumber) {
  * @param {number} studentIdB aluno de outro grupo
  */
 export async function swapStudents(contextId, studentIdA, studentIdB) {
-  await request(`/group-contexts/${contextId}/swap`, json('POST', { studentIdA, studentIdB }), {
+  await request(`/group-contexts/${contextId}/swap`, json('POST', { firstStudentId: studentIdA, secondStudentId: studentIdB }), {
     ...ERRORS,
     404: 'A troca de alunos ainda não está disponível.',
     409: 'Esses alunos já estão no mesmo grupo.',
