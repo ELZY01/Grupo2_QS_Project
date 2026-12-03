@@ -85,7 +85,6 @@ Plano executado com **Apache JMeter 5.6.3** sobre `/api/health` (substituindo `/
 - **Testes manuais (T1–T6):** corrigidas a remoção de credenciais no frontend e a proteção de rotas/sessões com Spring Security e BCrypt (`401` sem token e `403` em acessos indevidos/IDOR), bem como o bloqueio por força bruta no login (`LoginThrottle` -> `429` após 5 falhas em 15 minutos). Mantêm-se riscos residuais documentados (cabeçalhos no servidor do frontend, token em `localStorage`, estado em memória e contas de demonstração).
 
 ---
-
 ## 6. Conclusão
 
-O Sprint 3 encerra com ganhos expressivos de cobertura automatizada no backend (**93,9%** de linhas e **86,9%** de ramos no JaCoCo), **Quality Gate Passed** no SonarQube com **0,6%** de duplicação global e **0** problemas de manutenibilidade, **100%** de revisão nas PRs fechadas, testes de desempenho com JMeter validados sobre `/api/health` (**520** pedidos a `200, true`, `0,00%` de erro e média de `5 ms`) e correções de segurança validadas.
+O Sprint 3 encerra com ganhos expressivos de cobertura automatizada no backend (**93,9%** de linhas e **86,9%** de ramos no JaCoCo), **Quality Gate Passed** no SonarQube com **0,6%** de duplicação global e **0** problemas de manutenibilidade, **100%** de revisão nas 62 PRs fechadas, testes de desempenho com JMeter executados em *Baseline* (`20` pedidos, média `29,9 ms`, mediana `5 ms`, `p95` `10 ms`, `0%` erro) e *Carga* (`500` pedidos, média `4,6 ms`, mediana `3 ms`, `p95` `8 ms`, `0%` erro) sobre `/api/health` — com a ressalva de complementar futuramente com o cenário funcional `studymatch-perfil.jmx` (`GET /api/students/{id}/profile`) — e correções de segurança validadas.
