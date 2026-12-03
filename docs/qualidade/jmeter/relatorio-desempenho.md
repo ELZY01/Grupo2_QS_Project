@@ -1,7 +1,7 @@
 # Relatório de Desempenho - StudyMatch API (#80)
-
 ## 1. Endpoint Escolhido
 - **Endpoint:** `/api/health` (substituindo `/actuator/health`, que devolvia `401` por exigir autenticação, utilizado para validação de estabilidade e desempenho da API HTTP do Spring Boot).
+- **Limitação funcional e próximo plano:** como `/api/health` responde apenas `"UP"` sem tocar na base de dados nem nas regras de domínio do StudyMatch, não representa uma operação de negócio completa; está identificado o plano `studymatch-perfil.jmx` (`GET /api/students/{id}/profile` com login/token e execução separada de baseline e carga) para medir operações relevantes do sistema.
 
 ## 2. Metodologia e Execução
 O plano de testes foi executado utilizando o **Apache JMeter 5.6.3** com dois cenários distintos:
