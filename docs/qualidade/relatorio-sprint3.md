@@ -67,18 +67,15 @@ Medição comparativa entre o estado inicial de 16/11/2026 (`jacoco-antes-2026-1
 - **Verification:** Verificou-se o funcionamento da integração do quiz e a compilação/execução do projeto sem regressões após a centralização da URL.
 
 ---
-
 ## 4. Síntese de Desempenho (JMeter — Issue #80)
 
-Plano executado com **Apache JMeter 5.6.3** sobre `/actuator/health` em dois cenários:
+Plano executado com **Apache JMeter 5.6.3** sobre o endpoint público `/api/health` (substituindo `/actuator/health`, que devolvia `401` por exigir autenticação), num total de **520 pedidos** distribuídos por dois cenários (*Baseline*: 1 utilizador, 20 iterações; *Carga*: 50 utilizadores, ramp-up 10 s, 10 iterações):
 
-| Cenário | Amostras | Throughput | Média | Mínimo | Máximo | Taxa de Erro |
+| Cenário / Execução | Amostras | Throughput | Média | Mínimo | Máximo | Taxa de Erro |
 |---|---|---|---|---|---|---|
-| **Baseline (1 utilizador, 20 iterações)** | 20 | ~27,6/s | 17 ms | 2 ms | 240 ms | 100%* |
-| **Carga (50 utilizadores, ramp-up 10 s)** | 500 | ~50,6/s | 13 ms | 1 ms | 550 ms | 100%* |
+| **Execução completa (Baseline + Carga em `/api/health`)** | 520 | 47,6/s | 5 ms | 1 ms | 506 ms | **0,00%** (`200, true`) |
 
-*\*Nota: respostas restringidas pela política de segurança do Actuator sem autenticação prévia, permitindo validar estabilidade, concorrência e tempos de resposta baixos (~13 ms em carga).*
-
+*Nota: a reexecução limpa em `docs/qualidade/jmeter/resultado.jtl` eliminou os erros `401` das medições anteriores sobre `/actuator/health`, confirmando respostas `200 OK` em todos os 520 pedidos.*
 ---
 
 ## 5. Síntese de Segurança (OWASP ZAP e Testes Manuais — Issue #82)
@@ -90,4 +87,4 @@ Plano executado com **Apache JMeter 5.6.3** sobre `/actuator/health` em dois cen
 
 ## 6. Conclusão
 
-O Sprint 3 encerra com ganhos expressivos de cobertura automatizada no backend (**93,9%** de linhas e **86,9%** de ramos no JaCoCo), **Quality Gate Passed** no SonarQube com **0,6%** de duplicação global e **0** problemas de manutenibilidade, **100%** de revisão nas 62 PRs fechadas, tempos de resposta baixos no teste de carga com JMeter e correções de segurança validadas.
+O Sprint 3 encerra com ganhos expressivos de cobertura automatizada no backend (**93,9%** de linhas e **86,9%** de ramos no JaCoCo), **Quality Gate Passed** no SonarQube com **0,6%** de duplicação global e **0** problemas de manutenibilidade, **100%** de revisão nas PRs fechadas, testes de desempenho com JMeter validados sobre `/api/health` (**520** pedidos a `200, true`, `0,00%` de erro e média de `5 ms`) e correções de segurança validadas.
