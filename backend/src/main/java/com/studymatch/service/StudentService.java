@@ -49,8 +49,17 @@ public class StudentService {
             );
         }
 
-        // O identificador é gerado automaticamente pela base de dados.
-        return studentRepository.save(student);
+        // Cria sempre um estudante novo só com os campos editáveis.
+        // O identificador é gerado pela base de dados: um "id" enviado pelo cliente
+        // é ignorado, para não substituir um estudante existente (CWE-915, SonarQube).
+        Student novo = new Student(
+                student.getStudentNumber(),
+                student.getName(),
+                student.getEmail(),
+                student.getCourse(),
+                student.getAcademicYear()
+        );
+        return studentRepository.save(novo);
     }
 
     /**
