@@ -5,7 +5,9 @@ import com.studymatch.repository.StudentRepository;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.http.HttpStatus;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
@@ -65,7 +67,33 @@ class StudentServiceTest {
         assertEquals("Estudante Teste", resultado.getName());
 
         // Confirma que o método save foi chamado uma vez.
-        verify(repository, times(1)).save(student);
+        verify(repository, times(1)).save(any(Student.class));
+    }
+
+    /**
+     * Regressão do mass assignment (CWE-915, SonarQube): um "id" enviado pelo
+     * cliente no POST não pode substituir um estudante existente.
+     */
+    @Test
+    void deveIgnorarIdEnviadoPeloCliente() {
+
+        Student student = criarEstudanteValido();
+        ReflectionTestUtils.setField(student, "id", 1L);
+
+        when(repository.save(any(Student.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        service.createStudent(student);
+
+        ArgumentCaptor<Student> guardado = ArgumentCaptor.forClass(Student.class);
+        verify(repository).save(guardado.capture());
+
+        assertNull(guardado.getValue().getId());
+        assertEquals("20260003", guardado.getValue().getStudentNumber());
+        assertEquals("Estudante Teste", guardado.getValue().getName());
+        assertEquals("teste3@example.com", guardado.getValue().getEmail());
+        assertEquals("Engenharia Informatica", guardado.getValue().getCourse());
+        assertEquals(1, guardado.getValue().getAcademicYear());
     }
 
     /**
