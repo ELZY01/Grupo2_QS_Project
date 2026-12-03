@@ -77,6 +77,16 @@ Plano executado com **Apache JMeter 5.6.3** sobre `/api/health` (substituindo `/
 | **Carga (50 utilizadores)** | 500 | ~50,6/s | 4,6 ms | 3 ms | 8 ms | 1 ms | 298 ms | **0,00%** (`200, true`) |
 
 *Nota — Comparação Baseline vs. Carga e limitação do endpoint:* A substituição de `/actuator/health` por `/api/health` eliminou os erros `401` anteriores (`0%` de erro em ambos os cenários). Na comparação entre cenários, a média da *Baseline* (`29,9 ms`) é superior à da *Carga* (`4,6 ms`) devido ao *warm-up* inicial da JVM no primeiro pedido (`506 ms`), enquanto a mediana (`5 ms` vs. `3 ms`) e o `p95` (`10 ms` vs. `8 ms`) mostram tempos reduzidos e estáveis. Contudo, como `/api/health` apenas devolve `"UP"` sem aceder à base de dados nem às regras de domínio do StudyMatch, não representa uma operação de negócio completa — estando identificado o plano `studymatch-perfil.jmx` (`GET /api/students/{id}/profile` com autenticação) para medir operações relevantes do sistema.
+
+**Operação relevante — perfil do aluno (03/12/2026).** Para cumprir o ponto 8.1, o plano `studymatch-perfil.jmx` mede `GET /api/students/{id}/profile` com autenticação (detalhe em [`jmeter/relatorio-desempenho.md`](jmeter/relatorio-desempenho.md), secção 5):
+
+| Cenário | Pedidos | Throughput | Média | Mediana | p95 | Taxa de Erro |
+|---|---|---|---|---|---|---|
+| **Baseline (1 utilizador)** | 20 | 0,39/s | 2 590 ms | 2 367 ms | 4 586 ms | **0,00%** |
+| **Carga (50 utilizadores)** | 500 | 2,02/s | 21 360 ms | 21 192 ms | 35 988 ms | **21,00%** (`500`) |
+
+Sob carga, as 10 ligações do pool (HikariCP) ficam todas ocupadas e os pedidos que esperam mais de 30 s falham (`Connection is not available, request timed out after 30015ms`, confirmado no log). O gargalo é o acesso à base de dados e não o servidor HTTP (o `/api/health` responde em 3 ms de mediana com a mesma carga). Fica registado como limitação conhecida, com as melhorias propostas: menos consultas por perfil, pool ajustado ao plano Supabase e nova medição.
+
 ---
 
 ## 5. Síntese de Segurança (OWASP ZAP e Testes Manuais — Issue #82)

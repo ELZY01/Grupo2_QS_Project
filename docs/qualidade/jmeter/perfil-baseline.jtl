@@ -1,0 +1,22 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796314927291,352,POST /api/auth/login,200,,"0. Login (uma vez, fora das medicoes) 1-1",text,true,,542,230,1,1,http://localhost:8080/api/auth/login,264,0,33
+1796314928557,2499,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2463,0,1
+1796314931066,3562,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,3562,0,0
+1796314934628,2048,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2048,0,0
+1796314936678,2071,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2071,0,0
+1796314938753,2538,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2537,0,0
+1796314941293,2372,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2372,0,0
+1796314943668,1906,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,1906,0,0
+1796314945580,2321,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2320,0,0
+1796314947902,2083,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2083,0,0
+1796314949987,2183,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2183,0,0
+1796314952182,2655,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2655,0,0
+1796314954838,2856,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2855,0,0
+1796314957696,2827,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2827,0,0
+1796314960526,1999,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,1999,0,0
+1796314962524,2254,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2254,0,0
+1796314964781,2850,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2850,0,0
+1796314967634,2327,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2327,0,0
+1796314969963,2361,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,2360,0,0
+1796314972324,3452,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,3451,0,0
+1796314975777,4640,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,4640,0,0

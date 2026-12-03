@@ -1,0 +1,1132 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796315107762,442,POST /api/auth/login,200,,"0. Login (uma vez, fora das medicoes) 1-1",text,true,,542,230,1,1,http://localhost:8080/api/auth/login,439,0,21
+1796315108904,4113,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,21,21,http://localhost:8080/api/students/5/profile,4112,0,1
+1796315109125,4039,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,22,22,http://localhost:8080/api/students/5/profile,4038,0,1
+1796315109318,4148,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-3,text,true,,2106,234,23,23,http://localhost:8080/api/students/5/profile,4148,0,1
+1796315109708,4018,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,25,25,http://localhost:8080/api/students/5/profile,4018,0,2
+1796315109505,4223,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,25,25,http://localhost:8080/api/students/5/profile,4223,0,3
+1796315110108,3961,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-7,text,true,,2106,234,26,26,http://localhost:8080/api/students/5/profile,3961,0,2
+1796315109906,4165,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,26,26,http://localhost:8080/api/students/5/profile,4165,0,1
+1796315110307,4483,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,30,30,http://localhost:8080/api/students/5/profile,4483,0,5
+1796315110509,4712,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,32,32,http://localhost:8080/api/students/5/profile,4712,0,3
+1796315110714,4791,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-10,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,4791,0,2
+1796315110921,7052,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,46,46,http://localhost:8080/api/students/5/profile,7052,0,3
+1796315113169,5339,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,48,48,http://localhost:8080/api/students/5/profile,5338,0,0
+1796315112110,7096,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,7096,0,14
+1796315113729,5483,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5483,0,0
+1796315112507,7002,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-19,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,7001,0,1
+1796315114073,6272,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6271,0,0
+1796315114071,6273,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-7,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6273,0,0
+1796315114792,5937,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5937,0,0
+1796315115223,6133,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6133,0,0
+1796315115508,6346,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-10,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6346,0,0
+1796315117974,6846,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6846,0,0
+1796315118509,7131,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,7131,0,0
+1796315119212,7550,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,7550,0,0
+1796315119213,7566,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,7566,0,0
+1796315111112,15694,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,15694,0,1
+1796315111316,15760,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,15757,0,3
+1796315120350,6759,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6759,0,0
+1796315120730,6423,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6423,0,0
+1796315121361,6225,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6225,0,0
+1796315121855,6544,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-10,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6544,0,0
+1796315124821,5466,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5466,0,0
+1796315125641,4911,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4910,0,0
+1796315115915,14849,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,14849,0,2
+1796315115705,15066,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,15066,0,6
+1796315126807,4053,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4052,0,0
+1796315127077,4465,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4464,0,0
+1796315127110,4474,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4474,0,0
+1796315117307,14294,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,14294,0,1
+1796315127588,4045,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4044,0,0
+1796315118109,14177,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,14176,0,2
+1796315112710,21437,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-20,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,21436,0,3
+1796315130554,4777,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4777,0,0
+1796315130767,5168,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5168,0,0
+1796315130772,5164,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5163,0,0
+1796315130864,5131,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5131,0,0
+1796315131606,4766,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4766,0,0
+1796315131549,4825,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4825,0,0
+1796315131635,4784,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4783,0,0
+1796315131586,4840,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4839,0,0
+1796315132289,4602,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4602,0,0
+1796315134147,4806,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-20,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4805,0,0
+1796315135333,4956,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,4956,0,0
+1796315135935,5271,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5270,0,0
+1796315135934,5275,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5275,0,0
+1796315111515,30063,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30063,0,3
+1796315135995,5614,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5614,0,0
+1796315111708,30025,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-15,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30025,0,1
+1796315136374,5650,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5650,0,0
+1796315136371,5654,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5654,0,0
+1796315136424,5801,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5800,0,0
+1796315112308,30033,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30033,0,1
+1796315136892,5596,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5596,0,0
+1796315136418,6084,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6084,0,0
+1796315112911,30019,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-21,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30019,0,2
+1796315113031,30020,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30017,0,0
+1796315113108,30033,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-22,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30032,0,2
+1796315113310,30016,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-23,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30016,0,2
+1796315113509,30029,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-24,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30029,0,3
+1796315113468,30207,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30206,0,0
+1796315113713,30034,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-25,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30033,0,1
+1796315113727,30020,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-5,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30020,0,0
+1796315111931,31844,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,31844,0,1
+1796315113907,30021,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-26,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30021,0,4
+1796315138956,5114,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-20,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5114,0,0
+1796315114714,30026,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-30,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30025,0,2
+1796315114905,30026,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-31,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30025,0,2
+1796315115111,30028,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-32,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30028,0,2
+1796315118705,26805,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,26804,0,2
+1796315115521,30018,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-34,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30018,0,1
+1796315141212,5112,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5112,0,0
+1796315116306,30035,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-38,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30035,0,12
+1796315141207,5321,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5321,0,0
+1796315116908,30046,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-41,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30046,0,3
+1796315117103,30024,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-42,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30024,0,3
+1796315114306,33168,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,33168,0,2
+1796315142033,5441,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5441,0,0
+1796315142031,5492,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5492,0,0
+1796315114507,33065,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,33064,0,1
+1796315142491,5272,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5272,0,0
+1796315115304,32463,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,32463,0,2
+1796315118312,30022,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-48,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30019,0,5
+1796315119511,30026,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30025,0,0
+1796315126778,23436,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,23436,0,0
+1796315120351,30012,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30012,0,0
+1796315116132,36052,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36052,0,2
+1796315116505,36473,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36473,0,3
+1796315116703,36319,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36319,0,2
+1796315127189,26748,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,26747,0,0
+1796315117503,36900,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-44,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36900,0,4
+1796315117701,36703,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36703,0,5
+1796315117903,36822,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36821,0,4
+1796315118517,36344,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36344,0,1
+1796315140292,14571,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,14571,0,0
+1796315141734,15957,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,15957,0,1
+1796315128403,30010,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30010,0,0
+1796315142227,16798,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,16798,0,0
+1796315142931,17224,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17224,0,5
+1796315130298,30011,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30011,0,0
+1796315142505,17958,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17958,0,0
+1796315143327,17536,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17536,0,1
+1796315143748,17529,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17528,0,8
+1796315143675,17608,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-3,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17607,0,1
+1796315143539,17739,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-24,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17738,0,1
+1796315144071,17511,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-20,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17511,0,0
+1796315126781,35212,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,35211,0,0
+1796315145511,18661,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,18661,0,0
+1796315146325,19356,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,19356,0,0
+1796315146530,20971,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20971,0,0
+1796315146957,20587,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20587,0,1
+1796315147475,20713,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20713,0,0
+1796315147763,20881,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20880,0,0
+1796315147572,21079,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,21079,0,0
+1796315147768,21194,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,21194,0,0
+1796315141579,27384,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-14,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,27384,0,2
+1796315150215,19261,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,19261,0,0
+1796315141612,30025,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30024,0,0
+1796315114107,57742,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-27,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,57738,0,1
+1796315142342,30015,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30013,0,1
+1796315152187,20480,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20480,0,0
+1796315143747,30032,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-25,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30031,0,7
+1796315144934,30017,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-31,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30017,0,1
+1796315145540,30021,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-34,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30021,0,1
+1796315152977,22925,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22925,0,0
+1796315146342,30017,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-38,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30017,0,1
+1796315147144,30018,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-42,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30018,0,1
+1796315143142,34319,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,34319,0,1
+1796315147476,30023,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30022,0,0
+1796315147524,30022,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-43,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30022,0,0
+1796315143052,35166,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,35166,0,1
+1796315148335,30025,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-48,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30025,0,1
+1796315154407,24543,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,24543,0,0
+1796315149538,30019,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30019,0,1
+1796315143776,36594,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36594,0,1
+1796315150364,30015,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30014,0,3
+1796315145143,35901,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-32,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,35901,0,13
+1796315143929,37115,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,37115,0,1
+1796315144743,36303,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,36303,0,2
+1796315154863,26286,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,26286,0,0
+1796315159025,24279,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,24279,0,0
+1796315153936,30022,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-8,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30021,0,0
+1796315154407,30017,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-44,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30016,0,0
+1796315154861,30042,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-49,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30041,0,0
+1796315160158,25660,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,25660,0,0
+1796315160864,25205,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,25205,0,0
+1796315160465,25796,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,25796,0,0
+1796315161279,25491,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,25491,0,0
+1796315158413,30023,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30022,0,2
+1796315167502,21760,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,21760,0,0
+1796315161994,27363,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,27363,0,0
+1796315153029,37125,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,37125,0,0
+1796315167545,22609,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22609,0,0
+1796315164173,25987,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,25987,0,0
+1796315168654,22114,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22114,0,0
+1796315161283,30031,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30029,0,0
+1796315161285,30033,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-24,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30026,0,0
+1796315161589,30011,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30011,0,0
+1796315165682,30026,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-36,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30025,0,0
+1796315168963,27001,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,27001,0,0
+1796315157692,38541,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,38541,0,0
+1796315171854,24382,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,24382,0,4
+1796315171640,25370,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,25370,0,2
+1796315173779,23913,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-25,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,23913,0,2
+1796315174952,22802,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-31,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22802,0,1
+1796315160312,37954,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,37954,0,1
+1796315176360,22091,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-38,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22091,0,1
+1796315177461,20993,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20993,0,0
+1796315177163,21295,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-42,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,21295,0,3
+1796315168963,30011,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30011,0,0
+1796315154725,44277,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-46,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,44277,0,0
+1796315178957,23077,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,23077,0,3
+1796315180379,21987,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-7,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,21986,0,3
+1796315172361,30013,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30012,0,1
+1796315180372,22487,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22487,0,0
+1796315181049,22331,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22331,0,0
+1796315168191,35993,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,35993,0,0
+1796315168654,35732,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,35732,0,0
+1796315183960,20630,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20630,0,1
+1796315184426,20275,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-44,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20275,0,2
+1796315198451,6258,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-38,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,6258,0,0
+1796315185820,19080,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,19080,0,0
+1796315175904,30031,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-39,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30030,0,0
+1796315177500,30036,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-13,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30031,0,1
+1796315178218,30042,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30042,0,0
+1796315186772,21545,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,21545,0,0
+1796315172668,35801,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,35801,0,0
+1796315188435,20032,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-10,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,20032,0,1
+1796315175561,33215,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-34,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,33214,0,1
+1796315190159,19287,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,19287,0,1
+1796315190158,19336,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,19336,0,0
+1796315177549,32052,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,32052,0,1
+1796315178361,31424,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-48,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,31424,0,1
+1796315204716,5069,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-44,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,5069,0,0
+1796315191316,19047,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-24,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,19043,0,1
+1796315181048,30013,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-32,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30012,0,0
+1796315179558,33927,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-19,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,33927,0,1
+1796315196237,17306,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,17305,0,0
+1796315181050,32493,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,32492,0,0
+1796315181153,32575,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-2,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,32575,0,1
+1796315183305,30737,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,30737,0,1
+1796315197755,16331,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-31,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,16331,0,0
+1796315198266,15926,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,15926,0,0
+1796315186261,27983,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-9,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,27982,0,3
+1796315186070,28187,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,28186,0,0
+1796315199004,15387,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,15387,0,1
+1796315184904,30021,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-49,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30020,0,1
+1796315203381,12986,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,12986,0,0
+1796315189356,27213,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,27213,0,5
+1796315169477,47316,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,47316,0,0
+1796315204386,12493,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,12493,0,3
+1796315191313,26298,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-3,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,26298,0,1
+1796315204902,13413,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,13413,0,1
+1796315195709,23018,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,23018,0,1
+1796315205937,12989,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,12989,0,1
+1796315208260,10979,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,10979,0,1
+1796315208470,10994,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-10,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,10994,0,0
+1796315197010,22708,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22708,0,0
+1796315190167,30014,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-40,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30014,0,2
+1796315191612,30017,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30016,0,2
+1796315209448,13302,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,13301,0,0
+1796315209497,13538,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,13538,0,1
+1796315209602,13629,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,13629,0,0
+1796315209786,13857,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-44,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,13857,0,0
+1796315210369,13583,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-24,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,13583,0,0
+1796315202034,22517,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22517,0,0
+1796315213486,11171,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-19,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,11170,0,0
+1796315213543,11324,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,11324,0,1
+1796315202373,22492,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-18,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,22492,0,1
+1796315189262,35706,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,35706,0,1
+1796315197693,30010,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-25,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30009,0,0
+1796315190767,37589,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,37589,0,2
+1796315204591,23769,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,23769,0,0
+1796315204185,24175,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,24175,0,2
+1796315198459,30011,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-42,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30010,0,0
+1796315198459,30017,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-22,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30017,0,0
+1796315198975,30024,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,50,50,http://localhost:8080/api/students/5/profile,30024,0,1
+1796315204720,24555,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-38,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,24555,0,0
+1796315214043,16157,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-6,text,true,,2106,234,50,50,http://localhost:8080/api/students/5/profile,16157,0,0
+1796315195965,34749,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,34749,0,1
+1796315207537,23270,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,23270,0,5
+1796315214194,16615,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,16615,0,0
+1796315214257,16756,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,16756,0,1
+1796315196237,35243,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,35243,0,0
+1796315214926,21979,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,21979,0,1
+1796315216572,20334,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,20334,0,0
+1796315216368,20561,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,20559,0,1
+1796315217625,19835,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-3,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,19835,0,0
+1796315208469,30030,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-37,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,49,49,http://localhost:8080/api/students/5/profile,30029,0,1
+1796315218727,19869,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,19869,0,0
+1796315208777,30015,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-34,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,49,49,http://localhost:8080/api/students/5/profile,30014,0,0
+1796315202860,36456,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,36456,0,0
+1796315218926,20393,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,20393,0,0
+1796315219239,20275,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,20275,0,0
+1796315213543,25972,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,25970,0,1
+1796315220187,19552,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,49,49,http://localhost:8080/api/students/5/profile,19552,0,1
+1796315209786,30019,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-48,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,49,49,http://localhost:8080/api/students/5/profile,30018,0,0
+1796315211063,30017,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-32,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,49,49,http://localhost:8080/api/students/5/profile,30017,0,2
+1796315202365,41238,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,49,49,http://localhost:8080/api/students/5/profile,41226,0,0
+1796315213729,30025,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-2,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,49,49,http://localhost:8080/api/students/5/profile,30025,0,0
+1796315214091,30011,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-31,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,48,48,http://localhost:8080/api/students/5/profile,30011,0,0
+1796315223039,21190,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,48,48,http://localhost:8080/api/students/5/profile,21190,0,0
+1796315222750,21479,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,48,48,http://localhost:8080/api/students/5/profile,21479,0,0
+1796315236905,7325,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,48,48,http://localhost:8080/api/students/5/profile,7325,0,0
+1796315214246,30034,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-9,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,48,48,http://localhost:8080/api/students/5/profile,30034,0,0
+1796315214393,30013,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-46,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30012,0,0
+1796315223953,21200,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-24,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,21200,0,0
+1796315224657,22218,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-19,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,22218,0,0
+1796315216880,30016,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-29,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30016,0,0
+1796315208318,38978,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,38978,0,1
+1796315224869,22757,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,22757,0,0
+1796315224870,22759,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-18,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,22759,0,0
+1796315224971,22734,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,22734,0,0
+1796315228359,19752,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,19752,0,0
+1796315216793,35543,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,35543,0,1
+1796315228470,23913,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-42,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,23913,0,1
+1796315228479,23910,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,23910,0,1
+1796315218316,34196,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,34195,0,0
+1796315230807,22736,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,22736,0,0
+1796315223644,30018,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-44,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30016,0,0
+1796315231012,22833,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,22832,0,0
+1796315219464,34597,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-10,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,34597,0,0
+1796315219718,34344,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,34344,0,0
+1796315221631,32473,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-20,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,32472,0,2
+1796315223231,31239,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,31239,0,0
+1796315227703,30027,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-25,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30027,0,3
+1796315238499,20462,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,20462,0,2
+1796315238596,20366,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-36,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,20366,0,0
+1796315229000,30013,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-14,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30012,0,1
+1796315238791,20272,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-34,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,20272,0,1
+1796315239513,19674,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,19674,0,0
+1796315229276,30023,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-38,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30023,0,0
+1796315228362,32003,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,32003,0,0
+1796315241079,19441,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-32,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,19441,0,1
+1796315243604,16998,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-7,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,16998,0,1
+1796315228358,32244,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,32244,0,0
+1796315230809,30031,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-11,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30030,0,6
+1796315244103,16913,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-31,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,16913,0,1
+1796315244406,16611,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,16609,0,2
+1796315245154,20062,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-24,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,20062,0,0
+1796315230713,34503,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,34503,0,0
+1796315246875,18511,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-19,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,18511,0,1
+1796315246897,18549,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,18549,0,1
+1796315231480,35367,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,35367,0,0
+1796315247707,19229,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,19229,0,0
+1796315236915,30045,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-4,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30045,0,0
+1796315248112,18861,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,18860,0,35
+1796315224553,42422,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,42422,0,0
+1796315236938,30046,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,30046,0,0
+1796315252385,14679,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-42,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,14679,0,0
+1796315237462,30018,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30017,0,0
+1796315239318,30016,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-39,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30015,0,0
+1796315239805,30022,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-48,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,47,47,http://localhost:8080/api/students/5/profile,30022,0,1
+1796315252513,18638,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,18638,0,0
+1796315239316,31940,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,31939,0,1
+1796315239514,31742,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,31742,0,0
+1796315253543,17925,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-13,text,true,,2106,234,47,47,http://localhost:8080/api/students/5/profile,17925,0,0
+1796315254062,17920,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-12,text,true,,2106,234,46,46,http://localhost:8080/api/students/5/profile,17920,0,1
+1796315244231,28776,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,46,46,http://localhost:8080/api/students/5/profile,28776,0,0
+1796315244230,28779,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,46,46,http://localhost:8080/api/students/5/profile,28779,0,0
+1796315266972,6347,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-8,text,true,,2106,234,46,46,http://localhost:8080/api/students/5/profile,6347,0,0
+1796315254469,19142,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-43,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,19142,0,1
+1796315257730,15881,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-25,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,15879,0,1
+1796315244231,30009,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-50,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,45,45,http://localhost:8080/api/students/5/profile,30009,0,0
+1796315259188,18056,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,18055,0,0
+1796315247297,30023,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-5,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,45,45,http://localhost:8080/api/students/5/profile,30022,0,0
+1796315259301,18098,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-38,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,18097,0,1
+1796315247628,29773,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,29773,0,0
+1796315247629,29875,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-18,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,29875,0,0
+1796315260841,18193,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,18193,0,1
+1796315252391,27580,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,27580,0,0
+1796315261017,18955,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,18955,0,0
+1796315261017,19037,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-31,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,19037,0,0
+1796315265216,15065,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-24,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,15065,0,1
+1796315253662,26621,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-44,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,26620,0,1
+1796315252346,30017,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-17,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,45,45,http://localhost:8080/api/students/5/profile,30016,0,0
+1796315253845,30018,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-23,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,45,45,http://localhost:8080/api/students/5/profile,30018,0,0
+1796315254061,30028,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-10,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,45,45,http://localhost:8080/api/students/5/profile,30028,0,1
+1796315239739,46259,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,46259,0,0
+1796315266847,19561,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,19561,0,2
+1796315266935,19728,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-35,text,true,,2106,234,45,45,http://localhost:8080/api/students/5/profile,19728,0,1
+1796315266960,20072,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,44,44,http://localhost:8080/api/students/5/profile,20071,0,0
+1796315258962,29394,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,44,44,http://localhost:8080/api/students/5/profile,29394,0,0
+1796315267063,21807,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-42,text,true,,2106,234,44,44,http://localhost:8080/api/students/5/profile,21807,0,0
+1796315259014,29859,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-14,text,true,,2106,234,44,44,http://localhost:8080/api/students/5/profile,29859,0,1
+1796315259065,29909,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-34,text,true,,2106,234,44,44,http://localhost:8080/api/students/5/profile,29909,0,0
+1796315258964,30033,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-36,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,44,44,http://localhost:8080/api/students/5/profile,30033,0,1
+1796315271151,17872,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,17872,0,1
+1796315269335,19692,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,19692,0,2
+1796315260367,30016,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-28,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,43,43,http://localhost:8080/api/students/5/profile,30015,0,0
+1796315260522,32154,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-32,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,32154,0,0
+1796315260602,32466,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-7,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,32465,0,0
+1796315260603,32979,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,32979,0,1
+1796315273008,20775,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,20775,0,0
+1796315273614,20784,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-25,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,20784,0,0
+1796315265217,30019,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-33,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,43,43,http://localhost:8080/api/students/5/profile,30018,0,1
+1796315274242,21130,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,21130,0,2
+1796315265445,29925,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,29925,0,0
+1796315265385,30020,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-19,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,43,43,http://localhost:8080/api/students/5/profile,30020,0,0
+1796315277321,18327,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,18327,0,1
+1796315277402,18261,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,18261,0,1
+1796315277246,18789,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,18789,0,1
+1796315266974,30023,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-45,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,43,43,http://localhost:8080/api/students/5/profile,30023,0,1
+1796315266983,30020,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-26,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,43,43,http://localhost:8080/api/students/5/profile,30020,0,0
+1796315254103,42942,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-20,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,43,43,http://localhost:8080/api/students/5/profile,42941,0,0
+1796315267481,30007,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,43,43,http://localhost:8080/api/students/5/profile,30007,0,1
+1796315279034,20337,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-11,text,true,,2106,234,43,43,http://localhost:8080/api/students/5/profile,20337,0,0
+1796315279972,19748,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,42,42,http://localhost:8080/api/students/5/profile,19748,0,0
+1796315269829,30009,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-48,text,true,,2106,234,42,42,http://localhost:8080/api/students/5/profile,30009,0,1
+1796315279970,19867,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,42,42,http://localhost:8080/api/students/5/profile,19867,0,0
+1796315271257,29396,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,42,42,http://localhost:8080/api/students/5/profile,29396,0,0
+1796315271258,30020,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-16,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,42,42,http://localhost:8080/api/students/5/profile,30020,0,0
+1796315271983,30021,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-12,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,42,42,http://localhost:8080/api/students/5/profile,30020,0,0
+1796315283865,18755,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,41,41,http://localhost:8080/api/students/5/profile,18753,0,1
+1796315282361,20256,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,41,41,http://localhost:8080/api/students/5/profile,20255,0,1
+1796315284091,18598,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-10,text,true,,2106,234,41,41,http://localhost:8080/api/students/5/profile,18598,0,3
+1796315286410,16492,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,40,40,http://localhost:8080/api/students/5/profile,16491,0,0
+1796315273010,30020,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-41,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,40,40,http://localhost:8080/api/students/5/profile,30019,0,1
+1796315288357,15151,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,40,40,http://localhost:8080/api/students/5/profile,15150,0,0
+1796315273613,30023,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-43,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,40,40,http://localhost:8080/api/students/5/profile,30023,0,0
+1796315277405,30009,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-38,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,39,39,http://localhost:8080/api/students/5/profile,30009,0,0
+1796315277506,30027,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-18,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,39,39,http://localhost:8080/api/students/5/profile,30026,0,6
+1796315288873,19159,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-14,text,true,,2106,234,39,39,http://localhost:8080/api/students/5/profile,19159,0,0
+1796315288974,19607,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-34,text,true,,2106,234,39,39,http://localhost:8080/api/students/5/profile,19607,0,0
+1796315299838,9200,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-48,text,true,,2106,234,39,39,http://localhost:8080/api/students/5/profile,9200,0,0
+1796315289028,20018,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,39,39,http://localhost:8080/api/students/5/profile,20018,0,0
+1796315292677,17387,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-32,text,true,,2106,234,39,39,http://localhost:8080/api/students/5/profile,17387,0,0
+1796315280282,30015,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-44,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,39,39,http://localhost:8080/api/students/5/profile,30014,0,0
+1796315280280,30025,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-24,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,39,39,http://localhost:8080/api/students/5/profile,30025,0,0
+1796315280056,31544,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-31,text,true,,2106,234,39,39,http://localhost:8080/api/students/5/profile,31544,0,0
+1796315293582,18021,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-47,text,true,,2106,234,39,39,http://localhost:8080/api/students/5/profile,18021,0,0
+1796315293782,18033,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,38,38,http://localhost:8080/api/students/5/profile,18033,0,1
+1796315294397,17618,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-25,text,true,,2106,234,38,38,http://localhost:8080/api/students/5/profile,17618,0,0
+1796315295371,16967,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,38,38,http://localhost:8080/api/students/5/profile,16967,0,0
+1796315295646,20148,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,38,38,http://localhost:8080/api/students/5/profile,20148,0,0
+1796315286000,30312,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,38,38,http://localhost:8080/api/students/5/profile,30312,0,1
+1796315287033,29396,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-4,text,true,,2106,234,38,38,http://localhost:8080/api/students/5/profile,29396,0,0
+1796315296033,20396,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-1,text,true,,2106,234,38,38,http://localhost:8080/api/students/5/profile,20396,0,0
+1796315297489,19746,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-3,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,19746,0,1
+1796315299722,18508,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,18508,0,0
+1796315289028,29239,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,29239,0,0
+1796315299852,18420,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,18419,0,2
+1796315300652,17705,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,17705,0,2
+1796315288871,30016,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-42,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,36,36,http://localhost:8080/api/students/5/profile,30015,0,1
+1796315302626,16453,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,16453,0,0
+1796315290383,30019,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-28,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,36,36,http://localhost:8080/api/students/5/profile,30018,0,2
+1796315293068,30026,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-7,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,36,36,http://localhost:8080/api/students/5/profile,30026,0,0
+1796315303029,20139,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,20139,0,1
+1796315295236,28191,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,28191,0,1
+1796315295406,28193,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-19,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,28193,0,1
+1796315303509,20091,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,20091,0,1
+1796315295662,28227,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,28227,0,0
+1796315309039,15782,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-48,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,15782,0,0
+1796315296998,27869,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,27869,0,1
+1796315309046,15822,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-21,text,true,,2106,234,36,36,http://localhost:8080/api/students/5/profile,15822,0,0
+1796315297016,27893,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,35,35,http://localhost:8080/api/students/5/profile,27893,0,1
+1796315311602,13445,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-31,text,true,,2106,234,35,35,http://localhost:8080/api/students/5/profile,13445,0,2
+1796315295371,30010,GET /api/students/{id}/profile,500,,1. Perfil do estudante 1-29,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",582,234,35,35,http://localhost:8080/api/students/5/profile,30010,0,0
+1796315302624,23323,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,35,35,http://localhost:8080/api/students/5/profile,23323,0,0
+1796315302906,23134,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,35,35,http://localhost:8080/api/students/5/profile,23134,0,0
+1796315312339,13703,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-50,text,true,,2106,234,35,35,http://localhost:8080/api/students/5/profile,13703,0,0
+1796315315796,10363,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-5,text,true,,2106,234,34,34,http://localhost:8080/api/students/5/profile,10363,0,0
+1796315308032,18318,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-14,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,18318,0,0
+1796315318358,9224,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,9224,0,0
+1796315310302,17478,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-44,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,17478,0,1
+1796315318887,8995,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-42,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,8995,0,1
+1796315312016,16183,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-25,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,16183,0,0
+1796315301278,27647,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,27647,0,1
+1796315307414,23534,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-38,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,23534,0,1
+1796315317236,13713,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-3,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,13713,0,0
+1796315316312,14637,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,33,33,http://localhost:8080/api/students/5/profile,14637,0,0
+1796315307533,23457,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-18,text,true,,2106,234,32,32,http://localhost:8080/api/students/5/profile,23457,0,1
+1796315324911,6566,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,32,32,http://localhost:8080/api/students/5/profile,6566,0,0
+1796315318280,14557,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,32,32,http://localhost:8080/api/students/5/profile,14557,0,0
+1796315318268,14569,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,32,32,http://localhost:8080/api/students/5/profile,14569,0,0
+1796315310310,22655,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-24,text,true,,2106,234,32,32,http://localhost:8080/api/students/5/profile,22655,0,1
+1796315310073,22936,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-32,text,true,,2106,234,31,31,http://localhost:8080/api/students/5/profile,22936,0,7
+1796315325047,9190,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-31,text,true,,2106,234,31,31,http://localhost:8080/api/students/5/profile,9190,0,0
+1796315319080,17221,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-23,text,true,,2106,234,30,30,http://localhost:8080/api/students/5/profile,17221,0,0
+1796315311816,24488,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,30,30,http://localhost:8080/api/students/5/profile,24488,0,0
+1796315323170,13607,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-41,text,true,,2106,234,29,29,http://localhost:8080/api/students/5/profile,13607,0,0
+1796315323095,13777,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-7,text,true,,2106,234,28,28,http://localhost:8080/api/students/5/profile,13777,0,1
+1796315323601,13354,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,27,27,http://localhost:8080/api/students/5/profile,13354,0,0
+1796315323601,13664,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-19,text,true,,2106,234,27,27,http://localhost:8080/api/students/5/profile,13664,0,0
+1796315325383,11983,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,26,26,http://localhost:8080/api/students/5/profile,11983,0,1
+1796315326041,11428,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,26,26,http://localhost:8080/api/students/5/profile,11427,0,0
+1796315323891,13659,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-15,text,true,,2106,234,26,26,http://localhost:8080/api/students/5/profile,13659,0,0
+1796315308581,29219,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-34,text,true,,2106,234,25,25,http://localhost:8080/api/students/5/profile,29218,0,1
+1796315318232,20032,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,25,25,http://localhost:8080/api/students/5/profile,20032,0,1
+1796315326350,12014,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-14,text,true,,2106,234,25,25,http://localhost:8080/api/students/5/profile,12014,0,1
+1796315327583,10844,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,25,25,http://localhost:8080/api/students/5/profile,10844,0,0
+1796315327883,10690,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-42,text,true,,2106,234,25,25,http://localhost:8080/api/students/5/profile,10690,0,0
+1796315330949,8214,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-38,text,true,,2106,234,24,24,http://localhost:8080/api/students/5/profile,8214,0,0
+1796315330990,8268,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-18,text,true,,2106,234,23,23,http://localhost:8080/api/students/5/profile,8268,0,0
+1796315331478,8071,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-26,text,true,,2106,234,23,23,http://localhost:8080/api/students/5/profile,8071,0,0
+1796315324822,15452,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-48,text,true,,2106,234,22,22,http://localhost:8080/api/students/5/profile,15452,0,0
+1796315297045,43697,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-20,text,true,,2106,234,22,22,http://localhost:8080/api/students/5/profile,43697,0,1
+1796315328927,12266,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,22,22,http://localhost:8080/api/students/5/profile,12266,0,0
+1796315328200,14424,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-25,text,true,,2106,234,22,22,http://localhost:8080/api/students/5/profile,14424,0,1
+1796315320403,23002,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,21,21,http://localhost:8080/api/students/5/profile,23002,0,1
+1796315330950,12604,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,21,21,http://localhost:8080/api/students/5/profile,12604,0,0
+1796315323429,20791,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,21,21,http://localhost:8080/api/students/5/profile,20791,0,0
+1796315332839,12348,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-22,text,true,,2106,234,21,21,http://localhost:8080/api/students/5/profile,12348,0,0
+1796315337366,7940,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-29,text,true,,2106,234,20,20,http://localhost:8080/api/students/5/profile,7940,0,0
+1796315337469,8455,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,19,19,http://localhost:8080/api/students/5/profile,8455,0,1
+1796315336305,10805,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-49,text,true,,2106,234,19,19,http://localhost:8080/api/students/5/profile,10805,0,0
+1796315337800,9467,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-34,text,true,,2106,234,18,18,http://localhost:8080/api/students/5/profile,9467,0,0
+1796315336955,10435,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-37,text,true,,2106,234,18,18,http://localhost:8080/api/students/5/profile,10435,0,0
+1796315338365,10415,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-14,text,true,,2106,234,17,17,http://localhost:8080/api/students/5/profile,10415,0,0
+1796315338427,10668,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-30,text,true,,2106,234,16,16,http://localhost:8080/api/students/5/profile,10668,0,0
+1796315325948,23148,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-17,text,true,,2106,234,16,16,http://localhost:8080/api/students/5/profile,23148,0,0
+1796315333009,16268,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-32,text,true,,2106,234,14,14,http://localhost:8080/api/students/5/profile,16268,0,0
+1796315324868,24793,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,14,14,http://localhost:8080/api/students/5/profile,24793,0,0
+1796315340280,9381,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-48,text,true,,2106,234,14,14,http://localhost:8080/api/students/5/profile,9380,0,1
+1796315327781,21968,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-44,text,true,,2106,234,13,13,http://localhost:8080/api/students/5/profile,21968,0,0
+1796315341194,8818,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,12,12,http://localhost:8080/api/students/5/profile,8818,0,0
+1796315343406,6771,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,12,12,http://localhost:8080/api/students/5/profile,6771,0,0
+1796315332839,17414,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-39,text,true,,2106,234,12,12,http://localhost:8080/api/students/5/profile,17414,0,1
+1796315344220,7054,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,11,11,http://localhost:8080/api/students/5/profile,7054,0,0
+1796315338263,13052,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-46,text,true,,2106,234,11,11,http://localhost:8080/api/students/5/profile,13052,0,0
+1796315340742,10634,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-20,text,true,,2106,234,10,10,http://localhost:8080/api/students/5/profile,10633,0,0
+1796315343555,7963,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,9,9,http://localhost:8080/api/students/5/profile,7963,0,0
+1796315339257,12595,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-18,text,true,,2106,234,9,9,http://localhost:8080/api/students/5/profile,12595,0,0
+1796315347268,4585,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-34,text,true,,2106,234,9,9,http://localhost:8080/api/students/5/profile,4585,0,0
+1796315345924,6031,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-27,text,true,,2106,234,7,7,http://localhost:8080/api/students/5/profile,6031,0,0
+1796315349662,2579,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,6,6,http://localhost:8080/api/students/5/profile,2579,0,0
+1796315350013,2353,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-16,text,true,,2106,234,6,6,http://localhost:8080/api/students/5/profile,2353,0,0
+1796315350178,2283,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-28,text,true,,2106,234,5,5,http://localhost:8080/api/students/5/profile,2283,0,0
+1796315349277,3459,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-32,text,true,,2106,234,4,4,http://localhost:8080/api/students/5/profile,3459,0,0
+1796315351275,1602,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-33,text,true,,2106,234,3,3,http://localhost:8080/api/students/5/profile,1602,0,0
+1796315351518,2066,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-40,text,true,,2106,234,2,2,http://localhost:8080/api/students/5/profile,2066,0,1
+1796315352242,4200,GET /api/students/{id}/profile,200,,1. Perfil do estudante 1-45,text,true,,2106,234,1,1,http://localhost:8080/api/students/5/profile,4200,0,0
