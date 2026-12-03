@@ -2,6 +2,28 @@
 
 Todas as alterações relevantes do StudyMatch serão documentadas neste ficheiro.
 
+## [1.1.1] - 2026-12-03
+
+Correções encontradas nos testes de aceitação dos 11 pontos da demonstração final.
+
+### Corrigido
+- **Segurança (CWE-915, mass assignment):** criar um estudante com um `"id"` no pedido substituía o estudante existente com esse id. O `id` enviado pelo cliente passa a ser ignorado, com teste de regressão (#165).
+- A troca manual de alunos no admin falhava sempre com "IDs obrigatórios": o frontend enviava os IDs com nomes diferentes dos esperados pelo backend (#164).
+- A coleção Postman só passava na 1.ª execução (409 por dados repetidos); agora gera número e email únicos em cada execução (#157).
+
+### Qualidade
+- Teste de desempenho da operação relevante `GET /api/students/{id}/profile` (JMeter, baseline e carga com mediana e p95) (#163).
+- Nova análise SonarQube Cloud com cobertura do JaCoCo: Quality Gate Passed, 91,4% de cobertura, 0,4% de duplicação (#160).
+- A versão do backend (`pom.xml`) passa a acompanhar a release.
+
+### Limitações conhecidas
+- **Desempenho sob carga:** com 50 utilizadores em simultâneo, o perfil do aluno esgota as 10 ligações à base de dados e 21% dos pedidos falham por tempo de espera (> 30 s). Melhorias previstas: menos consultas por perfil e pool ajustado ao plano Supabase.
+- **`CsvImportService.importCsv`:** um método de 260 linhas com complexidade 31 e 75,8% de cobertura; a refatoração fica para a próxima versão. Inclui a expressão regular do email assinalada pelo SonarQube.
+- **UC05 (definir competências e associar a UCs):** não tem ecrã na aplicação; as competências e os pesos das UCs são definidos nas migrações SQL.
+- **Entrada de dados dos estudantes:** o `POST` e o `PUT` ainda recebem a entidade `Student`; a solução completa é um DTO de entrada.
+- **Frontend:** faltam os cabeçalhos `Content-Security-Policy` e anti-clickjacking no servidor que o publica (OWASP ZAP).
+- **Sessões:** o token fica no `localStorage` e as sessões ficam em memória (reiniciar o backend termina-as).
+
 ## [1.1.0] - 2026-12-01
 
 ### Adicionado
