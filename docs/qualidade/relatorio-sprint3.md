@@ -69,13 +69,14 @@ Medição comparativa entre o estado inicial de 16/11/2026 (`jacoco-antes-2026-1
 ---
 ## 4. Síntese de Desempenho (JMeter — Issue #80)
 
-Plano executado com **Apache JMeter 5.6.3** sobre o endpoint público `/api/health` (substituindo `/actuator/health`, que devolvia `401` por exigir autenticação), num total de **520 pedidos** distribuídos por dois cenários (*Baseline*: 1 utilizador, 20 iterações; *Carga*: 50 utilizadores, ramp-up 10 s, 10 iterações):
+Plano executado com **Apache JMeter 5.6.3** sobre `/api/health` (substituindo `/actuator/health`, que devolvia `401` por exigir autenticação), com a reativação da *Baseline* e execução em dois cenários registados em `docs/qualidade/jmeter/resultado.jtl` (**520** pedidos no total: *Baseline* com 1 utilizador e 20 iterações; *Carga* com 50 utilizadores concorrentes, ramp-up de 10 s e 10 iterações por utilizador):
 
-| Cenário / Execução | Amostras | Throughput | Média | Mínimo | Máximo | Taxa de Erro |
-|---|---|---|---|---|---|---|
-| **Execução completa (Baseline + Carga em `/api/health`)** | 520 | 47,6/s | 5 ms | 1 ms | 506 ms | **0,00%** (`200, true`) |
+| Cenário | Pedidos | Throughput | Média | Mediana | p95 | Mínimo | Máximo | Taxa de Erro |
+|---|---|---|---|---|---|---|---|---|
+| **Baseline (1 utilizador)** | 20 | ~27,6/s | 29,9 ms | 5 ms | 10 ms | 1 ms | 506 ms | **0,00%** (`200, true`) |
+| **Carga (50 utilizadores)** | 500 | ~50,6/s | 4,6 ms | 3 ms | 8 ms | 1 ms | 298 ms | **0,00%** (`200, true`) |
 
-*Nota: a reexecução limpa em `docs/qualidade/jmeter/resultado.jtl` eliminou os erros `401` das medições anteriores sobre `/actuator/health`, confirmando respostas `200 OK` em todos os 520 pedidos.*
+*Nota — Comparação Baseline vs. Carga e limitação do endpoint:* A substituição de `/actuator/health` por `/api/health` eliminou os erros `401` anteriores (`0%` de erro em ambos os cenários). Na comparação entre cenários, a média da *Baseline* (`29,9 ms`) é superior à da *Carga* (`4,6 ms`) devido ao *warm-up* inicial da JVM no primeiro pedido (`506 ms`), enquanto a mediana (`5 ms` vs. `3 ms`) e o `p95` (`10 ms` vs. `8 ms`) mostram tempos reduzidos e estáveis. Contudo, como `/api/health` apenas devolve `"UP"` sem aceder à base de dados nem às regras de domínio do StudyMatch, não representa uma operação de negócio completa — estando identificado o plano `studymatch-perfil.jmx` (`GET /api/students/{id}/profile` com autenticação) para medir operações relevantes do sistema.
 ---
 
 ## 5. Síntese de Segurança (OWASP ZAP e Testes Manuais — Issue #82)
