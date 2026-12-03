@@ -67,7 +67,7 @@ describe('admin endpoints (#69)', () => {
 
     const [url, options] = fetchMock.mock.calls[0];
     expect(url).toBe(`${API}/group-contexts/7/swap`);
-    expect(JSON.parse(options.body)).toEqual({ studentIdA: 1, studentIdB: 2 });
+    expect(JSON.parse(options.body)).toEqual({ firstStudentId: 1, secondStudentId: 2 });
     expect(fetchMock.mock.calls[1][0]).toBe(`${API}/group-contexts/7/groups`);
     expect(generation.generationNumber).toBe(2);
   });
