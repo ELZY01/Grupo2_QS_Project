@@ -87,4 +87,4 @@ Plano executado com **Apache JMeter 5.6.3** sobre o endpoint público `/api/heal
 
 ## 6. Conclusão
 
-O Sprint 3 encerra com ganhos expressivos de cobertura automatizada no backend (**93,9%** de linhas e **86,9%** de ramos no JaCoCo), **Quality Gate Passed** no SonarQube com **0,6%** de duplicação global e **0** problemas de manutenibilidade, **100%** de revisão nas 62 PRs fechadas, tempos de resposta baixos no teste de carga com JMeter e correções de segurança validadas.
+O Sprint 3 encerra com ganhos expressivos de cobertura automatizada no backend (**93,9%** de linhas e **86,9%** de ramos no JaCoCo), **Quality Gate Passed** no SonarQube com **0,6%** de duplicação global e **0** problemas de manutenibilidade, **100%** de revisão nas PRs fechadas, testes de desempenho com JMeter validados sobre `/api/health` (**520** pedidos a `200, true`, `0,00%` de erro e média de `5 ms`) e correções de segurança validadas.
