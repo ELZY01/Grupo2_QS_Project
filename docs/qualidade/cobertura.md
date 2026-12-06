@@ -55,4 +55,32 @@ Cobertura alta não prova que o código está certo: só mostra que foi executad
 
 ## Medição final ("depois")
 
-*A preencher no fim do Sprint 3, com o mesmo comando, e com um novo CSV `jacoco-depois-AAAA-MM-DD.csv` para comparação.*
+Medido a 03/12/2026 sobre o `main` da release v1.1.1 (507 testes, 0 falhas), com o mesmo comando. Dados brutos intermédios: `jacoco-depois-2026-11-30.csv`.
+
+| Métrica | Antes (16/11) | Depois (03/12) |
+|---|---|---|
+| **Linhas** | 895 de 1 148 · **78,0%** | 2 895 de 3 097 · **93,5%** |
+| **Ramos** (*branches*) | 238 de 347 · **68,6%** | 1 054 de 1 224 · **86,1%** |
+| Instruções | 80,6% | 13 996 de 14 805 · 94,5% |
+| Métodos | 72,0% | 734 de 812 · 90,4% |
+| Classes | — | 161 de 161 · 100% |
+
+### Por pacote (depois)
+
+| Pacote | Instruções | Ramos | Leitura |
+|---|---|---|---|
+| `grouping` | 99% | 97% | Lógica nova dos grupos (ADR-003), quase toda coberta. |
+| `security` | 99% | 91% | Autenticação, tokens e controlo de acesso. |
+| `config` | 99% | 50% | Poucos ramos no total (configuração do arranque). |
+| `profile` | 95% | 84% | Regras do perfil e do cold start (ADR-002). |
+| `controller` | 95% | 65% | Testes `@WebMvcTest`; faltam ramos de validação de pedidos. |
+| `service` | 93% | 84% | O que falta concentra-se no `CsvImportService` (75,8%). |
+| `model` | 83% | 65% | Entidades: getters, setters e `equals`. |
+| `dto` | 100% | sem ramos | Records sem lógica. |
+
+### Leitura
+
+- As metas foram cumpridas: **93,5% de linhas no total** (meta ≥ 85%) e `grouping` acima de 90% em linhas e ramos. Em `service` e `profile` os ramos ficaram em 84%, abaixo da meta de 90%.
+- O código cresceu para quase o triplo (1 148 → 3 097 linhas) e a cobertura subiu ao mesmo tempo.
+- O maior grupo de ramos por testar está no `CsvImportService.importCsv` (complexidade 31, 19 condições por cobrir), registado como problema mais relevante em `docs/sonarqube-metricas.md` e como limitação conhecida da v1.1.1.
+- A troca manual de alunos tinha testes no frontend e no backend e estava partida (#164): cobertura alta não substitui os testes de integração (Postman).
